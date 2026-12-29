@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Servan Karadag — Software, Games & Creative Systems</title>
+  <title>Servan Karadag · Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='50%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='40' font-weight='800' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E" />
   <meta name="description" content="Servan Karadag — Bremen merkezli yazılım geliştirici, bağımsız oyun yapımcısı ve sistem mimarı. Yaşayan dijital atölye ve portfolyo." />
 
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
@@ -375,7 +376,7 @@
         <span id="footerSignoff"></span>
       </div>
       <div class="flex items-center gap-3 font-mono text-xs">
-        <span class="px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-white/10 text-gray-700 dark:text-gray-300 border border-gray-200/80 dark:border-white/10">servan.is-a.dev</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-white/10 text-gray-700 dark:text-gray-300 border border-gray-200/80 dark:border-white/10">servankaradag.github.io</span>
         <span>© <span id="yearSpan"></span> Servan Karadag</span>
       </div>
     </div>
@@ -528,9 +529,10 @@
         goToProject: "Projeye git →",
         viewGithub: "GitHub",
         viewX: "X / Twitter",
+        viewItch: "itch.io'da Oyna",
         footerSignoff: "Bremen'de özenle tasarlandı ve kodlandı.",
         contactCopied: "GitHub & X üzerinden ulaşabilirsin: @servankaradag",
-        chatPill: "7 karakter aktif",
+        chatPill: "8 karakter aktif",
         chatTitle: "Ekip Sohbeti · Canlı",
         chatFooterHint: "Bir karaktere tıkla →",
         pingStudio: "Sohbeti Canlandır",
@@ -557,9 +559,10 @@
         goToProject: "Go to project →",
         viewGithub: "GitHub",
         viewX: "X / Twitter",
+        viewItch: "Play on itch.io",
         footerSignoff: "Thoughtfully designed and coded in Bremen.",
         contactCopied: "Reach out anytime via GitHub or X: @servankaradag",
-        chatPill: "7 characters active",
+        chatPill: "8 characters active",
         chatTitle: "Studio Feed · Live",
         chatFooterHint: "Click any mascot →",
         pingStudio: "Ping Studio",
@@ -586,9 +589,10 @@
         goToProject: "Zum Projekt →",
         viewGithub: "GitHub",
         viewX: "X / Twitter",
+        viewItch: "Auf itch.io spielen",
         footerSignoff: "Mit Sorgfalt in Bremen entworfen und programmiert.",
         contactCopied: "Schreib mir gerne über GitHub oder X: @servankaradag",
-        chatPill: "7 Charaktere aktiv",
+        chatPill: "8 Charaktere aktiv",
         chatTitle: "Team-Chat · Live",
         chatFooterHint: "Charakter anklicken →",
         pingStudio: "Team anpingen",
@@ -602,62 +606,9 @@
     };
 
     /* ============================================================
-       2. THE 7 PROJECTS + CONNECTIONS + CAMEO SCRIPTS
+       2. THE 8 PROJECTS + CONNECTIONS + CAMEO SCRIPTS
        ============================================================ */
     const PROJECTS = [
-      {
-        id: "wohnsnap",
-        name: "Wohnsnap",
-        category: "saas",
-        color: "#10b981",
-        tech: ["Python", "Telegram Bot", "SQLite", "Real-Time Radar"],
-        links: { github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag" },
-        pitch: {
-          tr: "Almanya kiralık ev ilanları için gerçek zamanlı radar ve anlık Telegram bildirim botu.",
-          en: "Real-time German rental apartment radar & instant Telegram alert bot.",
-          de: "Echtzeit-Wohnungsradar für Deutschland mit sofortigen Telegram-Benachrichtigungen."
-        },
-        desc: {
-          tr: "Wohnsnap, Almanya'daki yoğun kiralık daire piyasasında yeni ilanları saniyeler içinde yakalayan otonom bir radar sistemidir. SQLite tabanlı kalıcı takip ile tekrarları önler ve kriterlere uyan fırsatları anında Telegram'a gönderir.",
-          en: "Wohnsnap is an autonomous apartment-hunting radar built for Germany's fast-moving rental market. Backed by SQLite persistence to eliminate duplicates, it scores matching listings and dispatches instant Telegram alerts.",
-          de: "Wohnsnap ist ein autonomes Wohnungsradar für den schnellen deutschen Mietmarkt. Mit SQLite-Persistenz gegen Duplikate filtert es passende Angebote und sendet sofortige Telegram-Meldungen."
-        },
-        features: {
-          tr: [
-            "Saniyeler içinde yeni ilan tarama ve anlık Telegram bildirimi",
-            "SQLite ile kalıcı ilan hafızası ve akıllı filtreleme",
-            "Bremen ve Almanya geneli düşük gecikmeli 7/24 çalışma"
-          ],
-          en: [
-            "Sub-minute listing detection with instant Telegram push alerts",
-            "SQLite persistence to prevent duplicate notifications",
-            "Low-latency 24/7 operation tailored for Bremen & Germany"
-          ],
-          de: [
-            "Sekundenschnelle Inseratserkennung mit Telegram-Sofortmeldungen",
-            "SQLite-Datenbank zur Vermeidung doppelter Benachrichtigungen",
-            "Ressourcenschonender 24/7-Betrieb für Bremen & Deutschland"
-          ]
-        },
-        quote: {
-          tr: "Bremen'de yeni ilan düştü! Ping! 🏠",
-          en: "Fresh Bremen listing spotted! Ping! 🏠",
-          de: "Neue Wohnung in Bremen gefunden! Ping! 🏠"
-        },
-        cameo: {
-          guestId: "kubi",
-          guestLine: {
-            tr: "Bana uygun mavi bir oda düştü mü?",
-            en: "Any cozy blue rooms popped up for me?",
-            de: "Ist ein blaues Zimmer für mich dabei?"
-          },
-          hostReply: {
-            tr: "Bremen'de yeni ilan geldi, linki attım!",
-            en: "Fresh Bremen listing just dropped—sent the link!",
-            de: "Gerade in Bremen reingekommen, Link ist raus!"
-          }
-        }
-      },
       {
         id: "kubi",
         name: "Kubi Abenteuer",
@@ -708,6 +659,112 @@
             tr: "Harika! Şarkıyı hemen söylemeye başlıyorum!",
             en: "Awesome! Warming up my vocals right now!",
             de: "Super! Ich wärme schon mal meine Stimme auf!"
+          }
+        }
+      },
+      {
+        id: "tasadefteri",
+        name: "Kubi Engine",
+        category: "ai",
+        color: "#f43f5e",
+        tech: ["Node.js", "Whisper", "Playwright", "FFmpeg"],
+        links: { github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag" },
+        pitch: {
+          tr: "Whisper ses hizalama ve canlı infografiklerle otonom video & sahne üretim motoru.",
+          en: "Automated video & scene production engine with Whisper alignment & living-canvas infographics.",
+          de: "Automatisierte Video- & Szenen-Engine mit Whisper-Sync & Living-Canvas-Infografiken."
+        },
+        desc: {
+          tr: "Kubi Engine, ses ve metinden başlayarak kelime bazlı senkronize altyazılar, canlı HTML/Canvas infografikleri ve sinematik kurgu üreten uçtan uca bir otonom video otomasyon motorudur.",
+          en: "Kubi Engine is an end-to-end automated video pipeline transforming scripts and audio into word-synced living-canvas infographics and edits via Node.js, Whisper, Playwright, and FFmpeg.",
+          de: "Die Kubi Engine verwandelt Skripte und Audio mithilfe von Node.js, Whisper, Playwright und FFmpeg automatisch in wortgenaue Living-Canvas-Infografiken und fertige Schnitte."
+        },
+        features: {
+          tr: [
+            "Whisper ile kelime düzeyinde zaman damgalı ses hizalama",
+            "Playwright üzerinden canlı animasyonlu Canvas sahne yakalama",
+            "FFmpeg ile otomatik kurgu, miksaj ve yüksek kaliteli render"
+          ],
+          en: [
+            "Word-level audio timestamping and alignment via Whisper",
+            "Headless living-canvas infographic rendering with Playwright",
+            "Automated FFmpeg compositing, mixing, and mastering"
+          ],
+          de: [
+            "Wortgenaue Audio-Synchronisation mit Whisper",
+            "Headless Living-Canvas-Infografik-Rendering mit Playwright",
+            "Automatisches FFmpeg-Compositing und Mastering"
+          ]
+        },
+        quote: {
+          tr: "Motor! Sahne 60fps render ediliyor 🎬",
+          en: "Action! Rendering frame at 60fps 🎬",
+          de: "Klappe! Szene rendert mit 60fps 🎬"
+        },
+        cameo: {
+          guestId: "wohnsnap",
+          guestLine: {
+            tr: "Bremen kira grafiğini infografik yapalım mı?",
+            en: "Want to turn Bremen rent stats into an infographic?",
+            de: "Sollen wir Bremer Mietdaten als Infografik bauen?"
+          },
+          hostReply: {
+            tr: "Veriyi gönder, canlı tuval hemen çizsin!",
+            en: "Send the JSON—living canvas is ready!",
+            de: "Schick die Daten, Living Canvas ist bereit!"
+          }
+        }
+      },
+      {
+        id: "wohnsnap",
+        name: "Wohnsnap",
+        category: "saas",
+        color: "#10b981",
+        tech: ["Python", "Telegram Bot", "SQLite", "Real-Time Radar"],
+        links: { github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag" },
+        pitch: {
+          tr: "Almanya kiralık ev ilanları için gerçek zamanlı radar ve anlık Telegram bildirim botu.",
+          en: "Real-time German rental apartment radar & instant Telegram alert bot.",
+          de: "Echtzeit-Wohnungsradar für Deutschland mit sofortigen Telegram-Benachrichtigungen."
+        },
+        desc: {
+          tr: "Wohnsnap, Almanya'daki yoğun kiralık daire piyasasında yeni ilanları saniyeler içinde yakalayan otonom bir radar sistemidir. SQLite tabanlı kalıcı takip ile tekrarları önler ve kriterlere uyan fırsatları anında Telegram'a gönderir.",
+          en: "Wohnsnap is an autonomous apartment-hunting radar built for Germany's fast-moving rental market. Backed by SQLite persistence to eliminate duplicates, it scores matching listings and dispatches instant Telegram alerts.",
+          de: "Wohnsnap ist ein autonomes Wohnungsradar für den schnellen deutschen Mietmarkt. Mit SQLite-Persistenz gegen Duplikate filtert es passende Angebote und sendet sofortige Telegram-Meldungen."
+        },
+        features: {
+          tr: [
+            "Saniyeler içinde yeni ilan tarama ve anlık Telegram bildirimi",
+            "SQLite ile kalıcı ilan hafızası ve akıllı filtreleme",
+            "Bremen ve Almanya geneli düşük gecikmeli 7/24 çalışma"
+          ],
+          en: [
+            "Sub-minute listing detection with instant Telegram push alerts",
+            "SQLite persistence to prevent duplicate notifications",
+            "Low-latency 24/7 operation tailored for Bremen & Germany"
+          ],
+          de: [
+            "Sekundenschnelle Inseratserkennung mit Telegram-Sofortmeldungen",
+            "SQLite-Datenbank zur Vermeidung doppelter Benachrichtigungen",
+            "Ressourcenschonender 24/7-Betrieb für Bremen & Deutschland"
+          ]
+        },
+        quote: {
+          tr: "Bremen'de yeni ilan düştü! Ping! 🏠",
+          en: "Fresh Bremen listing spotted! Ping! 🏠",
+          de: "Neue Wohnung in Bremen gefunden! Ping! 🏠"
+        },
+        cameo: {
+          guestId: "kubi",
+          guestLine: {
+            tr: "Bana uygun mavi bir oda düştü mü?",
+            en: "Any cozy blue rooms popped up for me?",
+            de: "Ist ein blaues Zimmer für mich dabei?"
+          },
+          hostReply: {
+            tr: "Bremen'de yeni ilan geldi, linki attım!",
+            en: "Fresh Bremen listing just dropped—sent the link!",
+            de: "Gerade in Bremen reingekommen, Link ist raus!"
           }
         }
       },
@@ -871,65 +928,12 @@
         }
       },
       {
-        id: "tasadefteri",
-        name: "Tasa Defteri Engine",
-        category: "ai",
-        color: "#f43f5e",
-        tech: ["Node.js", "Whisper", "Playwright", "FFmpeg"],
-        links: { github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag" },
-        pitch: {
-          tr: "Whisper ses hizalama ve canlı infografiklerle otonom belgesel video üretim motoru.",
-          en: "Automated documentary video engine with Whisper alignment & living-canvas infographics.",
-          de: "Automatisierte Dokumentar-Video-Engine mit Whisper-Sync & Living-Canvas-Infografiken."
-        },
-        desc: {
-          tr: "Tasa Defteri Engine, ses ve metinden başlayarak kelime bazlı senkronize altyazılar, canlı HTML/Canvas infografikleri ve sinematik kurgu üreten uçtan uca bir belgesel video otomasyon motorudur.",
-          en: "Tasa Defteri Engine is an end-to-end automated documentary video pipeline transforming scripts and audio into word-synced living-canvas infographics and edits via Node.js, Whisper, Playwright, and FFmpeg.",
-          de: "Die Tasa Defteri Engine verwandelt Skripte und Audio mithilfe von Node.js, Whisper, Playwright und FFmpeg automatisch in wortgenaue Living-Canvas-Infografiken und Dokumentarschnitte."
-        },
-        features: {
-          tr: [
-            "Whisper ile kelime düzeyinde zaman damgalı ses hizalama",
-            "Playwright üzerinden canlı animasyonlu Canvas sahne yakalama",
-            "FFmpeg ile otomatik kurgu, miksaj ve yüksek kaliteli render"
-          ],
-          en: [
-            "Word-level audio timestamping and alignment via Whisper",
-            "Headless living-canvas infographic rendering with Playwright",
-            "Automated FFmpeg compositing, mixing, and mastering"
-          ],
-          de: [
-            "Wortgenaue Audio-Synchronisation mit Whisper",
-            "Headless Living-Canvas-Infografik-Rendering mit Playwright",
-            "Automatisches FFmpeg-Compositing und Mastering"
-          ]
-        },
-        quote: {
-          tr: "Motor! Sahne 60fps render ediliyor 🎬",
-          en: "Action! Rendering frame at 60fps 🎬",
-          de: "Klappe! Szene rendert mit 60fps 🎬"
-        },
-        cameo: {
-          guestId: "wohnsnap",
-          guestLine: {
-            tr: "Bremen kira grafiğini infografik yapalım mı?",
-            en: "Want to turn Bremen rent stats into an infographic?",
-            de: "Sollen wir Bremer Mietdaten als Infografik bauen?"
-          },
-          hostReply: {
-            tr: "Veriyi gönder, canlı tuval hemen çizsin!",
-            en: "Send the JSON—living canvas is ready!",
-            de: "Schick die Daten, Living Canvas ist bereit!"
-          }
-        }
-      },
-      {
         id: "sortnscape",
         name: "Sort 'n' Scape",
         category: "games",
         color: "#06b6d4",
         tech: ["Mobile Game", "Hybrid-Casual", "Google Play", "itch.io"],
-        links: { github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag" },
+        links: { github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag", itch: "https://servankaradag.itch.io" },
         pitch: {
           tr: "Google Play ve itch.io'da yayınlanan hibrit-casual bulmaca ve sanal evcil hayvan oyunu.",
           en: "Hybrid-casual puzzle & virtual pet game published on Google Play & itch.io.",
@@ -975,6 +979,59 @@
             de: "Warte, den lustigen Teil behalte ich!"
           }
         }
+      },
+      {
+        id: "pollodorado",
+        name: "Pollo Dorado",
+        category: "games",
+        color: "#dc2626",
+        tech: ["80s Retro-Noir", "Typing Tycoon", "Roguelite", "itch.io"],
+        links: { itch: "https://servankaradag.itch.io", github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag" },
+        pitch: {
+          tr: "KeyCluck ile 80'ler daktilo motoru, $CLCK borsası ve FBI baskınlarına karşı retro-noir tycoon.",
+          en: "80s cartel typist tycoon starring KeyCluck—mechanical typewriter, $CLCK stocks & FBI raids.",
+          de: "80er-Retro-Noir-Tipptycoon mit KeyCluck — Schreibmaschine, $CLCK-Börse & FBI-Razzien."
+        },
+        desc: {
+          tr: "Pollo Dorado: KeyCluck, 80'lerin Albuquerque'sinde geçen yüksek tempolu bir daktilo ve ekonomi simülasyonudur. Mekanik daktilo ses senteziyle yüksek WPM komboları yapın, $CLCK borsasında işlem açın, roguelite sözleşmelerle kuralları bükün ve FBI baskınlarını savuşturun.",
+          en: "Pollo Dorado: KeyCluck is an atmospheric 80s retro-noir typing and economic simulation set in Albuquerque. Hit high-speed WPM combos with tactile typewriter audio synthesis, trade $CLCK stocks, bend the rules with roguelite perks, and survive FBI raids.",
+          de: "Pollo Dorado: KeyCluck ist eine atmosphärische 80er-Retro-Noir-Tipp- und Wirtschaftssimulation. Erziele hohe WPM-Kombos mit mechanischem Schreibmaschinen-Sound, handle $CLCK-Aktien, nutze Roguelite-Verträge und wehre FBI-Razzien ab."
+        },
+        features: {
+          tr: [
+            "80'ler mekanik daktilo ses sentezi ve yüksek hızlı WPM komboları",
+            "Yazım performansına bağlı canlı $CLCK borsa terminali ve 5x3 slot",
+            "FBI baskınları, QTE düelloları ve Balatro tarzı roguelite sözleşmeler"
+          ],
+          en: [
+            "Authentic 80s tactile mechanical typewriter audio synthesis & WPM combos",
+            "Real-time $CLCK stock terminal & underground 5x3 Golden Cluck slot",
+            "Sudden-death FBI raids, typewriter duels & Balatro-style roguelite perks"
+          ],
+          de: [
+            "Authentische 80er-Schreibmaschinen-Audiosynthese & WPM-Kombos",
+            "Echtzeit-$CLCK-Börsenterminal & 5x3 Golden-Cluck-Video-Slot",
+            "FBI-Razzien, Tipp-Duelle & Roguelite-Vorteile im Balatro-Stil"
+          ]
+        },
+        quote: {
+          tr: "Tak-tak-tak! Defterler temiz, $CLCK uçuşta! 🐓",
+          en: "Clack-clack! Ledgers clean, $CLCK to the moon! 🐓",
+          de: "Klack-klack! Bücher sauber, $CLCK hebt ab! 🐓"
+        },
+        cameo: {
+          guestId: "trifactor",
+          guestLine: {
+            tr: "$CLCK tahtasında içeriden sızıntı mı var?",
+            en: "Detecting insider leaks on the $CLCK orderbook?",
+            de: "Gibt es Insider-Lecks im $CLCK-Orderbuch?"
+          },
+          hostReply: {
+            tr: "Şşşt! Müfettiş Sterling dinliyor, daktiloya devam!",
+            en: "Shhh! Inspector Sterling is listening—keep typing!",
+            de: "Pssst! Inspektor Sterling hört mit — weiter tippen!"
+          }
+        }
       }
     ];
 
@@ -985,11 +1042,20 @@
       ["kubi", "tasadefteri"],
       ["sortnscape", "gumgumok"],
       ["trifactor", "gumgumok"],
-      ["wohnsnap", "tasadefteri"]
+      ["wohnsnap", "tasadefteri"],
+      ["pollodorado", "trifactor"],
+      ["pollodorado", "valoria"]
     ];
 
     /* Live Banter Dialogues (Cycles every 7 seconds) */
     const BANTER_PAIRS = [
+      {
+        from: "pollodorado",
+        to: "trifactor",
+        tr: "$CLCK hissesi 120 WPM ile tavan yaptı!",
+        en: "$CLCK stock just rallied on a 120 WPM combo!",
+        de: "Die $CLCK-Aktie schießt bei 120 WPM durch die Decke!"
+      },
       {
         from: "valoria",
         to: "trifactor",
@@ -1034,8 +1100,18 @@
       }
     ];
 
+    /* Fix first banter pair structure to 2-line array */
+    BANTER_PAIRS[0] = {
+      from: "pollodorado",
+      to: "trifactor",
+      tr: ["$CLCK hissesi 120 WPM ile tavan yaptı!", "Sinyali aldım, FBI gelmeden karı realize et!"],
+      en: ["$CLCK stock just rallied on a 120 WPM combo!", "Signal locked—take profits before the Feds arrive!"],
+      de: ["$CLCK-Aktie steigt dank 120-WPM-Kombo!", "Signal erfasst — Gewinne sichern, bevor das FBI kommt!"]
+    };
+
     /* Studio Feed Group Chat Scripts */
     const STUDIO_FEED = [
+      { id: "pollodorado", tr: "Daktilo şeridi ısındı, FBI baskınını 115 WPM ile püskürttüm 🐓", en: "Typewriter ribbon smoking—fended off an FBI raid at 115 WPM 🐓", de: "Farbband glüht — FBI-Razzia mit 115 WPM abgewehrt 🐓" },
       { id: "wohnsnap", tr: "Bremen Mitte'de yeni ilan düştü, Telegram'a 0.4 saniyede ilettim.", en: "New listing in Bremen Mitte—pushed to Telegram in 0.4s.", de: "Neues Inserat in Bremen Mitte — in 0,4s an Telegram gesendet." },
       { id: "kubi", tr: "Benim yeni şarkının nakaratı herkesin diline dolanacak 🎵", en: "Wait till you hear the chorus of my new song 🎵", de: "Wartet ab, bis ihr den Refrain meines neuen Songs hört 🎵" },
       { id: "tasadefteri", tr: "Whisper zaman damgaları %100 oturdu, FFmpeg finali alıyor.", en: "Whisper timestamps aligned 100%, FFmpeg mastering now.", de: "Whisper-Zeitstempel sitzen zu 100%, FFmpeg mastert gerade." },
@@ -1043,7 +1119,7 @@
       { id: "trifactor", tr: "Makro haber akışında volatilite artıyor, hedge kalkanı aktif.", en: "Macro volatility rising—hedge shield engaged.", de: "Makro-Volatilität steigt — Hedge-Schutzschild aktiv." },
       { id: "gumgumok", tr: "Kimsenin manuel iş yapmasına izin vermiyorum, her şey tek tık.", en: "No manual chores on my watch—everything is one-click.", de: "Keine Handarbeit unter meiner Aufsicht — alles mit einem Klick." },
       { id: "sortnscape", tr: "Renkli taşları dizdim, şimdi biraz kestirme zamanı 💎", en: "Sorted all the colorful gems, time for a cozy nap 💎", de: "Alle bunten Edelsteine sortiert, Zeit für ein Nickerchen 💎" },
-      { id: "kubi", tr: "@Tasa Defteri sahneme biraz daha parlak mavi ekleyebilir miyiz?", en: "@Tasa Defteri can we add extra glossy blue to my scene?", de: "@Tasa Defteri können wir meiner Szene noch mehr Glanzblau geben?" },
+      { id: "kubi", tr: "@Kubi Engine sahneme biraz daha parlak mavi ekleyebilir miyiz?", en: "@Kubi Engine can we add extra glossy blue to my scene?", de: "@Kubi Engine können wir meiner Szene noch mehr Glanzblau geben?" },
       { id: "wohnsnap", tr: "Gece nöbeti bende, siz uyuyun ben ilanları tararım.", en: "I've got the night shift—sleep tight, I'll watch the radar.", de: "Ich übernehme die Nachtschicht — schlaft gut, das Radar läuft." }
     ];
 
@@ -1264,6 +1340,48 @@
                 <circle cx="50.2" cy="46.6" r="1" fill="#ffffff"/>
               </g>
               <path d="M36 57C38.2 59.2 41.8 59.2 44 57" stroke="#ffe4e6" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>`;
+
+        case "pollodorado":
+          return `
+            <svg viewBox="0 0 80 80" class="w-full h-full overflow-visible" fill="none">
+              <defs>
+                <radialGradient id="pdBody-${p}" cx="35%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#fde047"/>
+                  <stop offset="55%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#b45309"/>
+                </radialGradient>
+                <linearGradient id="pdVisor-${p}" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ef4444"/>
+                  <stop offset="100%" stop-color="#991b1b"/>
+                </linearGradient>
+                <filter id="pdSh-${p}" x="-20%" y="-20%" width="140%" height="150%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#dc2626" flood-opacity="0.34"/>
+                </filter>
+              </defs>
+              <!-- Red Rooster Comb -->
+              <path d="M32 20C32 13 38 11 41 16C43 11 50 12 50 19C54 17 57 21 54 26H29C28 22 30 20 32 20Z" fill="#dc2626"/>
+              <!-- Soft-3D Golden Rooster Head -->
+              <g filter="url(#pdSh-${p})">
+                <rect x="18" y="24" width="44" height="42" rx="20" fill="url(#pdBody-${p})"/>
+                <ellipse cx="29" cy="36" rx="6" ry="2.6" transform="rotate(-18 29 36)" fill="#ffffff" opacity="0.34"/>
+              </g>
+              <!-- Retro 80s Sun-Visor -->
+              <path d="M16 32C16 25.5 24 22 40 22C56 22 64 25.5 64 32L61 36C52 33 28 33 19 36L16 32Z" fill="url(#pdVisor-${p})"/>
+              <!-- Golden Star on Visor -->
+              <polygon points="40,24.5 41.3,27.3 44.3,27.6 42,29.6 42.7,32.5 40,31 37.3,32.5 38,29.6 35.7,27.6 38.7,27.3" fill="#fde047"/>
+              <!-- Expressive Tracking Eyes -->
+              <g class="mascot-eye-group">
+                <circle cx="31" cy="44" r="5" fill="#ffffff"/>
+                <circle class="mascot-pupil" data-cx="31" data-cy="44" cx="31" cy="44" r="2.5" fill="#451a03"/>
+                <circle cx="32.2" cy="42.7" r="1" fill="#ffffff"/>
+                <circle cx="49" cy="44" r="5" fill="#ffffff"/>
+                <circle class="mascot-pupil" data-cx="49" data-cy="44" cx="49" cy="44" r="2.5" fill="#451a03"/>
+                <circle cx="50.2" cy="42.7" r="1" fill="#ffffff"/>
+              </g>
+              <!-- Crispy Beak & Red Wattle -->
+              <path d="M35 52L40 48L45 52L40 56L35 52Z" fill="#ea580c"/>
+              <path d="M37 56C36 60 39 62 40 59C41 62 44 60 43 56" fill="#dc2626"/>
             </svg>`;
 
         case "sortnscape":
@@ -1688,9 +1806,16 @@
         .join("");
 
       document.getElementById("modalLinks").innerHTML = `
+        ${proj.links.itch ? `
+          <a href="${proj.links.itch}" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white transition-transform hover:scale-[1.02] active:scale-95 shadow-sm"
+             style="background-color: ${proj.color};">
+            <span>${t.viewItch}</span>
+          </a>
+        ` : ""}
         <a href="${proj.links.github}" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white transition-transform hover:scale-[1.02] active:scale-95 shadow-sm"
-           style="background-color: ${proj.color};">
+           class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold ${proj.links.itch ? "bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-white/15" : "text-white hover:scale-[1.02] active:scale-95 shadow-sm"} transition-all"
+           ${proj.links.itch ? "" : `style="background-color: ${proj.color};"`}>
           <span>${t.viewGithub}</span>
         </a>
         <a href="${proj.links.x}" target="_blank" rel="noopener noreferrer"
