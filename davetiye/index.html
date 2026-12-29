@@ -170,6 +170,7 @@
     }
     .envelope-box {
       position: relative;
+      z-index: 5;
       width: min(90vw, 440px);
       aspect-ratio: 4 / 2.7;
       border-radius: 20px;
@@ -250,7 +251,20 @@
       transition: transform 0.45s ease, opacity 0.45s ease;
     }
 
+    /* Maya & Kubi zarf üstü kapsayıcı */
+    #introCoupleWrap {
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    #introCoupleWrap.is-lifting,
+    .envelope-stage:has(#envelopeBox.is-opening) #introCoupleWrap {
+      transform: translateY(-75px) scale(0.95);
+    }
+
     /* Zarf açılma durumu */
+    .envelope-box.is-opening {
+      z-index: 25;
+    }
     .envelope-box.is-opening .wax-seal {
       animation: none;
       opacity: 0;
@@ -262,8 +276,8 @@
       z-index: 1;
     }
     .envelope-box.is-opening .envelope-letter {
-      transform: translateY(-58%) scale(1.03);
-      z-index: 5;
+      transform: translateY(-55%) translateZ(24px) scale(1.03);
+      z-index: 30;
     }
 
     /* ============================================================
@@ -413,7 +427,7 @@
     <!-- Maya & Kubi Zarfın Üstünden Bakıyor + Zarf -->
     <div class="envelope-stage relative z-10 flex flex-col items-center mt-5 sm:mt-7">
       <!-- Zarfın üstünde heyecanla bekleyen Maya & Kubi -->
-      <div class="w-48 h-32 sm:w-56 sm:h-36 -mb-10 z-20 relative pointer-events-none">
+      <div id="introCoupleWrap" class="w-48 h-32 sm:w-56 sm:h-36 -mb-10 z-10 relative pointer-events-none">
         <div id="introKubiSlot" class="w-full h-full"></div>
       </div>
 
@@ -1237,11 +1251,13 @@
       introOpened = true;
 
       const box = document.getElementById("envelopeBox");
+      const coupleWrap = document.getElementById("introCoupleWrap");
       const overlay = document.getElementById("introOverlay");
       const main = document.getElementById("mainContent");
 
       if (!skipDelay) {
         box.classList.add("is-opening");
+        if (coupleWrap) coupleWrap.classList.add("is-lifting");
         playOpenSound();
         spawnBurst(cw / 2, ch * 0.52, 72);
       }
