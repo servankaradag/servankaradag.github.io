@@ -3,31 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aslı &amp; Servan · Nişan Davetiyesi</title>
-  <meta name="description" content="Aslı ve Servan'ın nişan törenine davetlisiniz! 25 Ocak 2027 · Buket Davet Evi ve Organizasyon, Kepez / Antalya." />
+  <title>Servan Karadag · Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='50%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='40' font-weight='800' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Servan Karadag — Bremen merkezli yazılım geliştirici, bağımsız oyun yapımcısı ve sistem mimarı. Yaşayan dijital atölye ve portfolyo." />
 
-  <!-- Sosyal Medya / WhatsApp Paylaşım Kartı (Open Graph) -->
-  <meta property="og:title" content="Aslı & Servan — Nişanımıza Bekliyoruz" />
-  <meta property="og:description" content="25 Ocak 2027 Pazartesi · Buket Davet Evi ve Organizasyon, Kepez / Antalya. Animasyonlu davetiyeyi açmak için dokunun." />
-  <meta property="og:type" content="website" />
-
-  <!-- Altın A&S Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23f7e7a9'/%3E%3Cstop offset='50%25' stop-color='%23d4af37'/%3E%3Cstop offset='100%25' stop-color='%239b7520'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%230b1120'/%3E%3Crect x='4' y='4' width='56' height='56' rx='15' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='35' r='13' fill='none' stroke='url(%23g)' stroke-width='3.8'/%3E%3Cpolygon points='32,12 38,20 32,24 26,20' fill='%23e0f2fe' stroke='%23d4af37' stroke-width='1.5'/%3E%3C/svg%3E" />
-
-  <!-- Google Fonts: Türkçe (latin-ext) tam destekli lüks fontlar -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
           }
         }
       }
@@ -35,2108 +29,2050 @@
   </script>
 
   <style>
-    /* ============================================================
-       TEMA DEĞİŞKENLERİ: GECE ŞIKLIĞI (Varsayılan) & İNCİ FİLDİŞİ
-       ============================================================ */
     :root {
-      --bg-primary: #090e1c;
-      --bg-secondary: #10182b;
-      --bg-radial: radial-gradient(circle at 50% 0%, #1c2848 0%, #0b1224 55%, #070b15 100%);
-      --card-bg: rgba(16, 24, 43, 0.78);
-      --card-inner: rgba(10, 16, 32, 0.55);
-      --text-main: #f8f4e8;
-      --text-muted: #c8bfa9;
-      --text-soft: #96a0b5;
-      --gold-light: #f9ebc2;
-      --gold-mid: #d6b25e;
-      --gold-dark: #9a7426;
-      --gold-border: rgba(214, 178, 94, 0.38);
-      --gold-border-soft: rgba(214, 178, 94, 0.2);
-      --pill-bg: rgba(16, 24, 43, 0.72);
-      --env-body: linear-gradient(160deg, #162241 0%, #0e162b 100%);
-      --env-flap: linear-gradient(180deg, #213058 0%, #141f3a 100%);
-      --env-pocket: linear-gradient(180deg, #192647 0%, #0d1428 100%);
-      --shadow-card: 0 30px 90px -20px rgba(0, 0, 0, 0.75), 0 0 60px -15px rgba(214, 178, 94, 0.14);
+      --bg-color: #fafafa;
+      --surface: #ffffff;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --border-subtle: rgba(17, 24, 39, 0.08);
+    }
+    html.dark {
+      --bg-color: #0a0b0e;
+      --surface: #12141c;
+      --text-primary: #f9fafb;
+      --text-secondary: #9ca3af;
+      --border-subtle: rgba(255, 255, 255, 0.09);
     }
 
-    body[data-theme="pearl"] {
-      --bg-primary: #faf6ee;
-      --bg-secondary: #f3ece0;
-      --bg-radial: radial-gradient(circle at 50% 0%, #fffdf8 0%, #f6efe2 55%, #ede3d1 100%);
-      --card-bg: rgba(255, 252, 246, 0.88);
-      --card-inner: rgba(246, 239, 226, 0.75);
-      --text-main: #2a241b;
-      --text-muted: #5c503e;
-      --text-soft: #7f725d;
-      --gold-light: #e2c375;
-      --gold-mid: #b48a34;
-      --gold-dark: #7d5b18;
-      --gold-border: rgba(180, 138, 52, 0.42);
-      --gold-border-soft: rgba(180, 138, 52, 0.22);
-      --pill-bg: rgba(255, 252, 246, 0.88);
-      --env-body: linear-gradient(160deg, #fdf8ee 0%, #ede2cd 100%);
-      --env-flap: linear-gradient(180deg, #fffcf5 0%, #e7dac0 100%);
-      --env-pocket: linear-gradient(180deg, #f7f0e2 0%, #e3d4b8 100%);
-      --shadow-card: 0 28px 80px -22px rgba(92, 70, 35, 0.22), 0 0 40px -10px rgba(180, 138, 52, 0.12);
-    }
-
-    html, body {
-      min-height: 100%;
-      background-color: var(--bg-primary);
-      color: var(--text-main);
+    body {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
       overflow-x: hidden;
-      transition: background-color 0.45s ease, color 0.45s ease;
     }
 
-    .bg-luxury {
-      background: var(--bg-radial);
+    /* Animated Brand Dot */
+    @keyframes colorCycle {
+      0%   { background-color: #10b981; box-shadow: 0 0 12px rgba(16, 185, 129, 0.55); }
+      20%  { background-color: #3b82f6; box-shadow: 0 0 12px rgba(59, 130, 246, 0.55); }
+      40%  { background-color: #8b5cf6; box-shadow: 0 0 12px rgba(139, 92, 246, 0.55); }
+      60%  { background-color: #f97316; box-shadow: 0 0 12px rgba(249, 115, 22, 0.55); }
+      80%  { background-color: #f43f5e; box-shadow: 0 0 12px rgba(244, 63, 94, 0.55); }
+      100% { background-color: #10b981; box-shadow: 0 0 12px rgba(16, 185, 129, 0.55); }
+    }
+    .brand-dot {
+      animation: colorCycle 11s infinite ease-in-out;
     }
 
-    /* Parlayan Altın Yazı Gradyanı */
-    @keyframes goldShimmer {
-      0% { background-position: -200% center; }
-      100% { background-position: 200% center; }
-    }
-    .gold-text {
-      background: linear-gradient(
-        105deg,
-        var(--gold-dark) 0%,
-        var(--gold-mid) 25%,
-        var(--gold-light) 50%,
-        var(--gold-mid) 75%,
-        var(--gold-dark) 100%
-      );
-      background-size: 220% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: goldShimmer 7s linear infinite;
-    }
-
-    .gold-divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-mid), var(--gold-light), var(--gold-mid), transparent);
-    }
-
-    .luxury-card {
-      background: var(--card-bg);
-      border: 1px solid var(--gold-border);
-      box-shadow: var(--shadow-card);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-
-    .luxury-subcard {
-      background: var(--card-inner);
-      border: 1px solid var(--gold-border-soft);
-    }
-
-    .gold-btn {
-      background: linear-gradient(135deg, #d9b561 0%, #b88e33 50%, #f0d78c 100%);
-      background-size: 180% auto;
-      color: #161209;
-      box-shadow: 0 10px 28px -8px rgba(214, 178, 94, 0.55);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background-position 0.35s ease;
-    }
-    .gold-btn:hover {
-      background-position: right center;
-      transform: translateY(-2px);
-      box-shadow: 0 14px 32px -8px rgba(214, 178, 94, 0.72);
-    }
-    .gold-btn:active {
-      transform: scale(0.97);
-    }
-
-    .ghost-btn {
-      background: var(--pill-bg);
-      border: 1px solid var(--gold-border);
-      color: var(--text-main);
-      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
-    }
-    .ghost-btn:hover {
-      border-color: var(--gold-light);
-      transform: translateY(-2px);
-    }
-    .ghost-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* ============================================================
-       AÇILIR ZARF EKRANI (ENVELOPE INTRO)
-       ============================================================ */
-    .envelope-stage {
-      perspective: 1400px;
-    }
-    .envelope-box {
-      position: relative;
-      width: min(90vw, 440px);
-      aspect-ratio: 4 / 2.7;
-      border-radius: 20px;
-      background: var(--env-body);
-      border: 1px solid var(--gold-border);
-      box-shadow: 0 36px 90px -20px rgba(0, 0, 0, 0.65), 0 0 60px -10px rgba(214, 178, 94, 0.22);
-      transform-style: preserve-3d;
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
-    }
-    .envelope-flap {
+    /* Ambient Hero Mesh */
+    .hero-mesh {
       position: absolute;
-      inset: 0;
-      clip-path: polygon(0 0, 100% 0, 50% 58%);
-      background: var(--env-flap);
-      border-top-left-radius: 20px;
-      border-top-right-radius: 20px;
-      transform-origin: top center;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 4;
-      backface-visibility: hidden;
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.28));
+      inset: -100px -40px auto -40px;
+      height: 500px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+      filter: blur(90px);
+      background:
+        radial-gradient(circle at 18% 35%, rgba(16, 185, 129, 0.22), transparent 45%),
+        radial-gradient(circle at 48% 22%, rgba(59, 130, 246, 0.20), transparent 45%),
+        radial-gradient(circle at 78% 35%, rgba(139, 92, 246, 0.22), transparent 45%),
+        radial-gradient(circle at 62% 72%, rgba(244, 63, 94, 0.16), transparent 45%);
     }
-    .envelope-flap::after {
+    html.dark .hero-mesh {
+      opacity: 0.28;
+    }
+
+    /* Project Card & Ecosystem Highlight States */
+    .project-card {
+      position: relative;
+      z-index: 10;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease,
+                  opacity 0.3s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-border);
+      box-shadow: 0 20px 44px -18px var(--accent-glow);
+    }
+    .project-card::before {
       content: "";
       position: absolute;
       inset: 0;
-      clip-path: polygon(0 0, 100% 0, 50% 57%, 0 0);
-      border: 1px solid var(--gold-border);
-      pointer-events: none;
-    }
-    .envelope-pocket {
-      position: absolute;
-      inset: 0;
-      border-radius: 20px;
-      background: var(--env-pocket);
-      clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
-      z-index: 3;
-      pointer-events: none;
-    }
-    .envelope-letter {
-      position: absolute;
-      left: 7%;
-      right: 7%;
-      top: 10%;
-      bottom: 8%;
-      border-radius: 14px;
-      background: linear-gradient(160deg, #fffdf7 0%, #f5ebd4 100%);
-      border: 1px solid rgba(214, 178, 94, 0.65);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes sealPulse {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(214, 178, 94, 0.55); }
-      50%      { transform: translate(-50%, -50%) scale(1.06); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), 0 0 0 14px rgba(214, 178, 94, 0); }
-    }
-    .wax-seal {
-      position: absolute;
-      left: 50%;
-      top: 56%;
-      width: 78px;
-      height: 78px;
-      border-radius: 999px;
-      z-index: 6;
-      background: radial-gradient(circle at 32% 28%, #f8e3a1 0%, #d2a847 42%, #8d6418 100%);
-      border: 2px solid #fff2c6;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #2c1e05;
-      cursor: pointer;
-      animation: sealPulse 2.6s ease-in-out infinite;
-      transition: transform 0.45s ease, opacity 0.45s ease;
-    }
-
-    /* Zarf açılma durumu */
-    .envelope-box.is-opening .wax-seal {
-      animation: none;
+      border-radius: inherit;
+      background: radial-gradient(380px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), var(--accent-soft), transparent 65%);
       opacity: 0;
-      transform: translate(-50%, -50%) scale(0.4) rotate(20deg);
+      transition: opacity 0.3s ease;
       pointer-events: none;
     }
-    .envelope-box.is-opening .envelope-flap {
-      transform: rotateX(170deg);
-      z-index: 1;
+    .project-card:hover::before {
+      opacity: 1;
     }
-    .envelope-box.is-opening .envelope-letter {
-      transform: translateY(-58%) scale(1.03);
-      z-index: 5;
+    .project-card.partner-glow {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 1px var(--accent-border), 0 14px 32px -14px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+    .project-card.dimmed {
+      opacity: 0.55;
     }
 
-    /* ============================================================
-       MAYA & KUBİ GALA ANİMASYONLARI
-       ============================================================ */
-    @keyframes kubiFloat {
-      0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
-      50%      { transform: translateY(-8px) rotate(1deg); }
+    /* Soft-3D Mascot Animations */
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%      { transform: translateY(-6px) rotate(1.2deg); }
     }
-    @keyframes mayaFloat {
-      0%, 100% { transform: translateY(0px) rotate(0.8deg); }
-      50%      { transform: translateY(-8px) rotate(-1deg); }
-    }
-    @keyframes kubiJump {
+    @keyframes mascotSpringJump {
       0%   { transform: translateY(0) scale(1, 1); }
-      18%  { transform: translateY(6px) scale(1.08, 0.9); }
-      48%  { transform: translateY(-24px) scale(0.95, 1.08); }
-      74%  { transform: translateY(-5px) scale(1.04, 0.96); }
-      100% { transform: translateY(0) scale(1, 1); }
+      20%  { transform: translateY(3px) scale(1.12, 0.86); }
+      50%  { transform: translateY(-22px) scale(0.92, 1.12) rotate(-4deg); }
+      75%  { transform: translateY(-4px) scale(1.06, 0.94) rotate(2deg); }
+      100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
     }
-    @keyframes heartFloat {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50%      { transform: translateY(-5px) scale(1.12); }
+    .mascot-float {
+      animation: mascotFloat 3.6s ease-in-out infinite;
+      transform-origin: center bottom;
     }
-    @keyframes diamondTwinkle {
-      0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.7; }
-      50%      { transform: scale(1.3) rotate(25deg); opacity: 1; }
-    }
-    @keyframes haloPulse {
-      0%, 100% { transform: scale(0.95); opacity: 0.35; }
-      50%      { transform: scale(1.08); opacity: 0.65; }
-    }
-    @keyframes revealUp {
-      from { opacity: 0; transform: translateY(28px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes bubblePop {
-      0%   { opacity: 0; transform: translateY(10px) scale(0.9); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+    .mascot-jump {
+      animation: mascotSpringJump 0.62s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
 
-    .kubi-float {
-      animation: kubiFloat 3.8s ease-in-out infinite;
-      transform-origin: center bottom;
-    }
-    .char-maya-bob {
-      transform-box: fill-box;
-      transform-origin: center bottom;
-      animation: mayaFloat 3.6s ease-in-out infinite;
-    }
-    .char-kubi-bob {
-      transform-box: fill-box;
-      transform-origin: center bottom;
-      animation: kubiFloat 3.6s ease-in-out infinite 0.35s;
-    }
-    .center-ring-bob {
+    /* Automatic Blinking */
+    .mascot-eye-group {
       transform-box: fill-box;
       transform-origin: center;
-      animation: heartFloat 2.8s ease-in-out infinite;
+      transition: transform 0.08s ease;
     }
-    .kubi-jump {
-      animation: kubiJump 0.68s cubic-bezier(0.22, 1, 0.36, 1) !important;
-    }
-    .kubi-eye-group {
-      transform-box: fill-box;
-      transform-origin: center;
-      transition: transform 0.09s ease;
-    }
-    .kubi-eye-group.is-blinking {
+    .mascot-eye-group.is-blinking {
       transform: scaleY(0.08);
     }
-    .diamond-spark {
+
+    /* Radar & Orbit Accents inside SVGs */
+    @keyframes radarPing {
+      0%   { transform: scale(0.75); opacity: 0.85; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+    .svg-radar-ring {
       transform-box: fill-box;
       transform-origin: center;
-      animation: diamondTwinkle 1.8s ease-in-out infinite;
+      animation: radarPing 2s ease-out infinite;
     }
-    .halo-glow {
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .svg-orbit {
       transform-box: fill-box;
       transform-origin: center;
-      animation: haloPulse 3.2s ease-in-out infinite;
+      animation: slowSpin 9s linear infinite;
     }
-    .reveal-item {
+
+    /* Signal Line SVG Animation */
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 48; }
+      to   { stroke-dashoffset: 0; }
+    }
+    .signal-path {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 1.6s linear infinite;
+    }
+
+    /* Modal & Cameo Transitions */
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-panel {
+      animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Guest Cameo Peek from Bottom-Right */
+    .cameo-wrap {
+      transform: translate(115%, 16px);
       opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      pointer-events: none;
     }
-    .reveal-item.is-visible {
+    .cameo-wrap.is-visible {
+      transform: translate(0, 0);
       opacity: 1;
-      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Speech Bubble Pop */
+    @keyframes bubbleIn {
+      0%   { opacity: 0; transform: translateY(8px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     .bubble-anim {
-      animation: bubblePop 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: bubbleIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Zarf açılmadan önce ana sayfa gizli */
-    #mainContent.is-hidden-intro {
+    /* Studio Chat Drawer */
+    .chat-drawer {
+      transform: translateY(16px) scale(0.96);
       opacity: 0;
       pointer-events: none;
-      max-height: 100vh;
-      overflow: hidden;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
     }
-    #mainContent {
-      transition: opacity 0.9s ease;
+    .chat-drawer.is-open {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
     }
-    #introOverlay {
-      transition: opacity 0.7s ease, visibility 0.7s ease;
-    }
-    #introOverlay.is-closed {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.32); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.52); }
   </style>
 </head>
-<body data-theme="midnight" class="bg-luxury antialiased selection:bg-amber-400/30">
+<body class="antialiased selection:bg-sky-500/20 selection:text-sky-600 dark:selection:text-sky-300">
 
-  <!-- ARKA PLAN PARILTI & KONFETİ CANVAS (Tam Ekran, Duyarlı) -->
-  <canvas id="particleCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#fafafa]/80 dark:bg-[#0a0b0e]/80 border-b border-gray-200/70 dark:border-white/10 transition-colors">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-2.5 h-2.5 rounded-full brand-dot inline-block"></span>
+        <span class="font-bold tracking-tight text-base sm:text-lg text-gray-900 dark:text-white group-hover:opacity-80 transition-opacity">
+          Servan Karadag
+        </span>
+      </a>
 
-  <!-- ==================== ÜST KONTROL ÇUBUĞU ==================== -->
-  <header class="fixed top-3 right-3 sm:top-5 sm:right-5 z-50 flex items-center gap-2">
-    <button id="themeToggle" type="button" aria-label="Tema değiştir"
-      class="ghost-btn backdrop-blur-md px-3.5 py-2 rounded-full text-xs font-medium flex items-center gap-1.5 shadow-lg">
-      <span id="themeIcon">🌙</span>
-      <span id="themeLabel" class="hidden sm:inline">Gece</span>
-    </button>
-
-    <button id="soundToggle" type="button" aria-label="Sesi aç veya kapat"
-      class="ghost-btn backdrop-blur-md px-3.5 py-2 rounded-full text-xs font-medium flex items-center gap-1.5 shadow-lg">
-      <span id="soundIcon">🔔</span>
-      <span id="soundLabel" class="hidden sm:inline">Ses Açık</span>
-    </button>
-  </header>
-
-  <!-- ==================== AÇILIR ZARF EKRANI (INTRO) ==================== -->
-  <section id="introOverlay" class="fixed inset-0 z-40 flex flex-col items-center justify-center px-5 py-10 bg-luxury">
-    <!-- Hafif üst başlık -->
-    <div class="text-center mb-6 sm:mb-8 relative z-10">
-      <p class="text-[11px] sm:text-xs font-medium tracking-[0.28em] uppercase" style="color: var(--gold-mid);">
-        Özel Bir Davetiniz Var
-      </p>
-      <h2 class="font-serif italic text-2xl sm:text-3xl mt-1.5" style="color: var(--text-main);">
-        Maya ve Kubi size bir haber getirdi
-      </h2>
-    </div>
-
-    <!-- Maya & Kubi Zarfın Üstünden Bakıyor + Zarf -->
-    <div class="envelope-stage relative z-10 flex flex-col items-center mt-5 sm:mt-7">
-      <!-- Zarfın üstünde heyecanla bekleyen Maya & Kubi -->
-      <div class="w-48 h-32 sm:w-56 sm:h-36 -mb-10 z-20 relative pointer-events-none">
-        <div id="introKubiSlot" class="w-full h-full"></div>
-      </div>
-
-      <!-- Zarf -->
-      <div id="envelopeBox" class="envelope-box cursor-pointer" role="button" tabindex="0" aria-label="Davetiyeyi açmak için dokunun">
-        <!-- İçinden Çıkan Mektup Kartı -->
-        <div class="envelope-letter px-4 text-center">
-          <span class="text-[10px] font-semibold uppercase tracking-[0.26em] text-amber-800/80">Nişan Davetiyesi</span>
-          <span class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Aslı &amp; Servan</span>
-          <span class="text-[11px] font-medium text-amber-900/75 mt-1">25 Ocak 2027 · Antalya</span>
+      <!-- Controls: Language Switcher + Theme Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center p-1 rounded-full bg-gray-200/70 dark:bg-white/5 border border-gray-200/80 dark:border-white/10 text-xs font-mono font-medium" role="group" aria-label="Language Switcher">
+          <button type="button" data-lang="tr" class="lang-btn px-2.5 py-1 rounded-full transition-all">TR</button>
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-full transition-all">EN</button>
+          <button type="button" data-lang="de" class="lang-btn px-2.5 py-1 rounded-full transition-all">DE</button>
         </div>
 
-        <!-- Alt Cep & Yan Üçgenler -->
-        <div class="envelope-pocket"></div>
+        <button id="themeToggle" type="button" aria-label="Toggle theme"
+          class="w-9 h-9 rounded-full flex items-center justify-center bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 hover:scale-105 active:scale-95 transition-all shadow-sm">
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-        <!-- Üst Kapak -->
-        <div class="envelope-flap"></div>
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="relative">
+    <div class="hero-mesh" aria-hidden="true"></div>
 
-        <!-- Altın Balmumu Mühür -->
-        <button id="waxSealBtn" type="button" class="wax-seal" aria-label="Mührü aç ve davetiyeyi görüntüle">
-          <span class="font-serif font-bold text-lg tracking-wider">A&amp;S</span>
+    <!-- HERO SECTION -->
+    <section class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-10 sm:pb-14">
+      <div class="max-w-3xl">
+        <!-- Status Pill -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-white/5 border border-gray-200/80 dark:border-white/10 text-xs font-mono text-gray-600 dark:text-gray-300 mb-6 shadow-sm">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span id="heroBadge">Bremen, Almanya · Üretmeye & Keşfetmeye Açık</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 id="heroTitle" class="text-4xl sm:text-5xl md:text-[3.45rem] font-extrabold tracking-tight text-gray-900 dark:text-white leading-[1.12] mb-5"></h1>
+
+        <!-- Bio -->
+        <p id="heroBio" class="text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl mb-8"></p>
+
+        <!-- Actions & Socials -->
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#projects" id="heroCta"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-sm font-semibold hover:opacity-90 active:scale-95 transition-all shadow-sm">
+            <span>Projeleri Keşfet</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+
+          <a href="https://github.com/servankaradag" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-sm font-medium text-gray-700 dark:text-gray-200 hover:border-gray-300 dark:hover:border-white/25 transition-all">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <a href="https://x.com/ServanKaradag" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-sm font-medium text-gray-700 dark:text-gray-200 hover:border-gray-300 dark:hover:border-white/25 transition-all">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            <span>X / Twitter</span>
+          </a>
+
+          <button id="contactBtn" type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-sm font-medium text-gray-700 dark:text-gray-200 hover:border-gray-300 dark:hover:border-white/25 transition-all">
+            <svg class="w-4 h-4 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span id="contactBtnLabel">İletişim</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS & LIVING ECOSYSTEM ==================== -->
+    <section id="projects" class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pb-28">
+      <!-- Section Header + Filters -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 id="projectsHeading" class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 dark:text-white"></h2>
+          <p id="projectsSub" class="text-sm text-gray-500 dark:text-gray-400 mt-1"></p>
+        </div>
+        <div id="filterBar" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <!-- LIVE BANTER BAR (2 Connected Characters Exchanging Witty Lines Every 7s) -->
+      <div id="liveBanterBar" class="mb-7 rounded-2xl bg-white/85 dark:bg-[#12141c]/85 backdrop-blur-md border border-gray-200/80 dark:border-white/10 p-3.5 sm:px-5 sm:py-3.5 shadow-sm transition-all">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-gray-400 dark:text-gray-500 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="banterLabel">Canlı Atölye Sinyali</span>
+          </div>
+
+          <div id="banterContent" class="flex-1 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4 text-xs sm:text-sm">
+            <!-- Populated dynamically -->
+          </div>
+
+          <button id="nextBanterBtn" type="button" aria-label="Next dialogue"
+            class="self-end md:self-center px-2.5 py-1 rounded-full text-[11px] font-mono text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white bg-gray-100/80 dark:bg-white/5 hover:bg-gray-200/70 dark:hover:bg-white/10 transition-colors shrink-0">
+            ↻
+          </button>
+        </div>
+      </div>
+
+      <!-- BENTO PROJECT GRID + BEHIND-CARDS SVG SIGNAL LAYER -->
+      <div id="gridContainer" class="relative">
+        <!-- SVG Signal Lines Layer -->
+        <svg id="signalSvg" class="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible" aria-hidden="true"></svg>
+
+        <!-- Project Cards Grid -->
+        <div id="projectGrid" class="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-gray-200/70 dark:border-white/10 py-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-gray-500 dark:text-gray-400">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full brand-dot inline-block"></span>
+        <span id="footerSignoff"></span>
+      </div>
+      <div class="flex items-center gap-3 font-mono text-xs">
+        <span class="px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-white/10 text-gray-700 dark:text-gray-300 border border-gray-200/80 dark:border-white/10">servankaradag.github.io</span>
+        <span>© <span id="yearSpan"></span> Servan Karadag</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAIL MODAL (WITH CAMEO STAGE) ==================== -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalBackdrop" class="absolute inset-0"></div>
+
+    <div id="modalCard" class="modal-panel relative z-10 w-full max-w-2xl max-h-[90vh] flex flex-col rounded-3xl bg-white dark:bg-[#12141c] border border-gray-200/80 dark:border-white/10 shadow-2xl overflow-hidden">
+      <!-- Top Color Bar -->
+      <div id="modalAccentBar" class="h-1.5 w-full shrink-0"></div>
+
+      <!-- Subtle Ambient Header Glow -->
+      <div id="modalGlow" class="absolute top-0 left-0 right-0 h-44 pointer-events-none opacity-15 dark:opacity-20 blur-3xl"></div>
+
+      <!-- Modal Header -->
+      <div class="relative z-10 px-6 sm:px-8 pt-6 pb-4 flex items-start justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3.5">
+          <div id="modalHeaderMascot" class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"></div>
+          <div>
+            <span id="modalCategory" class="text-[11px] font-mono uppercase tracking-wider font-semibold"></span>
+            <h3 id="modalTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-tight"></h3>
+          </div>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Close modal"
+          class="w-9 h-9 rounded-full flex items-center justify-center bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors shrink-0">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
         </button>
       </div>
 
-      <!-- Açma İpucu -->
-      <button id="openInviteBtn" type="button"
-        class="mt-8 gold-btn px-7 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase flex items-center gap-2">
-        <span>Davetiyeyi Aç</span>
-        <span aria-hidden="true">✨</span>
-      </button>
+      <!-- Modal Scrollable Body -->
+      <div class="relative z-10 px-6 sm:px-8 pb-5 overflow-y-auto space-y-5 flex-1">
+        <p id="modalDesc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed"></p>
 
-      <button id="skipIntroDownload" type="button"
-        class="mt-3 text-[11px] sm:text-xs underline underline-offset-4 opacity-75 hover:opacity-100 transition-opacity"
-        style="color: var(--text-muted);">
-        veya zarfı atlayıp doğrudan görüntüle
-      </button>
-    </div>
-  </section>
-
-  <!-- ==================== ANA ANİMASYONLU DAVETİYE ==================== -->
-  <main id="mainContent" class="relative z-10 is-hidden-intro px-4 sm:px-6 pt-16 sm:pt-20 pb-20">
-    <div class="max-w-3xl mx-auto space-y-8 sm:space-y-10">
-
-      <!-- ====== 1. ANA GÖSTERİŞLİ DAVETİYE KARTI ====== -->
-      <section class="luxury-card relative rounded-[2rem] sm:rounded-[2.5rem] px-6 sm:px-12 py-12 sm:py-16 text-center overflow-hidden">
-        <!-- İnce İç Altın Çerçeve -->
-        <div class="pointer-events-none absolute inset-3 sm:inset-5 rounded-[1.5rem] sm:rounded-[2rem]" style="border: 1px solid var(--gold-border-soft);"></div>
-
-        <!-- Köşe Süslemeleri (SVG Altın Filigranlar) -->
-        <svg class="pointer-events-none absolute top-4 left-4 sm:top-6 sm:left-6 w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 64 64" fill="none" style="color: var(--gold-mid);">
-          <path d="M4 58V18C4 10.268 10.268 4 18 4H58" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M12 46V20C12 15.582 15.582 12 20 12H46" stroke="currentColor" stroke-width="1" opacity="0.65"/>
-          <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
-          <path d="M22 4C22 9 19 12 12 12C12 19 9 22 4 22" stroke="currentColor" stroke-width="1" opacity="0.7"/>
-        </svg>
-        <svg class="pointer-events-none absolute top-4 right-4 sm:top-6 sm:right-6 w-12 h-12 sm:w-16 sm:h-16 -scale-x-100" viewBox="0 0 64 64" fill="none" style="color: var(--gold-mid);">
-          <path d="M4 58V18C4 10.268 10.268 4 18 4H58" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M12 46V20C12 15.582 15.582 12 20 12H46" stroke="currentColor" stroke-width="1" opacity="0.65"/>
-          <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
-          <path d="M22 4C22 9 19 12 12 12C12 19 9 22 4 22" stroke="currentColor" stroke-width="1" opacity="0.7"/>
-        </svg>
-        <svg class="pointer-events-none absolute bottom-4 left-4 sm:bottom-6 sm:left-6 w-12 h-12 sm:w-16 sm:h-16 -scale-y-100" viewBox="0 0 64 64" fill="none" style="color: var(--gold-mid);">
-          <path d="M4 58V18C4 10.268 10.268 4 18 4H58" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M12 46V20C12 15.582 15.582 12 20 12H46" stroke="currentColor" stroke-width="1" opacity="0.65"/>
-          <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
-          <path d="M22 4C22 9 19 12 12 12C12 19 9 22 4 22" stroke="currentColor" stroke-width="1" opacity="0.7"/>
-        </svg>
-        <svg class="pointer-events-none absolute bottom-4 right-4 sm:bottom-6 sm:right-6 w-12 h-12 sm:w-16 sm:h-16 scale-[-1]" viewBox="0 0 64 64" fill="none" style="color: var(--gold-mid);">
-          <path d="M4 58V18C4 10.268 10.268 4 18 4H58" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M12 46V20C12 15.582 15.582 12 20 12H46" stroke="currentColor" stroke-width="1" opacity="0.65"/>
-          <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
-          <path d="M22 4C22 9 19 12 12 12C12 19 9 22 4 22" stroke="currentColor" stroke-width="1" opacity="0.7"/>
-        </svg>
-
-        <!-- Üst Eyebrow -->
-        <div class="relative z-10 inline-flex items-center gap-3 mb-5">
-          <span class="w-6 sm:w-10 h-px" style="background: var(--gold-mid);"></span>
-          <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.26em]" style="color: var(--gold-mid);">
-            Nişan Töreni
-          </span>
-          <span class="w-6 sm:w-10 h-px" style="background: var(--gold-mid);"></span>
+        <!-- Highlights -->
+        <div>
+          <h4 id="modalFeaturesHeading" class="text-xs font-mono uppercase tracking-wider text-gray-400 dark:text-gray-500 font-semibold mb-2.5"></h4>
+          <ul id="modalFeatures" class="space-y-2"></ul>
         </div>
 
-        <!-- GALA KIYAFETLİ MAYA & KUBİ ÇİFTİ (Etkileşimli!) -->
-        <div class="relative z-10 flex flex-col items-center justify-center my-2 sm:my-4">
-          <div id="kubiSpeechWrap" class="min-h-[36px] mb-2 flex items-center justify-center px-2">
-            <div id="kubiSpeech" class="bubble-anim px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-medium shadow-md"
-                 style="background: linear-gradient(135deg, rgba(168,139,219,0.95), rgba(56,158,230,0.95)); color: #fff;">
-              Maya &amp; Kubi: Aslı ve Servan için hazırız! 💍
-            </div>
-          </div>
+        <!-- Tech Stack -->
+        <div>
+          <h4 id="modalTechHeading" class="text-xs font-mono uppercase tracking-wider text-gray-400 dark:text-gray-500 font-semibold mb-2.5"></h4>
+          <div id="modalTech" class="flex flex-wrap gap-2"></div>
+        </div>
 
-          <button id="heroKubiBtn" type="button" class="relative group cursor-pointer focus:outline-none" aria-label="Maya ve Kubi ile etkileşime geç">
-            <!-- Arka Hale Parıltısı -->
-            <div class="halo-glow absolute inset-0 rounded-full blur-2xl -z-10"
-                 style="background: radial-gradient(circle, rgba(214,178,94,0.42) 0%, rgba(168,139,219,0.24) 45%, rgba(56,158,230,0.22) 70%, transparent 85%);"></div>
-            <div id="heroKubiSlot" class="w-64 h-44 sm:w-80 sm:h-52 transition-transform group-hover:scale-[1.03]"></div>
+        <!-- Links -->
+        <div id="modalLinks" class="flex flex-wrap items-center gap-3 pt-1"></div>
+      </div>
+
+      <!-- INTERACTIVE BOTTOM STAGE (HOST MASCOT + GUEST CAMEO) -->
+      <div id="modalStage" class="relative shrink-0 h-32 sm:h-36 border-t border-gray-200/70 dark:border-white/10 px-5 sm:px-8 flex items-end justify-between overflow-hidden select-none">
+        <!-- Stage hint -->
+        <div id="stageHint" class="absolute top-2 left-5 sm:left-8 text-[10px] font-mono opacity-60 pointer-events-none"></div>
+
+        <!-- Host Mascot + Speech Bubble (Left/Center) -->
+        <div class="relative flex items-end gap-3 pb-3 z-10 max-w-[55%]">
+          <button id="hostMascotBtn" type="button" class="cursor-pointer focus:outline-none group shrink-0" aria-label="Interact with mascot">
+            <div id="hostMascotSlot" class="mascot-float w-16 h-16 sm:w-[74px] sm:h-[74px] transition-transform group-hover:scale-105"></div>
           </button>
-
-          <p class="text-[10px] sm:text-[11px] tracking-wider uppercase mt-1 opacity-65" style="color: var(--text-soft);">
-            Maya &amp; Kubi'ye dokun ve kutlamayı başlat ✨
-          </p>
+          <div id="hostBubbleSlot" class="mb-4"></div>
         </div>
 
-        <!-- Çift İsimleri -->
-        <div class="relative z-10 mt-3 sm:mt-4">
-          <h1 class="font-serif font-semibold leading-none tracking-tight text-5xl sm:text-7xl md:text-[5.2rem] gold-text py-1">
-            Aslı
-          </h1>
-          <div class="flex items-center justify-center gap-4 my-1 sm:my-2">
-            <span class="w-12 sm:w-20 h-px" style="background: linear-gradient(90deg, transparent, var(--gold-mid));"></span>
-            <span class="font-serif italic text-3xl sm:text-4xl" style="color: var(--gold-mid);">&amp;</span>
-            <span class="w-12 sm:w-20 h-px" style="background: linear-gradient(270deg, transparent, var(--gold-mid));"></span>
-          </div>
-          <h1 class="font-serif font-semibold leading-none tracking-tight text-5xl sm:text-7xl md:text-[5.2rem] gold-text py-1">
-            Servan
-          </h1>
-        </div>
-
-        <!-- Romantik Davet Metni -->
-        <p class="relative z-10 font-serif italic text-xl sm:text-2xl mt-7 sm:mt-8 max-w-xl mx-auto leading-relaxed" style="color: var(--text-main);">
-          “Hayatımızın en güzel bölümüne birlikte ilk adımı atıyoruz…”
-        </p>
-        <p class="relative z-10 text-sm sm:text-[15px] mt-3 max-w-lg mx-auto leading-relaxed" style="color: var(--text-muted);">
-          Bu özel günümüzde sevincimizi ve heyecanımızı siz değerli ailemiz ve dostlarımızla paylaşmaktan büyük mutluluk ve onur duyarız. Nişanımıza bekliyoruz!
-        </p>
-
-        <!-- Altın Ayırıcı -->
-        <div class="gold-divider relative z-10 max-w-xs mx-auto my-8"></div>
-
-        <!-- Tarih Bloğu -->
-        <div class="relative z-10 flex items-center justify-center gap-5 sm:gap-9">
-          <div class="text-right w-24 sm:w-28">
-            <span class="block text-[10px] sm:text-xs uppercase tracking-[0.22em]" style="color: var(--text-soft);">Gün</span>
-            <span class="font-serif text-lg sm:text-2xl font-semibold" style="color: var(--text-main);">Pazartesi</span>
-          </div>
-
-          <div class="px-5 sm:px-7 py-2 sm:py-3 rounded-2xl luxury-subcard text-center">
-            <span class="block text-[10px] sm:text-xs font-semibold uppercase tracking-[0.25em]" style="color: var(--gold-mid);">Ocak</span>
-            <span class="block font-serif text-4xl sm:text-6xl font-bold leading-none gold-text my-0.5">25</span>
-            <span class="block text-xs sm:text-sm font-medium tracking-[0.2em]" style="color: var(--text-muted);">2027</span>
-          </div>
-
-          <div class="text-left w-24 sm:w-28">
-            <span class="block text-[10px] sm:text-xs uppercase tracking-[0.22em]" style="color: var(--text-soft);">Saat</span>
-            <span id="eventTimeDisplay" class="font-serif text-lg sm:text-2xl font-semibold" style="color: var(--text-main);">19:00</span>
-          </div>
-        </div>
-
-        <!-- Hızlı Aksiyonlar -->
-        <div class="relative z-10 flex flex-wrap items-center justify-center gap-3 mt-9">
-          <button id="celebrateBtn" type="button" class="gold-btn px-5 py-3 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2">
-            <span>Konfeti Yağdır</span>
-            <span>🎉</span>
-          </button>
-          <a href="#downloadSection" class="ghost-btn px-5 py-3 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2">
-            <span>Davetiyeyi İndir</span>
-            <span>📥</span>
-          </a>
-        </div>
-      </section>
-
-      <!-- ====== 2. CANLI GERİ SAYIM ====== -->
-      <section class="reveal-item luxury-card rounded-[2rem] px-6 sm:px-10 py-8 sm:py-10 text-center">
-        <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.26em] mb-1" style="color: var(--gold-mid);">
-          Büyük Güne Kalan Süre
-        </p>
-        <h2 class="font-serif text-2xl sm:text-3xl font-semibold mb-6" style="color: var(--text-main);">
-          Birlikte Sayıyoruz
-        </h2>
-
-        <div id="countdownGrid" class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-lg mx-auto">
-          <div class="luxury-subcard rounded-2xl py-3.5 sm:py-5 px-1">
-            <span id="cdDays" class="block font-serif text-3xl sm:text-5xl font-bold gold-text leading-none">00</span>
-            <span class="block text-[9px] sm:text-[11px] uppercase tracking-[0.18em] mt-2" style="color: var(--text-soft);">Gün</span>
-          </div>
-          <div class="luxury-subcard rounded-2xl py-3.5 sm:py-5 px-1">
-            <span id="cdHours" class="block font-serif text-3xl sm:text-5xl font-bold gold-text leading-none">00</span>
-            <span class="block text-[9px] sm:text-[11px] uppercase tracking-[0.18em] mt-2" style="color: var(--text-soft);">Saat</span>
-          </div>
-          <div class="luxury-subcard rounded-2xl py-3.5 sm:py-5 px-1">
-            <span id="cdMinutes" class="block font-serif text-3xl sm:text-5xl font-bold gold-text leading-none">00</span>
-            <span class="block text-[9px] sm:text-[11px] uppercase tracking-[0.18em] mt-2" style="color: var(--text-soft);">Dakika</span>
-          </div>
-          <div class="luxury-subcard rounded-2xl py-3.5 sm:py-5 px-1">
-            <span id="cdSeconds" class="block font-serif text-3xl sm:text-5xl font-bold gold-text leading-none">00</span>
-            <span class="block text-[9px] sm:text-[11px] uppercase tracking-[0.18em] mt-2" style="color: var(--text-soft);">Saniye</span>
-          </div>
-        </div>
-
-        <p id="countdownDoneMsg" class="hidden font-serif italic text-2xl sm:text-3xl gold-text mt-4">
-          Bugün bizim günümüz! Mutluluğumuza hoş geldiniz 💍
-        </p>
-      </section>
-
-      <!-- ====== 3. MEKAN & ADRES ====== -->
-      <section class="reveal-item luxury-card rounded-[2rem] px-6 sm:px-10 py-9 sm:py-11 text-center">
-        <div class="w-12 h-12 rounded-2xl luxury-subcard mx-auto flex items-center justify-center text-2xl mb-4">
-          📍
-        </div>
-        <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.26em] mb-1" style="color: var(--gold-mid);">
-          Tören Yeri
-        </p>
-        <h2 class="font-serif text-3xl sm:text-4xl font-semibold mb-3" style="color: var(--text-main);">
-          Buket Davet Evi ve Organizasyon
-        </h2>
-        <p class="text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-7" style="color: var(--text-muted);">
-          Ritim Antalya sitesi BUKET DAVET EVİ, Hüsnü Karakaş, Hasan Polatkan Cad. 17/AD (A101 yanı), 07320 Kepez / Antalya, Türkiye
-        </p>
-
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <a id="mapsLink"
-             href="https://www.google.com/maps/search/?api=1&query=Buket+Davet+Evi+Ritim+Antalya+Hasan+Polatkan+Cad+17%2FAD+Kepez+Antalya&query_place_id=ChIJmfe0q0KFwxQRVmIUexGnQbY"
-             target="_blank" rel="noopener noreferrer"
-             class="gold-btn px-5 py-3 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2">
-            <span>Google Haritalar'da Aç</span>
-            <span>↗</span>
-          </a>
-
-          <button id="copyAddressBtn" type="button" class="ghost-btn px-5 py-3 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2">
-            <span>Adresi Kopyala</span>
-            <span>📋</span>
-          </button>
-
-          <button id="downloadIcsBtn" type="button" class="ghost-btn px-5 py-3 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2">
-            <span>Takvime Ekle (.ics)</span>
-            <span>📅</span>
+        <!-- Guest Cameo Character Peeking from Bottom-Right -->
+        <div id="cameoWrap" class="cameo-wrap relative flex flex-col items-end pb-2.5 z-20 max-w-[46%]">
+          <div id="cameoBubbleSlot" class="mb-1.5"></div>
+          <button id="cameoBtn" type="button" class="group flex items-center gap-2 cursor-pointer focus:outline-none">
+            <span id="cameoHintPill" class="opacity-0 group-hover:opacity-100 transition-opacity px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold bg-gray-900 dark:bg-white text-white dark:text-gray-900 shadow-sm whitespace-nowrap"></span>
+            <div id="cameoMascotSlot" class="w-12 h-12 sm:w-14 sm:h-14 transition-transform group-hover:scale-110 group-hover:-rotate-3"></div>
           </button>
         </div>
-      </section>
-
-      <!-- ====== 4. İNDİRİLEBİLİR DAVETİYE STÜDYOSU (CANVAS -> HD PNG) ====== -->
-      <section id="downloadSection" class="reveal-item luxury-card rounded-[2rem] px-6 sm:px-10 py-9 sm:py-11 text-center">
-        <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.26em] mb-1" style="color: var(--gold-mid);">
-          Hatıra &amp; Paylaşım
-        </p>
-        <h2 class="font-serif text-3xl sm:text-4xl font-semibold mb-2" style="color: var(--text-main);">
-          İndirilebilir Davetiye Kartı
-        </h2>
-        <p class="text-sm max-w-lg mx-auto mb-7" style="color: var(--text-muted);">
-          Seçili temayla uyumlu, WhatsApp, Instagram Hikaye veya baskıya hazır yüksek çözünürlüklü PNG kartını tek tıkla indirebilirsiniz.
-        </p>
-
-        <!-- Format Seçimi -->
-        <div class="inline-flex items-center p-1 rounded-full luxury-subcard mb-6 text-xs font-medium">
-          <button type="button" data-format="story" class="format-btn px-4 py-2 rounded-full transition-all">
-            Hikaye (1080×1920)
-          </button>
-          <button type="button" data-format="post" class="format-btn px-4 py-2 rounded-full transition-all">
-            Kart (1080×1350)
-          </button>
-        </div>
-
-        <!-- Canlı Önizleme Tuvali -->
-        <div class="flex justify-center mb-7">
-          <div class="rounded-2xl overflow-hidden shadow-2xl p-1.5" style="border: 1px solid var(--gold-border); background: var(--card-inner);">
-            <canvas id="exportPreviewCanvas" class="block rounded-xl max-w-full h-auto" style="max-height: 430px; width: auto;"></canvas>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <button id="downloadPngBtn" type="button" class="gold-btn px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2">
-            <span>PNG Olarak İndir</span>
-            <span>⬇️</span>
-          </button>
-          <button id="whatsappShareBtn" type="button" class="ghost-btn px-5 py-3.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2">
-            <span>WhatsApp'ta Paylaş</span>
-            <span>💬</span>
-          </button>
-          <button id="copyLinkBtn" type="button" class="ghost-btn px-5 py-3.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2">
-            <span>Linki Kopyala</span>
-            <span>🔗</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- ====== ALT BİLGİ ====== -->
-      <footer class="text-center pt-2 pb-6 space-y-2">
-        <div class="gold-divider max-w-[140px] mx-auto mb-4"></div>
-        <p class="font-serif italic text-lg sm:text-xl" style="color: var(--gold-mid);">
-          Sevgi ve mutlulukla, Aslı &amp; Servan
-        </p>
-        <p class="text-[11px] tracking-wide" style="color: var(--text-soft);">
-          Maya &amp; Kubi ile sevgiyle hazırlandı ·
-          <a href="https://servankaradag.github.io" class="underline underline-offset-4 hover:opacity-80">servankaradag.github.io</a>
-        </p>
-      </footer>
-
-    </div>
-  </main>
-
-  <!-- ==================== TOAST BİLDİRİMİ ==================== -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
-    <div class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-2xl flex items-center gap-2 whitespace-nowrap"
-         style="background: linear-gradient(135deg, #d9b561, #b88e33); color: #161209;">
-      <span id="toastText">Hazır!</span>
+      </div>
     </div>
   </div>
 
-  <!-- ==================== UYGULAMA & ANİMASYON MOTORU ==================== -->
+  <!-- ==================== FLOATING "EKİP SOHBETİ" (LIVE STUDIO FEED) ==================== -->
+  <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <!-- High-Contrast Chat Drawer -->
+    <div id="chatDrawer" class="chat-drawer w-[320px] sm:w-[360px] rounded-3xl bg-[#ffffff] dark:bg-[#141824] border border-slate-200 dark:border-slate-700/80 shadow-2xl overflow-hidden flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-4 py-3.5 bg-[#f8fafc] dark:bg-[#1a2030] border-b border-slate-200 dark:border-slate-700/80 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          </span>
+          <span id="chatTitle" class="text-sm font-bold text-[#0f172a] dark:text-[#f8fafc]"></span>
+        </div>
+        <button id="closeChatBtn" type="button" aria-label="Close studio chat"
+          class="w-7 h-7 rounded-full flex items-center justify-center text-[#334155] dark:text-[#cbd5e1] bg-slate-200/70 dark:bg-slate-700/60 hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Messages List -->
+      <div id="chatMessages" class="p-4 space-y-3 max-h-[300px] overflow-y-auto bg-[#ffffff] dark:bg-[#141824] text-xs sm:text-[13px]"></div>
+
+      <!-- Drawer Footer -->
+      <div class="px-4 py-3 border-t border-slate-200 dark:border-slate-700/80 bg-[#f8fafc] dark:bg-[#1a2030] flex items-center justify-between gap-2">
+        <span id="chatFooterHint" class="text-[11px] font-mono text-[#475569] dark:text-[#94a3b8]"></span>
+        <button id="pingStudioBtn" type="button"
+          class="px-3.5 py-1.5 rounded-full bg-[#0f172a] dark:bg-[#f8fafc] text-[#ffffff] dark:text-[#0f172a] text-xs font-semibold hover:opacity-90 active:scale-95 transition-all shrink-0 shadow-sm">
+        </button>
+      </div>
+    </div>
+
+    <!-- High-Contrast Floating Pill Trigger Button -->
+    <button id="chatToggleBtn" type="button"
+      class="group flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#ffffff] dark:bg-[#141824] border border-slate-300 dark:border-slate-600 shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:scale-95 transition-all">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+      </span>
+      <span id="chatPillLabel" class="text-xs sm:text-sm font-semibold text-[#0f172a] dark:text-[#f8fafc]"></span>
+    </button>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-20 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-2xl bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastText"></span>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
     /* ============================================================
-       1. DAVETİYE BİLGİLERİ (Saat veya metin değişimi buradan tek yerden yapılır)
+       1. TRANSLATIONS (TR / EN / DE)
        ============================================================ */
-    const INVITE = {
-      bride: "Aslı",
-      groom: "Servan",
-      coupleLabel: "Aslı & Servan",
-      eventName: "Nişan Töreni",
-      dateDisplay: "25 Ocak 2027",
-      dayDisplay: "Pazartesi",
-      timeDisplay: "19:00", // <-- Kesin saat belli olunca burayı güncellemen yeterli!
-      isoStart: "2027-01-25T19:00:00+03:00", // Türkiye (Antalya) UTC+3
-      isoEndIcs: "20270125T200000Z", // 23:00 TRT (UTC+3 -> UTC 20:00)
-      isoStartIcs: "20270125T160000Z", // 19:00 TRT (UTC+3 -> UTC 16:00)
-      venueName: "Buket Davet Evi ve Organizasyon",
-      address: "Ritim Antalya sitesi BUKET DAVET EVİ, Hüsnü Karakaş, Hasan Polatkan Cad. 17/AD a101 yanı, 07320 Kepez/Antalya, Türkiye",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Buket+Davet+Evi+Ritim+Antalya+Hasan+Polatkan+Cad+17%2FAD+Kepez+Antalya&query_place_id=ChIJmfe0q0KFwxQRVmIUexGnQbY",
-      inviteUrl: "https://servankaradag.github.io/davetiye",
-      kubiQuotes: [
-        "Maya & Kubi: Aslı ve Servan için hazırız! 💍",
-        "Kubi: Smokinim ve papyonum yakışmış mı? 🤵",
-        "Maya: Duvak ve sarı çiçeğimle çok heyecanlıyım! 🌸",
-        "Maya & Kubi: 25 Ocak 2027'de Antalya'dayız! ✨",
-        "Kubi: Buket Davet Evi'nde hepinizi bekliyoruz! 💐",
-        "Maya: Davetiyemizi indirip paylaşabilirsiniz! 📸",
-        "Maya & Kubi: Bir ömür boyu mutluluklar! 💜💙"
-      ]
+    const UI_TEXT = {
+      tr: {
+        badge: "Bremen, Almanya · Üretmeye & Keşfetmeye Açık",
+        heroTitleHtml: `Merhaba, ben Servan.<br /><span class="bg-gradient-to-r from-emerald-500 via-blue-500 to-violet-500 bg-clip-text text-transparent">Rengarenk dijital dünyalar</span> inşa ediyorum.`,
+        heroBio: "Bremen'de yaşayan bir yazılımcı, bağımsız oyun geliştirici ve sistem mimarıyım. Gerçek hayat problemlerini çözen SaaS araçları, otonom medya/veri sistemleri ve ruhu olan oyunlar üretiyorum.",
+        heroCta: "Projeleri Keşfet",
+        contact: "İletişim",
+        projectsHeading: "Yaşayan Dijital Atölye",
+        projectsSub: "Kartların üzerine gelerek projeler arası sinyal bağlarını gör, tıkla ve karakterlerle tanış.",
+        banterLabel: "Canlı Sinyal",
+        explore: "Projeyi Aç",
+        featuresHeading: "Öne Çıkan Özellikler",
+        techHeading: "Teknoloji Yığını",
+        stageHint: "karaktere tıkla ✨",
+        goToProject: "Projeye git →",
+        viewGithub: "GitHub",
+        viewX: "X / Twitter",
+        viewItch: "itch.io'da Oyna",
+        footerSignoff: "Bremen'de özenle tasarlandı ve kodlandı.",
+        contactCopied: "GitHub & X üzerinden ulaşabilirsin: @servankaradag",
+        chatPill: "8 karakter aktif",
+        chatTitle: "Ekip Sohbeti · Canlı",
+        chatFooterHint: "Bir karaktere tıkla →",
+        pingStudio: "Sohbeti Canlandır",
+        categories: {
+          all: "Tümü",
+          saas: "SaaS & Otomasyon",
+          games: "Oyunlar",
+          ai: "Yapay Zeka & Medya"
+        }
+      },
+      en: {
+        badge: "Bremen, Germany · Building & Exploring",
+        heroTitleHtml: `Hi, I'm Servan.<br />I build <span class="bg-gradient-to-r from-emerald-500 via-blue-500 to-violet-500 bg-clip-text text-transparent">colorful digital worlds</span>.`,
+        heroBio: "I'm a developer, indie game creator, and systems architect based in Bremen. I craft practical SaaS tools, autonomous data/media pipelines, and games with soul.",
+        heroCta: "Explore Projects",
+        contact: "Contact",
+        projectsHeading: "Living Digital Studio",
+        projectsSub: "Hover any card to reveal live signal connections, click to meet the mascots inside.",
+        banterLabel: "Live Banter",
+        explore: "Open Project",
+        featuresHeading: "Key Highlights",
+        techHeading: "Tech Stack",
+        stageHint: "click the mascot ✨",
+        goToProject: "Go to project →",
+        viewGithub: "GitHub",
+        viewX: "X / Twitter",
+        viewItch: "Play on itch.io",
+        footerSignoff: "Thoughtfully designed and coded in Bremen.",
+        contactCopied: "Reach out anytime via GitHub or X: @servankaradag",
+        chatPill: "8 characters active",
+        chatTitle: "Studio Feed · Live",
+        chatFooterHint: "Click any mascot →",
+        pingStudio: "Ping Studio",
+        categories: {
+          all: "All",
+          saas: "SaaS & Automation",
+          games: "Games",
+          ai: "AI & Media"
+        }
+      },
+      de: {
+        badge: "Bremen, Deutschland · Offen für Neues",
+        heroTitleHtml: `Hallo, ich bin Servan.<br />Ich erschaffe <span class="bg-gradient-to-r from-emerald-500 via-blue-500 to-violet-500 bg-clip-text text-transparent">farbenfrohe digitale Welten</span>.`,
+        heroBio: "Ich bin Softwareentwickler, Indie-Game-Creator und Systemarchitekt in Bremen. Ich baue praxisnahe SaaS-Tools, autonome Daten-/Medien-Pipelines und Spiele mit Seele.",
+        heroCta: "Projekte entdecken",
+        contact: "Kontakt",
+        projectsHeading: "Lebendiges Digital-Studio",
+        projectsSub: "Fahre über eine Karte für Signalverbindungen und klicke, um die Charaktere zu treffen.",
+        banterLabel: "Live-Signal",
+        explore: "Projekt öffnen",
+        featuresHeading: "Highlights",
+        techHeading: "Technologien",
+        stageHint: "klick den Charakter ✨",
+        goToProject: "Zum Projekt →",
+        viewGithub: "GitHub",
+        viewX: "X / Twitter",
+        viewItch: "Auf itch.io spielen",
+        footerSignoff: "Mit Sorgfalt in Bremen entworfen und programmiert.",
+        contactCopied: "Schreib mir gerne über GitHub oder X: @servankaradag",
+        chatPill: "8 Charaktere aktiv",
+        chatTitle: "Team-Chat · Live",
+        chatFooterHint: "Charakter anklicken →",
+        pingStudio: "Team anpingen",
+        categories: {
+          all: "Alle",
+          saas: "SaaS & Automatisierung",
+          games: "Spiele",
+          ai: "KI & Medien"
+        }
+      }
     };
 
     /* ============================================================
-       2. UYGULAMA DURUMU
+       2. THE 8 PROJECTS + CONNECTIONS + CAMEO SCRIPTS
        ============================================================ */
-    let currentTheme = "midnight";
-    let exportFormat = "story"; // "story" (1080x1920) | "post" (1080x1350)
-    let soundEnabled = true;
-    let audioCtx = null;
-    let quoteIndex = 0;
-    let introOpened = false;
-    let toastTimer = null;
+    const PROJECTS = [
+      {
+        id: "kubi",
+        name: "Kubi Abenteuer",
+        category: "ai",
+        color: "#3b82f6",
+        tech: ["3D Animation", "YouTube", "AI Pipeline", "DE & TR"],
+        links: { github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag" },
+        pitch: {
+          tr: "YouTube'da Almanca ve Türkçe 3D animasyonlu çocuk müzik & komedi evreni.",
+          en: "3D animated children's music & comedy universe on YouTube (DE & TR).",
+          de: "3D-animiertes Kindermusik- und Comedy-Universum auf YouTube (DE & TR)."
+        },
+        desc: {
+          tr: "Kubi Abenteuer, neşeli mavi küp karakter Kubi'nin başrolde olduğu, çocuklar için hazırlanan Almanca ve Türkçe 3D animasyon müzik ve macera serisidir. Tutarlı karakter tasarımı ve yaratıcı görsel üretim hattıyla büyür.",
+          en: "Kubi Abenteuer is a playful 3D animated children's music and comedy universe on YouTube starring Kubi, a cheerful blue cube explorer. Crafted in both German and Turkish with a consistent character pipeline.",
+          de: "Kubi Abenteuer ist ein liebevolles 3D-animiertes Kindermusik- und Comedy-Universum auf YouTube mit dem fröhlichen blauen Würfel Kubi — zweisprachig auf Deutsch und Türkisch."
+        },
+        features: {
+          tr: [
+            "Kubi'nin Maceraları & Kubi Abenteuer çift dilli YouTube serisi",
+            "Tutarlı 3D karakter tasarımı ve akıcı sahne üretimi",
+            "Neşeli, ritmik ve çocuklar için özenle kurgulanmış hikayeler"
+          ],
+          en: [
+            "Bilingual German & Turkish children's songs and comedy shorts",
+            "Consistent 3D character design and streamlined scene pipeline",
+            "Bright, joyful, and child-friendly visual storytelling"
+          ],
+          de: [
+            "Zweisprachige Kinderlieder und Abenteuer auf Deutsch & Türkisch",
+            "Konsistentes 3D-Charakterdesign und strukturierte Szenen-Pipeline",
+            "Fröhliche, kindgerechte und farbenfrohe Bildsprache"
+          ]
+        },
+        quote: {
+          tr: "La la la! Yeni şarkı yolda! 🎵",
+          en: "La la la! New song coming up! 🎵",
+          de: "La la la! Neues Lied unterwegs! 🎵"
+        },
+        cameo: {
+          guestId: "tasadefteri",
+          guestLine: {
+            tr: "Yeni bölümün render'ı %98'de, hazır mısın?",
+            en: "New episode render is at 98%, ready?",
+            de: "Render der neuen Folge bei 98%, bereit?"
+          },
+          hostReply: {
+            tr: "Harika! Şarkıyı hemen söylemeye başlıyorum!",
+            en: "Awesome! Warming up my vocals right now!",
+            de: "Super! Ich wärme schon mal meine Stimme auf!"
+          }
+        }
+      },
+      {
+        id: "tasadefteri",
+        name: "Kubi Engine",
+        category: "ai",
+        color: "#f43f5e",
+        tech: ["Node.js", "Whisper", "Playwright", "FFmpeg"],
+        links: { github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag" },
+        pitch: {
+          tr: "Whisper ses hizalama ve canlı infografiklerle otonom video & sahne üretim motoru.",
+          en: "Automated video & scene production engine with Whisper alignment & living-canvas infographics.",
+          de: "Automatisierte Video- & Szenen-Engine mit Whisper-Sync & Living-Canvas-Infografiken."
+        },
+        desc: {
+          tr: "Kubi Engine, ses ve metinden başlayarak kelime bazlı senkronize altyazılar, canlı HTML/Canvas infografikleri ve sinematik kurgu üreten uçtan uca bir otonom video otomasyon motorudur.",
+          en: "Kubi Engine is an end-to-end automated video pipeline transforming scripts and audio into word-synced living-canvas infographics and edits via Node.js, Whisper, Playwright, and FFmpeg.",
+          de: "Die Kubi Engine verwandelt Skripte und Audio mithilfe von Node.js, Whisper, Playwright und FFmpeg automatisch in wortgenaue Living-Canvas-Infografiken und fertige Schnitte."
+        },
+        features: {
+          tr: [
+            "Whisper ile kelime düzeyinde zaman damgalı ses hizalama",
+            "Playwright üzerinden canlı animasyonlu Canvas sahne yakalama",
+            "FFmpeg ile otomatik kurgu, miksaj ve yüksek kaliteli render"
+          ],
+          en: [
+            "Word-level audio timestamping and alignment via Whisper",
+            "Headless living-canvas infographic rendering with Playwright",
+            "Automated FFmpeg compositing, mixing, and mastering"
+          ],
+          de: [
+            "Wortgenaue Audio-Synchronisation mit Whisper",
+            "Headless Living-Canvas-Infografik-Rendering mit Playwright",
+            "Automatisches FFmpeg-Compositing und Mastering"
+          ]
+        },
+        quote: {
+          tr: "Motor! Sahne 60fps render ediliyor 🎬",
+          en: "Action! Rendering frame at 60fps 🎬",
+          de: "Klappe! Szene rendert mit 60fps 🎬"
+        },
+        cameo: {
+          guestId: "wohnsnap",
+          guestLine: {
+            tr: "Bremen kira grafiğini infografik yapalım mı?",
+            en: "Want to turn Bremen rent stats into an infographic?",
+            de: "Sollen wir Bremer Mietdaten als Infografik bauen?"
+          },
+          hostReply: {
+            tr: "Veriyi gönder, canlı tuval hemen çizsin!",
+            en: "Send the JSON—living canvas is ready!",
+            de: "Schick die Daten, Living Canvas ist bereit!"
+          }
+        }
+      },
+      {
+        id: "wohnsnap",
+        name: "Wohnsnap",
+        category: "saas",
+        color: "#10b981",
+        tech: ["Python", "Telegram Bot", "SQLite", "Real-Time Radar"],
+        links: { github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag" },
+        pitch: {
+          tr: "Almanya kiralık ev ilanları için gerçek zamanlı radar ve anlık Telegram bildirim botu.",
+          en: "Real-time German rental apartment radar & instant Telegram alert bot.",
+          de: "Echtzeit-Wohnungsradar für Deutschland mit sofortigen Telegram-Benachrichtigungen."
+        },
+        desc: {
+          tr: "Wohnsnap, Almanya'daki yoğun kiralık daire piyasasında yeni ilanları saniyeler içinde yakalayan otonom bir radar sistemidir. SQLite tabanlı kalıcı takip ile tekrarları önler ve kriterlere uyan fırsatları anında Telegram'a gönderir.",
+          en: "Wohnsnap is an autonomous apartment-hunting radar built for Germany's fast-moving rental market. Backed by SQLite persistence to eliminate duplicates, it scores matching listings and dispatches instant Telegram alerts.",
+          de: "Wohnsnap ist ein autonomes Wohnungsradar für den schnellen deutschen Mietmarkt. Mit SQLite-Persistenz gegen Duplikate filtert es passende Angebote und sendet sofortige Telegram-Meldungen."
+        },
+        features: {
+          tr: [
+            "Saniyeler içinde yeni ilan tarama ve anlık Telegram bildirimi",
+            "SQLite ile kalıcı ilan hafızası ve akıllı filtreleme",
+            "Bremen ve Almanya geneli düşük gecikmeli 7/24 çalışma"
+          ],
+          en: [
+            "Sub-minute listing detection with instant Telegram push alerts",
+            "SQLite persistence to prevent duplicate notifications",
+            "Low-latency 24/7 operation tailored for Bremen & Germany"
+          ],
+          de: [
+            "Sekundenschnelle Inseratserkennung mit Telegram-Sofortmeldungen",
+            "SQLite-Datenbank zur Vermeidung doppelter Benachrichtigungen",
+            "Ressourcenschonender 24/7-Betrieb für Bremen & Deutschland"
+          ]
+        },
+        quote: {
+          tr: "Bremen'de yeni ilan düştü! Ping! 🏠",
+          en: "Fresh Bremen listing spotted! Ping! 🏠",
+          de: "Neue Wohnung in Bremen gefunden! Ping! 🏠"
+        },
+        cameo: {
+          guestId: "kubi",
+          guestLine: {
+            tr: "Bana uygun mavi bir oda düştü mü?",
+            en: "Any cozy blue rooms popped up for me?",
+            de: "Ist ein blaues Zimmer für mich dabei?"
+          },
+          hostReply: {
+            tr: "Bremen'de yeni ilan geldi, linki attım!",
+            en: "Fresh Bremen listing just dropped—sent the link!",
+            de: "Gerade in Bremen reingekommen, Link ist raus!"
+          }
+        }
+      },
+      {
+        id: "trifactor",
+        name: "Tri-Factor Protocol",
+        category: "saas",
+        color: "#8b5cf6",
+        tech: ["Python", "Quant Research", "Crypto & Forex", "Macro News"],
+        links: { github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag" },
+        pitch: {
+          tr: "Kripto, forex ve makro haberler için nicel algoritmik işlem & mikro-yapı ekosistemi.",
+          en: "Quantitative algorithmic trading & market-microstructure ecosystem (Crypto, Forex, Macro).",
+          de: "Quantitatives Trading- & Markt-Mikrostruktur-Ökosystem (Krypto, Forex, Makro)."
+        },
+        desc: {
+          tr: "Tri-Factor Protocol; likidite, piyasa mikro-yapısı ve makro haber sinyallerini birleştiren çok faktörlü bir algoritmik araştırma ve işlem altyapısıdır. Disiplinli risk yönetimi ve backtest odaklı mimariye sahiptir.",
+          en: "Tri-Factor Protocol is a multi-factor quantitative research and algorithmic trading ecosystem combining liquidity, market microstructure, and macro news signals across crypto and forex.",
+          de: "Das Tri-Factor Protocol vereint Liquidität, Markt-Mikrostruktur und Makro-News-Signale zu einem quantitativen Forschungs- und Handelssystem für Krypto und Forex."
+        },
+        features: {
+          tr: [
+            "Üç faktörlü sinyal füzyonu: likidite, yapı ve makro haberler",
+            "Kripto ve Forex pariteleri için modüler backtest motoru",
+            "Otomatik risk/hedge kontrolü ve canlı telemetri"
+          ],
+          en: [
+            "Tri-factor signal fusion: liquidity, structure, and macro news",
+            "Modular backtesting engine for crypto and forex pairs",
+            "Automated risk controls and real-time telemetry"
+          ],
+          de: [
+            "Drei-Faktoren-Signalfusion: Liquidität, Struktur und Makro-News",
+            "Modulare Backtesting-Engine für Krypto und Forex",
+            "Automatisiertes Risikomanagement und Live-Telemetrie"
+          ]
+        },
+        quote: {
+          tr: "Alpha sinyali kilitlendi ⚡",
+          en: "Alpha signal locked in ⚡",
+          de: "Alpha-Signal erfasst ⚡"
+        },
+        cameo: {
+          guestId: "valoria",
+          guestLine: {
+            tr: "İpek Yolu'nda baharat fiyatları tavan yaptı!",
+            en: "Spice prices on the Silk Road just spiked!",
+            de: "Die Gewürzpreise auf der Seidenstraße explodieren!"
+          },
+          hostReply: {
+            tr: "Arbitraj fırsatı mı? Hemen tarıyorum!",
+            en: "Arbitrage opportunity? Scanning the orderbook!",
+            de: "Arbitrage-Chance? Ich scanne sofort die Märkte!"
+          }
+        }
+      },
+      {
+        id: "gumgumok",
+        name: "GumGumok",
+        category: "saas",
+        color: "#f97316",
+        tech: ["SaaS Platform", "Automation", "TypeScript", "Workflows"],
+        links: { github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag" },
+        pitch: {
+          tr: "Modern iş akışları için tasarlanmış hızlı, modüler SaaS otomasyon platformu.",
+          en: "Modern SaaS automation & workflow platform built for effortless flow.",
+          de: "Moderne SaaS-Automatisierungs- und Workflow-Plattform."
+        },
+        desc: {
+          tr: "GumGumok, tekrarlayan dijital süreçleri sadeleştiren ve akıcı bir deneyime dönüştüren modern bir SaaS otomasyon platformudur. Hızlı arayüzü ve temiz mimarisiyle ekiplere zaman kazandırır.",
+          en: "GumGumok is a modern SaaS automation and workflow platform crafted to turn complex digital processes into effortless, snappy routines with clean modular architecture.",
+          de: "GumGumok ist eine moderne SaaS-Automatisierungsplattform, die komplexe digitale Abläufe in schnelle, mühelose Workflows mit sauberer Architektur verwandelt."
+        },
+        features: {
+          tr: [
+            "Sürtünmesiz, hızlı ve sezgisel modern web arayüzü",
+            "Tekrarlayan görevleri bağlayan akıllı otomasyon blokları",
+            "Ölçeklenebilir ve modüler SaaS altyapısı"
+          ],
+          en: [
+            "Frictionless, snappy, and intuitive modern web interface",
+            "Smart automation blocks connecting repetitive tasks",
+            "Scalable and cleanly structured SaaS foundation"
+          ],
+          de: [
+            "Reibungslose, schnelle und intuitive moderne Web-Oberfläche",
+            "Smarte Automatisierungsbausteine für wiederkehrende Aufgaben",
+            "Skalierbare und sauber strukturierte SaaS-Architektur"
+          ]
+        },
+        quote: {
+          tr: "Tüm akışlar otomasyonda, rahat ol! ⚙️",
+          en: "All workflows automated, sit back! ⚙️",
+          de: "Alle Workflows laufen automatisch! ⚙️"
+        },
+        cameo: {
+          guestId: "sortnscape",
+          guestLine: {
+            tr: "Biri şu dağınıklığı toplamama yardım etsin!",
+            en: "Someone help me sort out this mess!",
+            de: "Hilft mir jemand beim Aufräumen?"
+          },
+          hostReply: {
+            tr: "Sistemi otomasyona bağladım, tertemiz!",
+            en: "Hooked it into an automation—spotless!",
+            de: "Schon automatisiert — alles blitzblank!"
+          }
+        }
+      },
+      {
+        id: "valoria",
+        name: "Caravans of Valoria",
+        category: "games",
+        color: "#eab308",
+        tech: ["Godot 4", "GDScript", "28 Lanterns", "Strategy"],
+        links: { github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag" },
+        pitch: {
+          tr: "14. yüzyıl İpek Yolu ve Doğu Akdeniz'de geçen ortaçağ tüccar strateji oyunu.",
+          en: "14th-century Silk Road & Eastern Mediterranean medieval merchant strategy game.",
+          de: "Mittelalterliches Händler-Strategiespiel auf der Seidenstraße des 14. Jahrhunderts."
+        },
+        desc: {
+          tr: "28 Lanterns çatısı altında Godot 4 ile geliştirilen Caravans of Valoria, oyuncuyu 14. yüzyılın ticaret yollarına götürür. Kervan rotalarını yönetin, dinamik pazar ekonomisini okuyun ve şehir devletleriyle diplomasi yürütün.",
+          en: "Built in Godot 4 under 28 Lanterns, Caravans of Valoria places you on the 14th-century Silk Road and Eastern Mediterranean. Manage caravan routes, dynamic markets, and medieval diplomacy.",
+          de: "Entwickelt mit Godot 4 unter 28 Lanterns führt Caravans of Valoria auf die Handelsrouten des 14. Jahrhunderts. Leite Karawanen, dynamische Märkte und Diplomatie."
+        },
+        features: {
+          tr: [
+            "Dinamik arz-talep ekonomisi ve tarihi İpek Yolu rotaları",
+            "Kervan yönetimi, riskli yolculuklar ve politik entrika",
+            "Godot 4 ile geliştirilmiş atmosferik dünya haritası"
+          ],
+          en: [
+            "Dynamic supply-and-demand economy across Silk Road routes",
+            "Caravan management, perilous journeys, and political intrigue",
+            "Atmospheric world map and UI crafted in Godot 4"
+          ],
+          de: [
+            "Dynamische Angebots- und Nachfragewirtschaft entlang der Seidenstraße",
+            "Karawanen-Management, gefährliche Reisen und politische Intrigen",
+            "Atmosphärische Weltkarte entwickelt in Godot 4"
+          ]
+        },
+        quote: {
+          tr: "Fenerler yandı, kervan yola çıktı! 🏮",
+          en: "Lanterns lit, the caravan departs! 🏮",
+          de: "Laternen an, die Karawane zieht los! 🏮"
+        },
+        cameo: {
+          guestId: "trifactor",
+          guestLine: {
+            tr: "Doğu Akdeniz'de baharat arbitrajı görüyorum!",
+            en: "Detecting a spice arbitrage in the Levant!",
+            de: "Ich sehe eine Gewürz-Arbitrage im Mittelmeer!"
+          },
+          hostReply: {
+            tr: "Kervanı hemen o limana yönlendirdim!",
+            en: "Rerouting the caravan to that port now!",
+            de: "Karawane wird sofort umgeleitet!"
+          }
+        }
+      },
+      {
+        id: "sortnscape",
+        name: "Sort 'n' Scape",
+        category: "games",
+        color: "#06b6d4",
+        tech: ["Mobile Game", "Hybrid-Casual", "Google Play", "itch.io"],
+        links: { github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag", itch: "https://servankaradag.itch.io" },
+        pitch: {
+          tr: "Google Play ve itch.io'da yayınlanan hibrit-casual bulmaca ve sanal evcil hayvan oyunu.",
+          en: "Hybrid-casual puzzle & virtual pet game published on Google Play & itch.io.",
+          de: "Hybrid-Casual-Puzzle- & virtuelles Haustierspiel auf Google Play & itch.io."
+        },
+        desc: {
+          tr: "Sort 'n' Scape, rahatlatıcı sıralama bulmacalarını sevimli bir sanal evcil hayvan ve yaşam alanı geliştirme döngüsüyle birleştirir. Hem Google Play hem de itch.io üzerinde oyuncularla buluşan keyifli bir mobil oyundur.",
+          en: "Sort 'n' Scape blends satisfying sorting puzzles with a cozy virtual pet and habitat progression loop. Published on Google Play and itch.io for relaxing, rewarding play sessions.",
+          de: "Sort 'n' Scape verbindet entspannende Sortier-Puzzles mit einem gemütlichen virtuellen Haustier- und Dekorationssystem auf Google Play und itch.io."
+        },
+        features: {
+          tr: [
+            "Rahatlatıcı sıralama bulmacaları ve akıcı seviye tasarımı",
+            "Sevimli sanal evcil hayvan bakımı ve oda özelleştirme",
+            "Google Play ve itch.io'da yayınlanmış eksiksiz oyun"
+          ],
+          en: [
+            "Satisfying sorting puzzle mechanics with smooth progression",
+            "Charming virtual pet care and cozy room customization",
+            "Shipped and live on both Google Play and itch.io"
+          ],
+          de: [
+            "Befriedigende Sortier-Mechaniken mit sanfter Lernkurve",
+            "Liebevolle Haustierpflege und Raumgestaltung",
+            "Veröffentlicht auf Google Play und itch.io"
+          ]
+        },
+        quote: {
+          tr: "Zıp zıp! Tüm taşlar sıralandı! 💎",
+          en: "Boing! All gems neatly sorted! 💎",
+          de: "Hüpf! Alle Edelsteine sortiert! 💎"
+        },
+        cameo: {
+          guestId: "gumgumok",
+          guestLine: {
+            tr: "Sıralama işini otomasyona bağlayalım mı?",
+            en: "Want me to automate that sorting queue?",
+            de: "Soll ich das Sortieren für dich automatisieren?"
+          },
+          hostReply: {
+            tr: "Dur, en eğlenceli kısmını ben yapayım!",
+            en: "Hold on, let me keep the fun part!",
+            de: "Warte, den lustigen Teil behalte ich!"
+          }
+        }
+      },
+      {
+        id: "pollodorado",
+        name: "Pollo Dorado",
+        category: "games",
+        color: "#dc2626",
+        tech: ["80s Retro-Noir", "Typing Tycoon", "Roguelite", "itch.io"],
+        links: { itch: "https://servankaradag.itch.io", github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag" },
+        pitch: {
+          tr: "KeyCluck ile 80'ler daktilo motoru, $CLCK borsası ve FBI baskınlarına karşı retro-noir tycoon.",
+          en: "80s cartel typist tycoon starring KeyCluck—mechanical typewriter, $CLCK stocks & FBI raids.",
+          de: "80er-Retro-Noir-Tipptycoon mit KeyCluck — Schreibmaschine, $CLCK-Börse & FBI-Razzien."
+        },
+        desc: {
+          tr: "Pollo Dorado: KeyCluck, 80'lerin Albuquerque'sinde geçen yüksek tempolu bir daktilo ve ekonomi simülasyonudur. Mekanik daktilo ses senteziyle yüksek WPM komboları yapın, $CLCK borsasında işlem açın, roguelite sözleşmelerle kuralları bükün ve FBI baskınlarını savuşturun.",
+          en: "Pollo Dorado: KeyCluck is an atmospheric 80s retro-noir typing and economic simulation set in Albuquerque. Hit high-speed WPM combos with tactile typewriter audio synthesis, trade $CLCK stocks, bend the rules with roguelite perks, and survive FBI raids.",
+          de: "Pollo Dorado: KeyCluck ist eine atmosphärische 80er-Retro-Noir-Tipp- und Wirtschaftssimulation. Erziele hohe WPM-Kombos mit mechanischem Schreibmaschinen-Sound, handle $CLCK-Aktien, nutze Roguelite-Verträge und wehre FBI-Razzien ab."
+        },
+        features: {
+          tr: [
+            "80'ler mekanik daktilo ses sentezi ve yüksek hızlı WPM komboları",
+            "Yazım performansına bağlı canlı $CLCK borsa terminali ve 5x3 slot",
+            "FBI baskınları, QTE düelloları ve Balatro tarzı roguelite sözleşmeler"
+          ],
+          en: [
+            "Authentic 80s tactile mechanical typewriter audio synthesis & WPM combos",
+            "Real-time $CLCK stock terminal & underground 5x3 Golden Cluck slot",
+            "Sudden-death FBI raids, typewriter duels & Balatro-style roguelite perks"
+          ],
+          de: [
+            "Authentische 80er-Schreibmaschinen-Audiosynthese & WPM-Kombos",
+            "Echtzeit-$CLCK-Börsenterminal & 5x3 Golden-Cluck-Video-Slot",
+            "FBI-Razzien, Tipp-Duelle & Roguelite-Vorteile im Balatro-Stil"
+          ]
+        },
+        quote: {
+          tr: "Tak-tak-tak! Defterler temiz, $CLCK uçuşta! 🐓",
+          en: "Clack-clack! Ledgers clean, $CLCK to the moon! 🐓",
+          de: "Klack-klack! Bücher sauber, $CLCK hebt ab! 🐓"
+        },
+        cameo: {
+          guestId: "trifactor",
+          guestLine: {
+            tr: "$CLCK tahtasında içeriden sızıntı mı var?",
+            en: "Detecting insider leaks on the $CLCK orderbook?",
+            de: "Gibt es Insider-Lecks im $CLCK-Orderbuch?"
+          },
+          hostReply: {
+            tr: "Şşşt! Müfettiş Sterling dinliyor, daktiloya devam!",
+            en: "Shhh! Inspector Sterling is listening—keep typing!",
+            de: "Pssst! Inspektor Sterling hört mit — weiter tippen!"
+          }
+        }
+      }
+    ];
+
+    /* Ecosystem Connections (for Signal Lines) */
+    const CONNECTIONS = [
+      ["wohnsnap", "kubi"],
+      ["valoria", "trifactor"],
+      ["kubi", "tasadefteri"],
+      ["sortnscape", "gumgumok"],
+      ["trifactor", "gumgumok"],
+      ["wohnsnap", "tasadefteri"],
+      ["pollodorado", "trifactor"],
+      ["pollodorado", "valoria"]
+    ];
+
+    /* Live Banter Dialogues (Cycles every 7 seconds) */
+    const BANTER_PAIRS = [
+      {
+        from: "pollodorado",
+        to: "trifactor",
+        tr: "$CLCK hissesi 120 WPM ile tavan yaptı!",
+        en: "$CLCK stock just rallied on a 120 WPM combo!",
+        de: "Die $CLCK-Aktie schießt bei 120 WPM durch die Decke!"
+      },
+      {
+        from: "valoria",
+        to: "trifactor",
+        tr: ["Baharat fiyatları tavan yaptı.", "Arbitraj fırsatı mı? Sinyali yakaladım."],
+        en: ["Spice prices just hit an all-time high.", "Arbitrage opportunity? Signal locked."],
+        de: ["Die Gewürzpreise schießen durch die Decke.", "Arbitrage-Chance? Signal erfasst."]
+      },
+      {
+        from: "kubi",
+        to: "tasadefteri",
+        tr: ["Yeni bölümün kurgusu bitti mi?", "Render %98'de, 2 saniyeye yayındayız."],
+        en: ["Is the new episode edit ready yet?", "Render at 98%—live in 2 seconds."],
+        de: ["Ist der Schnitt der neuen Folge fertig?", "Render bei 98% — in 2 Sekunden live."]
+      },
+      {
+        from: "sortnscape",
+        to: "gumgumok",
+        tr: ["Biri dağınıklığı toplasın!", "Sistemi otomasyona bağladım, rahat ol."],
+        en: ["Someone help sort this chaos!", "Hooked it into a workflow—relax."],
+        de: ["Hilfe, hier muss sortiert werden!", "Schon automatisiert — lehn dich zurück."]
+      },
+      {
+        from: "wohnsnap",
+        to: "kubi",
+        tr: ["Bremen'de balkonu mavi daire düştü!", "Tam bana göre, hemen taşınalım!"],
+        en: ["Blue-balcony flat just popped up in Bremen!", "Made for me—let's move in!"],
+        de: ["Wohnung mit blauem Balkon in Bremen!", "Perfekt für mich — ziehen wir ein!"]
+      },
+      {
+        from: "trifactor",
+        to: "gumgumok",
+        tr: ["Gece 03:00 deploy'u sorunsuz geçti mi?", "Sıfır hata, tüm akışlar yemyeşil."],
+        en: ["Did the 3 AM deploy pass cleanly?", "Zero errors, all pipelines green."],
+        de: ["Lief das 3-Uhr-Deploy sauber durch?", "Null Fehler, alle Pipelines grün."]
+      },
+      {
+        from: "wohnsnap",
+        to: "tasadefteri",
+        tr: ["Bugün 42 yeni ilan yakaladım.", "Harika, bunu hemen infografik yapıyorum."],
+        en: ["Caught 42 fresh listings today.", "Nice—turning that into a living chart."],
+        de: ["Heute 42 neue Inserate abgefangen.", "Super, ich mache eine Infografik daraus."]
+      }
+    ];
+
+    /* Fix first banter pair structure to 2-line array */
+    BANTER_PAIRS[0] = {
+      from: "pollodorado",
+      to: "trifactor",
+      tr: ["$CLCK hissesi 120 WPM ile tavan yaptı!", "Sinyali aldım, FBI gelmeden karı realize et!"],
+      en: ["$CLCK stock just rallied on a 120 WPM combo!", "Signal locked—take profits before the Feds arrive!"],
+      de: ["$CLCK-Aktie steigt dank 120-WPM-Kombo!", "Signal erfasst — Gewinne sichern, bevor das FBI kommt!"]
+    };
+
+    /* Studio Feed Group Chat Scripts */
+    const STUDIO_FEED = [
+      { id: "pollodorado", tr: "Daktilo şeridi ısındı, FBI baskınını 115 WPM ile püskürttüm 🐓", en: "Typewriter ribbon smoking—fended off an FBI raid at 115 WPM 🐓", de: "Farbband glüht — FBI-Razzia mit 115 WPM abgewehrt 🐓" },
+      { id: "wohnsnap", tr: "Bremen Mitte'de yeni ilan düştü, Telegram'a 0.4 saniyede ilettim.", en: "New listing in Bremen Mitte—pushed to Telegram in 0.4s.", de: "Neues Inserat in Bremen Mitte — in 0,4s an Telegram gesendet." },
+      { id: "kubi", tr: "Benim yeni şarkının nakaratı herkesin diline dolanacak 🎵", en: "Wait till you hear the chorus of my new song 🎵", de: "Wartet ab, bis ihr den Refrain meines neuen Songs hört 🎵" },
+      { id: "tasadefteri", tr: "Whisper zaman damgaları %100 oturdu, FFmpeg finali alıyor.", en: "Whisper timestamps aligned 100%, FFmpeg mastering now.", de: "Whisper-Zeitstempel sitzen zu 100%, FFmpeg mastert gerade." },
+      { id: "valoria", tr: "Venedik'ten yola çıkan kervan fırtınayı atlattı, baharatlar sağlam.", en: "Caravan out of Venice survived the storm—spices are safe.", de: "Karawane aus Venedig hat den Sturm überstanden — Gewürze sicher." },
+      { id: "trifactor", tr: "Makro haber akışında volatilite artıyor, hedge kalkanı aktif.", en: "Macro volatility rising—hedge shield engaged.", de: "Makro-Volatilität steigt — Hedge-Schutzschild aktiv." },
+      { id: "gumgumok", tr: "Kimsenin manuel iş yapmasına izin vermiyorum, her şey tek tık.", en: "No manual chores on my watch—everything is one-click.", de: "Keine Handarbeit unter meiner Aufsicht — alles mit einem Klick." },
+      { id: "sortnscape", tr: "Renkli taşları dizdim, şimdi biraz kestirme zamanı 💎", en: "Sorted all the colorful gems, time for a cozy nap 💎", de: "Alle bunten Edelsteine sortiert, Zeit für ein Nickerchen 💎" },
+      { id: "kubi", tr: "@Kubi Engine sahneme biraz daha parlak mavi ekleyebilir miyiz?", en: "@Kubi Engine can we add extra glossy blue to my scene?", de: "@Kubi Engine können wir meiner Szene noch mehr Glanzblau geben?" },
+      { id: "wohnsnap", tr: "Gece nöbeti bende, siz uyuyun ben ilanları tararım.", en: "I've got the night shift—sleep tight, I'll watch the radar.", de: "Ich übernehme die Nachtschicht — schlaft gut, das Radar läuft." }
+    ];
 
     /* ============================================================
-       3. GERÇEKÇİ POFUDUK MAYA (DUVAK & ELBİSE) & KUBİ (SMOKİN & PAPYON) SVG
+       3. MODERN SOFT-3D SVG MASCOTS (GRADIENTS, SPECULAR, TRACKING EYES)
        ============================================================ */
-    function getMayaKubiCoupleSVG(uid) {
-      const p = uid || "main";
-      return `
-        <svg viewBox="0 0 260 165" class="w-full h-full overflow-visible" fill="none">
-          <defs>
-            <!-- Maya Pofuduk Lila Gövde Gradyanı -->
-            <radialGradient id="mayaBody-${p}" cx="36%" cy="28%" r="74%">
-              <stop offset="0%" stop-color="#e4d6fa"/>
-              <stop offset="52%" stop-color="#c3a7ea"/>
-              <stop offset="100%" stop-color="#9674cb"/>
-            </radialGradient>
-            <!-- Kubi Pofuduk Mavi Gövde Gradyanı -->
-            <radialGradient id="kubiBody-${p}" cx="36%" cy="28%" r="74%">
-              <stop offset="0%" stop-color="#76d2ff"/>
-              <stop offset="52%" stop-color="#389ee6"/>
-              <stop offset="100%" stop-color="#1d6bc0"/>
-            </radialGradient>
-            <!-- Pırlanta & Altın Gradyanı -->
-            <linearGradient id="goldGrad-${p}" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#fef3b0"/>
-              <stop offset="50%" stop-color="#d6b25e"/>
-              <stop offset="100%" stop-color="#9a7426"/>
-            </linearGradient>
-            <!-- Maya Tül Duvak & Elbise -->
-            <linearGradient id="veilGrad-${p}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.82"/>
-              <stop offset="100%" stop-color="#f3e8ff" stop-opacity="0.28"/>
-            </linearGradient>
-            <linearGradient id="dressGrad-${p}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#fffdf9"/>
-              <stop offset="100%" stop-color="#f3e6cf"/>
-            </linearGradient>
-            <!-- Kubi Smokin -->
-            <linearGradient id="tuxGrad-${p}" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#27324a"/>
-              <stop offset="100%" stop-color="#0f172a"/>
-            </linearGradient>
-            <!-- Yumuşak Gölgeler -->
-            <filter id="softSh-${p}" x="-20%" y="-20%" width="140%" height="150%">
-              <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.34"/>
-            </filter>
-          </defs>
-
-          <!-- ==================== SOL: MAYA (ASLI) ==================== -->
-          <g class="char-maya-bob">
-            <!-- Zarif Tül Duvak (Arka Katman) -->
-            <path d="M52 38 C22 46, 12 88, 18 134 C28 130, 38 134, 48 128 L96 128 C108 132, 114 126, 116 116 C116 74, 108 44, 88 38 Z"
-                  fill="url(#veilGrad-${p})" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>
-
-            <!-- Maya'nın Minik Lila Bacakları & İnci Ayakkabıları -->
-            <rect x="52" y="122" width="12" height="22" rx="6" fill="#a180d3"/>
-            <rect x="78" y="122" width="12" height="22" rx="6" fill="#a180d3"/>
-            <ellipse cx="56" cy="144" rx="9" ry="5" fill="#fffaf0" stroke="#d6b25e" stroke-width="1"/>
-            <ellipse cx="86" cy="144" rx="9" ry="5" fill="#fffaf0" stroke="#d6b25e" stroke-width="1"/>
-
-            <!-- Maya'nın Sol Kolu (Minik Çiçek Buketi Tutuyor) -->
-            <path d="M31 94 C20 96, 16 105, 22 112 C26 116, 33 113, 36 106" fill="#b495e2" stroke="#9674cb" stroke-width="1"/>
-            <!-- Mini Buket -->
-            <g transform="translate(21, 104) rotate(-18)">
-              <path d="M0 4 L-5 14 L5 14 Z" fill="#f3e6cf" stroke="#d6b25e" stroke-width="1"/>
-              <circle cx="-4" cy="1" r="4" fill="#fb7185"/>
-              <circle cx="4" cy="1" r="4" fill="#f472b6"/>
-              <circle cx="0" cy="-3" r="4.2" fill="#fff1f2"/>
-              <circle cx="0" cy="-3" r="1.5" fill="#fde047"/>
-            </g>
-
-            <!-- Maya Pofuduk Yuvarlak Kare Gövde -->
-            <g filter="url(#softSh-${p})">
-              <rect x="30" y="38" width="82" height="84" rx="26" fill="url(#mayaBody-${p})" stroke="#ece2fc" stroke-opacity="0.7" stroke-width="2"/>
-              <!-- Yumuşak Peluş Üst Parlama -->
-              <ellipse cx="54" cy="48" rx="18" ry="5" fill="#ffffff" opacity="0.28"/>
-            </g>
-
-            <!-- Minik Altın İnci Taç (Duvak Üstü) -->
-            <path d="M56 38 L61 28 L67 34 L71 25 L75 34 L81 28 L86 38 Z" fill="url(#goldGrad-${p})" stroke="#fff3c4" stroke-width="0.9"/>
-            <circle cx="71" cy="24.5" r="2" fill="#ffffff"/>
-            <circle cx="61" cy="27.5" r="1.5" fill="#ffffff"/>
-            <circle cx="81" cy="27.5" r="1.5" fill="#ffffff"/>
-
-            <!-- Maya'nın İkonik Sarı Papatya Çiçeği & Yeşil Yaprağı (Sağ Üst Köşe) -->
-            <g transform="translate(100, 44) rotate(14)">
-              <!-- Yeşil Yaprak -->
-              <path d="M5 4 C16 2, 22 10, 17 16 C11 18, 4 13, 5 4 Z" fill="#86c96c" stroke="#5ea047" stroke-width="1"/>
-              <!-- Sarı Yaprakçıklar -->
-              <circle cx="0" cy="-9" r="5" fill="#fde68a"/>
-              <circle cx="8.5" cy="-3" r="5" fill="#fef08a"/>
-              <circle cx="5.5" cy="7" r="5" fill="#fde68a"/>
-              <circle cx="-5.5" cy="7" r="5" fill="#fef08a"/>
-              <circle cx="-8.5" cy="-3" r="5" fill="#fde68a"/>
-              <!-- Çiçek Merkezi -->
-              <circle cx="0" cy="0" r="4.6" fill="#f59e0b"/>
-              <circle cx="-1.2" cy="-1.2" r="1.6" fill="#fef3c7" opacity="0.8"/>
-            </g>
-
-            <!-- Maya Kaşlar -->
-            <path d="M47 52 Q55 48 61 52" stroke="#7c5bb0" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M81 52 Q87 48 95 52" stroke="#7c5bb0" stroke-width="2.4" stroke-linecap="round"/>
-
-            <!-- Maya Kocaman Yıldızlı Gözler + Kirpikler -->
-            <g class="kubi-eye-group">
-              <!-- Sol Kirpikler -->
-              <path d="M44 64 L37 59 M46 60 L40 55 M49 58 L45 53" stroke="#4c3373" stroke-width="2" stroke-linecap="round"/>
-              <!-- Sağ Kirpikler -->
-              <path d="M98 64 L105 59 M96 60 L102 55 M93 58 L97 53" stroke="#4c3373" stroke-width="2" stroke-linecap="round"/>
-
-              <!-- Sol Göz -->
-              <ellipse cx="56" cy="70" rx="12" ry="13" fill="#ffffff" stroke="#8f6dc4" stroke-width="1"/>
-              <g class="kubi-pupil-group" data-cx="56" data-cy="70">
-                <circle cx="56.5" cy="70.5" r="9.4" fill="#13162b"/>
-                <path d="M50 75 Q56.5 80 63 75" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>
-                <circle cx="53" cy="66.5" r="3.4" fill="#ffffff"/>
-                <circle cx="60.5" cy="74" r="1.6" fill="#ffffff"/>
-                <path d="M59.5 64 L60.3 66.2 L62.5 67 L60.3 67.8 L59.5 70 L58.7 67.8 L56.5 67 L58.7 66.2 Z" fill="#ffffff" opacity="0.92"/>
+    function getMascotSVG(projectId, uid) {
+      const p = uid || projectId;
+      switch (projectId) {
+        case "wohnsnap":
+          return `
+            <svg viewBox="0 0 80 80" class="w-full h-full overflow-visible" fill="none">
+              <defs>
+                <radialGradient id="wsBody-${p}" cx="35%" cy="28%" r="70%">
+                  <stop offset="0%" stop-color="#34d399"/>
+                  <stop offset="100%" stop-color="#059669"/>
+                </radialGradient>
+                <linearGradient id="wsRoof-${p}" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#6ee7b7"/>
+                  <stop offset="100%" stop-color="#047857"/>
+                </linearGradient>
+                <filter id="wsSh-${p}" x="-20%" y="-20%" width="140%" height="150%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#10b981" flood-opacity="0.28"/>
+                </filter>
+              </defs>
+              <!-- Pulsing Radar Rings -->
+              <circle class="svg-radar-ring" cx="40" cy="12" r="7" stroke="#10b981" stroke-width="2" opacity="0.7"/>
+              <line x1="40" y1="22" x2="40" y2="12" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="40" cy="12" r="3.5" fill="#6ee7b7"/>
+              <!-- Soft-3D House Body -->
+              <g filter="url(#wsSh-${p})">
+                <path d="M16 37L40 19L64 37V61C64 64.3 61.3 67 58 67H22C18.7 67 16 64.3 16 61V37Z" fill="url(#wsBody-${p})"/>
+                <path d="M11 38L40 16L69 38" stroke="url(#wsRoof-${p})" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Glossy Specular -->
+                <ellipse cx="29" cy="36" rx="7" ry="3" transform="rotate(-22 29 36)" fill="#ffffff" opacity="0.28"/>
               </g>
-
-              <!-- Sağ Göz -->
-              <ellipse cx="86" cy="70" rx="12" ry="13" fill="#ffffff" stroke="#8f6dc4" stroke-width="1"/>
-              <g class="kubi-pupil-group" data-cx="86" data-cy="70">
-                <circle cx="85.5" cy="70.5" r="9.4" fill="#13162b"/>
-                <path d="M79 75 Q85.5 80 92 75" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>
-                <circle cx="82" cy="66.5" r="3.4" fill="#ffffff"/>
-                <circle cx="89.5" cy="74" r="1.6" fill="#ffffff"/>
-                <path d="M88.5 64 L89.3 66.2 L91.5 67 L89.3 67.8 L88.5 70 L87.7 67.8 L85.5 67 L87.7 66.2 Z" fill="#ffffff" opacity="0.92"/>
+              <!-- Expressive Tracking Eyes -->
+              <g class="mascot-eye-group">
+                <circle cx="31" cy="47" r="5.2" fill="#ffffff"/>
+                <circle class="mascot-pupil" data-cx="31" data-cy="47" cx="31" cy="47" r="2.5" fill="#064e3b"/>
+                <circle cx="32.3" cy="45.6" r="1" fill="#ffffff"/>
+                <circle cx="49" cy="47" r="5.2" fill="#ffffff"/>
+                <circle class="mascot-pupil" data-cx="49" data-cy="47" cx="49" cy="47" r="2.5" fill="#064e3b"/>
+                <circle cx="50.3" cy="45.6" r="1" fill="#ffffff"/>
               </g>
-            </g>
+              <path d="M36 56C38.2 58.2 41.8 58.2 44 56" stroke="#ecfdf5" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>`;
 
-            <!-- Maya Pembe Allıklar -->
-            <ellipse cx="42" cy="84" rx="7" ry="4" fill="#fb7185" opacity="0.52"/>
-            <ellipse cx="100" cy="84" rx="7" ry="4" fill="#fb7185" opacity="0.52"/>
-
-            <!-- Maya Neşeli Açık Gülüş (Diş + Dil) -->
-            <path d="M60 85 Q71 84 82 85 C82 96, 76 99, 71 99 C66 99, 60 96, 60 85 Z" fill="#6b1d35"/>
-            <path d="M62 85.4 Q71 84.8 80 85.4 L79.2 88.2 Q71 88.8 62.8 88.2 Z" fill="#ffffff"/>
-            <ellipse cx="71" cy="96.5" rx="6.2" ry="2.8" fill="#fb7185"/>
-
-            <!-- Maya Zarif İnci Kolye -->
-            <g fill="#fffdf7" stroke="#d6b25e" stroke-width="0.4">
-              <circle cx="54" cy="102" r="2.2"/>
-              <circle cx="60" cy="104.5" r="2.3"/>
-              <circle cx="66" cy="106" r="2.4"/>
-              <circle cx="71" cy="106.5" r="2.5"/>
-              <circle cx="76" cy="106" r="2.4"/>
-              <circle cx="82" cy="104.5" r="2.3"/>
-              <circle cx="88" cy="102" r="2.2"/>
-            </g>
-
-            <!-- Maya Şampanya/Beyaz Nişan Elbisesi (Alt Kısmı Sarar) -->
-            <path d="M31 105 C42 112, 100 112, 111 105 L114 122 C104 128, 92 124, 82 128 C71 124, 60 128, 49 124 C40 128, 32 126, 28 122 Z"
-                  fill="url(#dressGrad-${p})" stroke="#d6b25e" stroke-width="1.3"/>
-            <!-- Altın Kemer & Minik Fiyonk -->
-            <path d="M33 108 Q71 115 109 108" stroke="url(#goldGrad-${p})" stroke-width="2.6" fill="none"/>
-            <circle cx="71" cy="112" r="3" fill="url(#goldGrad-${p})"/>
-          </g>
-
-          <!-- ==================== SAĞ: KUBİ (SERVAN) ==================== -->
-          <g class="char-kubi-bob">
-            <!-- Kubi'nin Minik Mavi Bacakları & Siyah Rugan Ayakkabıları -->
-            <rect x="170" y="122" width="12" height="22" rx="6" fill="#237ad0"/>
-            <rect x="196" y="122" width="12" height="22" rx="6" fill="#237ad0"/>
-            <ellipse cx="174" cy="144" rx="9.5" ry="5" fill="#0f172a" stroke="#475569" stroke-width="1"/>
-            <ellipse cx="204" cy="144" rx="9.5" ry="5" fill="#0f172a" stroke="#475569" stroke-width="1"/>
-
-            <!-- Kubi'nin Sağ Kolu (Neşeyle El Sallıyor) -->
-            <path d="M229 92 C241 88, 248 77, 243 70 C239 66, 232 71, 228 80" fill="#389ee6" stroke="#1d6bc0" stroke-width="1"/>
-            <circle cx="242" cy="70" r="5" fill="#4fb4f5"/>
-
-            <!-- Kubi Pofuduk Yuvarlak Mavi Kare Gövde -->
-            <g filter="url(#softSh-${p})">
-              <rect x="148" y="38" width="82" height="84" rx="26" fill="url(#kubiBody-${p})" stroke="#a6e2ff" stroke-opacity="0.7" stroke-width="2"/>
-              <!-- Yumuşak Peluş Üst Parlama -->
-              <ellipse cx="172" cy="48" rx="18" ry="5" fill="#ffffff" opacity="0.32"/>
-            </g>
-
-            <!-- Kubi Kaşlar -->
-            <path d="M165 52 Q173 48 179 52" stroke="#15579e" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M199 52 Q205 48 213 52" stroke="#15579e" stroke-width="2.6" stroke-linecap="round"/>
-
-            <!-- Kubi Kocaman Yıldızlı Gözler -->
-            <g class="kubi-eye-group">
-              <!-- Sol Göz -->
-              <ellipse cx="174" cy="70" rx="12" ry="13" fill="#ffffff" stroke="#1d6bc0" stroke-width="1"/>
-              <g class="kubi-pupil-group" data-cx="174" data-cy="70">
-                <circle cx="173.5" cy="70.5" r="9.4" fill="#101828"/>
-                <path d="M167 75 Q173.5 80 180 75" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>
-                <circle cx="170" cy="66.5" r="3.4" fill="#ffffff"/>
-                <circle cx="177.5" cy="74" r="1.6" fill="#ffffff"/>
-                <path d="M176.5 64 L177.3 66.2 L179.5 67 L177.3 67.8 L176.5 70 L175.7 67.8 L173.5 67 L175.7 66.2 Z" fill="#ffffff" opacity="0.92"/>
+        case "kubi":
+          return `
+            <svg viewBox="0 0 80 80" class="w-full h-full overflow-visible" fill="none">
+              <defs>
+                <radialGradient id="kbFront-${p}" cx="30%" cy="25%" r="75%">
+                  <stop offset="0%" stop-color="#60a5fa"/>
+                  <stop offset="100%" stop-color="#2563eb"/>
+                </radialGradient>
+                <linearGradient id="kbTop-${p}" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#93c5fd"/>
+                  <stop offset="100%" stop-color="#3b82f6"/>
+                </linearGradient>
+                <filter id="kbSh-${p}" x="-20%" y="-20%" width="140%" height="150%">
+                  <feDropShadow dx="0" dy="7" stdDeviation="4.5" flood-color="#3b82f6" flood-opacity="0.32"/>
+                </filter>
+              </defs>
+              <g filter="url(#kbSh-${p})">
+                <!-- 3D Rounded Cube -->
+                <path d="M22 15H54L64 25V57L54 67H22L14 59V23L22 15Z" fill="#1d4ed8"/>
+                <path d="M22 15H54L63 24H31L22 15Z" fill="url(#kbTop-${p})"/>
+                <rect x="14" y="23" width="44" height="44" rx="13" fill="url(#kbFront-${p})"/>
+                <!-- Glossy Specular Highlight -->
+                <ellipse cx="26" cy="31" rx="8" ry="3.5" transform="rotate(-18 26 31)" fill="#ffffff" opacity="0.35"/>
               </g>
-
-              <!-- Sağ Göz -->
-              <ellipse cx="204" cy="70" rx="12" ry="13" fill="#ffffff" stroke="#1d6bc0" stroke-width="1"/>
-              <g class="kubi-pupil-group" data-cx="204" data-cy="70">
-                <circle cx="203.5" cy="70.5" r="9.4" fill="#101828"/>
-                <path d="M197 75 Q203.5 80 210 75" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>
-                <circle cx="200" cy="66.5" r="3.4" fill="#ffffff"/>
-                <circle cx="207.5" cy="74" r="1.6" fill="#ffffff"/>
-                <path d="M206.5 64 L207.3 66.2 L209.5 67 L207.3 67.8 L206.5 70 L205.7 67.8 L203.5 67 L205.7 66.2 Z" fill="#ffffff" opacity="0.92"/>
+              <!-- Rosy Cheeks -->
+              <ellipse cx="22" cy="51" rx="4" ry="2.2" fill="#f472b6" opacity="0.65"/>
+              <ellipse cx="50" cy="51" rx="4" ry="2.2" fill="#f472b6" opacity="0.65"/>
+              <!-- Bouncy Tracking Eyes -->
+              <g class="mascot-eye-group">
+                <circle cx="28" cy="43" r="6" fill="#ffffff"/>
+                <circle class="mascot-pupil" data-cx="28" data-cy="43" cx="28" cy="43" r="3" fill="#1e3a8a"/>
+                <circle cx="29.5" cy="41.4" r="1.2" fill="#ffffff"/>
+                <circle cx="44" cy="43" r="6" fill="#ffffff"/>
+                <circle class="mascot-pupil" data-cx="44" data-cy="43" cx="44" cy="43" r="3" fill="#1e3a8a"/>
+                <circle cx="45.5" cy="41.4" r="1.2" fill="#ffffff"/>
               </g>
-            </g>
+              <path d="M32 53C34.5 56 37.5 56 40 53" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>`;
 
-            <!-- Kubi Pembe Allıklar -->
-            <ellipse cx="160" cy="84" rx="7" ry="4" fill="#fb7185" opacity="0.52"/>
-            <ellipse cx="218" cy="84" rx="7" ry="4" fill="#fb7185" opacity="0.52"/>
+        case "trifactor":
+          return `
+            <svg viewBox="0 0 80 80" class="w-full h-full overflow-visible" fill="none">
+              <defs>
+                <radialGradient id="tfCore-${p}" cx="35%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#c4b5fd"/>
+                  <stop offset="55%" stop-color="#8b5cf6"/>
+                  <stop offset="100%" stop-color="#5b21b6"/>
+                </radialGradient>
+                <filter id="tfSh-${p}" x="-20%" y="-20%" width="140%" height="150%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#8b5cf6" flood-opacity="0.38"/>
+                </filter>
+              </defs>
+              <!-- Orbiting Data Ring -->
+              <g class="svg-orbit">
+                <ellipse cx="40" cy="40" rx="31" ry="12" transform="rotate(-24 40 40)" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 5" opacity="0.75"/>
+                <circle cx="67" cy="28" r="3" fill="#38bdf8"/>
+              </g>
+              <!-- Holographic Diamond Core -->
+              <g filter="url(#tfSh-${p})">
+                <path d="M40 12L64 40L40 68L16 40L40 12Z" fill="url(#tfCore-${p})"/>
+                <path d="M40 12L52 40L40 68" fill="#ffffff" opacity="0.12"/>
+              </g>
+              <!-- Sharp Tracking Eyes -->
+              <g class="mascot-eye-group">
+                <rect x="26" y="34" width="28" height="12" rx="6" fill="#1e1b4b"/>
+                <circle class="mascot-pupil" data-cx="34" data-cy="40" cx="34" cy="40" r="3.2" fill="#38bdf8"/>
+                <circle class="mascot-pupil" data-cx="46" data-cy="40" cx="46" cy="40" r="3.2" fill="#38bdf8"/>
+              </g>
+            </svg>`;
 
-            <!-- Kubi Neşeli Açık Gülüş (Diş + Dil) -->
-            <path d="M178 85 Q189 84 200 85 C200 96, 194 99, 189 99 C184 99, 178 96, 178 85 Z" fill="#5e1b33"/>
-            <path d="M180 85.4 Q189 84.8 198 85.4 L197.2 88.2 Q189 88.8 180.8 88.2 Z" fill="#ffffff"/>
-            <ellipse cx="189" cy="96.5" rx="6.2" ry="2.8" fill="#fb7185"/>
+        case "gumgumok":
+          return `
+            <svg viewBox="0 0 80 80" class="w-full h-full overflow-visible" fill="none">
+              <defs>
+                <radialGradient id="ggBody-${p}" cx="32%" cy="25%" r="72%">
+                  <stop offset="0%" stop-color="#fdba74"/>
+                  <stop offset="50%" stop-color="#f97316"/>
+                  <stop offset="100%" stop-color="#c2410c"/>
+                </radialGradient>
+                <filter id="ggSh-${p}" x="-20%" y="-20%" width="140%" height="150%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#f97316" flood-opacity="0.32"/>
+                </filter>
+              </defs>
+              <!-- Cute Antennae -->
+              <line x1="30" y1="22" x2="25" y2="12" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="25" cy="11" r="3.5" fill="#fb923c"/>
+              <line x1="50" y1="22" x2="55" y2="12" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="55" cy="11" r="3.5" fill="#fb923c"/>
+              <!-- Soft-3D Capsule Bot -->
+              <g filter="url(#ggSh-${p})">
+                <rect x="16" y="20" width="48" height="46" rx="22" fill="url(#ggBody-${p})"/>
+                <ellipse cx="30" cy="28" rx="9" ry="3.5" transform="rotate(-14 30 28)" fill="#ffffff" opacity="0.34"/>
+              </g>
+              <!-- Glowing Visor -->
+              <rect x="23" y="34" width="34" height="16" rx="8" fill="#271207"/>
+              <g class="mascot-eye-group">
+                <circle class="mascot-pupil" data-cx="33" data-cy="42" cx="33" cy="42" r="3.4" fill="#fde047"/>
+                <circle class="mascot-pupil" data-cx="47" data-cy="42" cx="47" cy="42" r="3.4" fill="#fde047"/>
+              </g>
+              <path d="M36 55C38.2 57.2 41.8 57.2 44 55" stroke="#fff7ed" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>`;
 
-            <!-- Kubi'nin Şık Smokin Ceketi + Beyaz Gömlek + Saten Yaka -->
-            <path d="M148 102 L148 112 C148 121, 155 126, 165 126 L213 126 C223 126, 230 121, 230 112 L230 102 Q208 108 189 108 Q170 108 148 102 Z"
-                  fill="url(#tuxGrad-${p})" stroke="#475569" stroke-width="1.2"/>
-            <!-- Beyaz Gömlek V-Yaka -->
-            <polygon points="174,104 204,104 189,124" fill="#ffffff"/>
-            <!-- Saten Ceket Yakaları -->
-            <path d="M167 104 L177 104 L189 124 L174 121 Z" fill="#1e293b" stroke="#64748b" stroke-width="0.7"/>
-            <path d="M211 104 L201 104 L189 124 L204 121 Z" fill="#1e293b" stroke="#64748b" stroke-width="0.7"/>
-            <!-- Altın Düğmeler -->
-            <circle cx="189" cy="117" r="1.4" fill="url(#goldGrad-${p})"/>
-            <circle cx="189" cy="122" r="1.4" fill="url(#goldGrad-${p})"/>
+        case "valoria":
+          return `
+            <svg viewBox="0 0 80 80" class="w-full h-full overflow-visible" fill="none">
+              <defs>
+                <radialGradient id="vlHood-${p}" cx="35%" cy="25%" r="72%">
+                  <stop offset="0%" stop-color="#fde047"/>
+                  <stop offset="55%" stop-color="#eab308"/>
+                  <stop offset="100%" stop-color="#a16207"/>
+                </radialGradient>
+                <radialGradient id="vlGlow-${p}" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fef08a"/>
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="vlSh-${p}" x="-20%" y="-20%" width="140%" height="150%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#eab308" flood-opacity="0.32"/>
+                </filter>
+              </defs>
+              <!-- Hooded Caravan Spirit -->
+              <g filter="url(#vlSh-${p})">
+                <path d="M40 13C24 13 17 27 17 44C17 57 22 66 28 66H52C58 66 63 57 63 44C63 27 56 13 40 13Z" fill="url(#vlHood-${p})"/>
+                <!-- Inner Shadow Face -->
+                <ellipse cx="40" cy="39" rx="14" ry="13" fill="#422006"/>
+                <ellipse cx="29" cy="24" rx="6" ry="2.8" transform="rotate(-25 29 24)" fill="#ffffff" opacity="0.32"/>
+              </g>
+              <!-- Glowing Eyes -->
+              <g class="mascot-eye-group">
+                <circle class="mascot-pupil" data-cx="34.5" data-cy="39" cx="34.5" cy="39" r="3" fill="#fde047"/>
+                <circle class="mascot-pupil" data-cx="45.5" data-cy="39" cx="45.5" cy="39" r="3" fill="#fde047"/>
+              </g>
+              <!-- Warm Golden Lantern -->
+              <circle cx="62" cy="52" r="12" fill="url(#vlGlow-${p})"/>
+              <rect x="57" y="45" width="10" height="13" rx="3" fill="#fef08a" stroke="#b45309" stroke-width="2"/>
+              <line x1="62" y1="41" x2="62" y2="45" stroke="#b45309" stroke-width="2"/>
+            </svg>`;
 
-            <!-- Kırmızı Gül Yaka Çiçeği (Boutonnière) -->
-            <g transform="translate(209, 113)">
-              <path d="M0 2 L4 7" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"/>
-              <circle cx="0" cy="0" r="3.6" fill="#e11d48"/>
-              <circle cx="-0.8" cy="-0.8" r="1.3" fill="#fda4af"/>
-            </g>
+        case "tasadefteri":
+          return `
+            <svg viewBox="0 0 80 80" class="w-full h-full overflow-visible" fill="none">
+              <defs>
+                <radialGradient id="tdBody-${p}" cx="30%" cy="25%" r="75%">
+                  <stop offset="0%" stop-color="#fb7185"/>
+                  <stop offset="100%" stop-color="#e11d48"/>
+                </radialGradient>
+                <filter id="tdSh-${p}" x="-20%" y="-20%" width="140%" height="150%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#f43f5e" flood-opacity="0.32"/>
+                </filter>
+              </defs>
+              <!-- Floating Play Icon -->
+              <g transform="translate(54, 10)">
+                <circle cx="9" cy="9" r="9" fill="#fda4af" opacity="0.35"/>
+                <path d="M7 5.5L13 9L7 12.5V5.5Z" fill="#f43f5e"/>
+              </g>
+              <!-- Soft-3D Clapperboard / Notebook -->
+              <g filter="url(#tdSh-${p})">
+                <rect x="14" y="24" width="52" height="42" rx="11" fill="url(#tdBody-${p})"/>
+                <!-- Top Clapper Strip -->
+                <path d="M14 28C14 22.5 18.5 18 24 18H56C61.5 18 66 22.5 66 28V31H14V28Z" fill="#9f1239"/>
+                <path d="M24 18L19 31M36 18L31 31M48 18L43 31M60 18L55 31" stroke="#ffe4e6" stroke-width="2.5" opacity="0.8"/>
+                <ellipse cx="26" cy="37" rx="7" ry="2.5" fill="#ffffff" opacity="0.25"/>
+              </g>
+              <!-- Glowing Eyes -->
+              <g class="mascot-eye-group">
+                <circle cx="31" cy="48" r="5.2" fill="#ffffff"/>
+                <circle class="mascot-pupil" data-cx="31" data-cy="48" cx="31" cy="48" r="2.6" fill="#881337"/>
+                <circle cx="32.2" cy="46.6" r="1" fill="#ffffff"/>
+                <circle cx="49" cy="48" r="5.2" fill="#ffffff"/>
+                <circle class="mascot-pupil" data-cx="49" data-cy="48" cx="49" cy="48" r="2.6" fill="#881337"/>
+                <circle cx="50.2" cy="46.6" r="1" fill="#ffffff"/>
+              </g>
+              <path d="M36 57C38.2 59.2 41.8 59.2 44 57" stroke="#ffe4e6" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>`;
 
-            <!-- Şık Siyah Papyon + Altın Düğüm -->
-            <g transform="translate(189, 105)">
-              <path d="M0 0 L-13 -6.5 C-15 -7.5 -16 -5 -16 0 C-16 5 -15 7.5 -13 6.5 L0 0 Z" fill="#090d16" stroke="#475569" stroke-width="0.8"/>
-              <path d="M0 0 L13 -6.5 C15 -7.5 16 -5 16 0 C16 5 15 7.5 13 6.5 L0 0 Z" fill="#090d16" stroke="#475569" stroke-width="0.8"/>
-              <circle cx="0" cy="0" r="3.6" fill="url(#goldGrad-${p})" stroke="#7c5c19" stroke-width="0.7"/>
-            </g>
-          </g>
+        case "pollodorado":
+          return `
+            <svg viewBox="0 0 80 80" class="w-full h-full overflow-visible" fill="none">
+              <defs>
+                <radialGradient id="pdBody-${p}" cx="35%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#fde047"/>
+                  <stop offset="55%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#b45309"/>
+                </radialGradient>
+                <linearGradient id="pdVisor-${p}" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ef4444"/>
+                  <stop offset="100%" stop-color="#991b1b"/>
+                </linearGradient>
+                <filter id="pdSh-${p}" x="-20%" y="-20%" width="140%" height="150%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#dc2626" flood-opacity="0.34"/>
+                </filter>
+              </defs>
+              <!-- Red Rooster Comb -->
+              <path d="M32 20C32 13 38 11 41 16C43 11 50 12 50 19C54 17 57 21 54 26H29C28 22 30 20 32 20Z" fill="#dc2626"/>
+              <!-- Soft-3D Golden Rooster Head -->
+              <g filter="url(#pdSh-${p})">
+                <rect x="18" y="24" width="44" height="42" rx="20" fill="url(#pdBody-${p})"/>
+                <ellipse cx="29" cy="36" rx="6" ry="2.6" transform="rotate(-18 29 36)" fill="#ffffff" opacity="0.34"/>
+              </g>
+              <!-- Retro 80s Sun-Visor -->
+              <path d="M16 32C16 25.5 24 22 40 22C56 22 64 25.5 64 32L61 36C52 33 28 33 19 36L16 32Z" fill="url(#pdVisor-${p})"/>
+              <!-- Golden Star on Visor -->
+              <polygon points="40,24.5 41.3,27.3 44.3,27.6 42,29.6 42.7,32.5 40,31 37.3,32.5 38,29.6 35.7,27.6 38.7,27.3" fill="#fde047"/>
+              <!-- Expressive Tracking Eyes -->
+              <g class="mascot-eye-group">
+                <circle cx="31" cy="44" r="5" fill="#ffffff"/>
+                <circle class="mascot-pupil" data-cx="31" data-cy="44" cx="31" cy="44" r="2.5" fill="#451a03"/>
+                <circle cx="32.2" cy="42.7" r="1" fill="#ffffff"/>
+                <circle cx="49" cy="44" r="5" fill="#ffffff"/>
+                <circle class="mascot-pupil" data-cx="49" data-cy="44" cx="49" cy="44" r="2.5" fill="#451a03"/>
+                <circle cx="50.2" cy="42.7" r="1" fill="#ffffff"/>
+              </g>
+              <!-- Crispy Beak & Red Wattle -->
+              <path d="M35 52L40 48L45 52L40 56L35 52Z" fill="#ea580c"/>
+              <path d="M37 56C36 60 39 62 40 59C41 62 44 60 43 56" fill="#dc2626"/>
+            </svg>`;
 
-          <!-- ==================== ORTADA EL ELE TUTUŞMA & YÜZÜK ==================== -->
-          <!-- Maya'nın Sağ Kolu & Kubi'nin Sol Kolu Birleşiyor -->
-          <path d="M111 98 Q121 102 128 97" stroke="#b495e2" stroke-width="8.5" stroke-linecap="round"/>
-          <path d="M149 98 Q139 102 132 97" stroke="#389ee6" stroke-width="8.5" stroke-linecap="round"/>
-          <circle cx="128" cy="97" r="4.5" fill="#c3a7ea"/>
-          <circle cx="132" cy="97" r="4.5" fill="#4fb4f5"/>
-
-          <!-- Birleşen Ellerin Üstünde Süzülen Kalp -->
-          <g class="center-ring-bob">
-            <path d="M130 85 C130 85 121 79 121 73.5 C121 70 123.8 68 126.8 68 C128.6 68 129.6 69.2 130 70.4 C130.4 69.2 131.4 68 133.2 68 C136.2 68 139 70 139 73.5 C139 79 130 85 130 85 Z"
-                  fill="#fb7185" stroke="#fff1f2" stroke-width="1"/>
-          </g>
-
-          <!-- İkisinin Üstünde Parıldayan Tektaş Nişan Yüzüğü -->
-          <g class="center-ring-bob" style="animation-delay: 0.4s;" transform="translate(130, 24)">
-            <circle cx="0" cy="6" r="10" stroke="url(#goldGrad-${p})" stroke-width="3.6" fill="none"/>
-            <polygon points="0,-11 7,-4 0,0 -7,-4" fill="#e0f2fe" stroke="#93c5fd" stroke-width="1"/>
-            <polygon points="0,-11 3.2,-4 0,0 -3.2,-4" fill="#ffffff" opacity="0.88"/>
-            <path class="diamond-spark" d="M13 -12 L14.4 -8 L18.5 -6.6 L14.4 -5.2 L13 -1.2 L11.6 -5.2 L7.5 -6.6 L11.6 -8 Z" fill="#fef08a"/>
-            <path class="diamond-spark" style="animation-delay: 0.9s;" d="M-13 -10 L-12 -7.2 L-9.2 -6.2 L-12 -5.2 L-13 -2.4 L-14 -5.2 L-16.8 -6.2 L-14 -7.2 Z" fill="#fde68a"/>
-          </g>
-        </svg>
-      `;
-    }
-
-    /* ============================================================
-       4. WEB AUDIO API — ZARİF MÜZİK KUTUSU / ÇAN SESLERİ
-       ============================================================ */
-    function ensureAudio() {
-      if (!soundEnabled) return null;
-      try {
-        if (!audioCtx) {
-          const AudioContext = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContext) return null;
-          audioCtx = new AudioContext();
-        }
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume();
-        }
-        return audioCtx;
-      } catch (e) {
-        return null;
+        case "sortnscape":
+        default:
+          return `
+            <svg viewBox="0 0 80 80" class="w-full h-full overflow-visible" fill="none">
+              <defs>
+                <radialGradient id="ssBody-${p}" cx="32%" cy="25%" r="72%">
+                  <stop offset="0%" stop-color="#67e8f9"/>
+                  <stop offset="55%" stop-color="#06b6d4"/>
+                  <stop offset="100%" stop-color="#0e7490"/>
+                </radialGradient>
+                <filter id="ssSh-${p}" x="-20%" y="-20%" width="140%" height="150%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#06b6d4" flood-opacity="0.32"/>
+                </filter>
+              </defs>
+              <!-- Floating Colorful Gems -->
+              <polygon points="16,14 21,19 16,24 11,19" fill="#fbbf24"/>
+              <polygon points="64,16 69,21 64,26 59,21" fill="#f472b6"/>
+              <!-- Cute Ears + Soft-3D Pet Blob -->
+              <g filter="url(#ssSh-${p})">
+                <circle cx="24" cy="24" r="8" fill="#0891b2"/>
+                <circle cx="56" cy="24" r="8" fill="#0891b2"/>
+                <rect x="16" y="23" width="48" height="43" rx="20" fill="url(#ssBody-${p})"/>
+                <ellipse cx="30" cy="31" rx="8" ry="3.2" transform="rotate(-15 30 31)" fill="#ffffff" opacity="0.36"/>
+              </g>
+              <!-- Expressive Tracking Eyes -->
+              <g class="mascot-eye-group">
+                <circle cx="31" cy="44" r="5.5" fill="#ffffff"/>
+                <circle class="mascot-pupil" data-cx="31" data-cy="44" cx="31" cy="44" r="2.7" fill="#164e63"/>
+                <circle cx="32.4" cy="42.5" r="1.1" fill="#ffffff"/>
+                <circle cx="49" cy="44" r="5.5" fill="#ffffff"/>
+                <circle class="mascot-pupil" data-cx="49" data-cy="44" cx="49" cy="44" r="2.7" fill="#164e63"/>
+                <circle cx="50.4" cy="42.5" r="1.1" fill="#ffffff"/>
+              </g>
+              <path d="M36.5 53C38.5 55.2 41.5 55.2 43.5 53" stroke="#ecfeff" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`;
       }
     }
 
-    function playChimeNotes(notes, spacing = 0.11, duration = 0.75) {
-      const ctx = ensureAudio();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      notes.forEach((freq, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, now + idx * spacing);
+    /* ============================================================
+       4. APPLICATION STATE
+       ============================================================ */
+    let currentLang = "tr";
+    let currentFilter = "all";
+    let activeProjectId = null;
+    let hoveredProjectId = null;
+    let banterIndex = 0;
+    let banterTimer = null;
+    let cameoTimer = null;
+    let cameoReplyTimer = null;
+    let chatOpen = false;
+    let chatIndex = 0;
+    let chatTimer = null;
+    let toastTimer = null;
 
-        gain.gain.setValueAtTime(0.0001, now + idx * spacing);
-        gain.gain.exponentialRampToValueAtTime(0.08, now + idx * spacing + 0.025);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * spacing + duration);
+    const htmlEl = document.documentElement;
+    const projectGrid = document.getElementById("projectGrid");
+    const signalSvg = document.getElementById("signalSvg");
+    const filterBar = document.getElementById("filterBar");
+    const projectModal = document.getElementById("projectModal");
+    const chatDrawer = document.getElementById("chatDrawer");
+    const chatMessages = document.getElementById("chatMessages");
 
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + idx * spacing);
-        osc.stop(now + idx * spacing + duration + 0.05);
+    /* ============================================================
+       5. THEME HANDLING (Light / Dark)
+       ============================================================ */
+    function initTheme() {
+      const saved = localStorage.getItem("servan-theme");
+      if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        htmlEl.classList.add("dark");
+      } else {
+        htmlEl.classList.remove("dark");
+      }
+    }
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      htmlEl.classList.toggle("dark");
+      localStorage.setItem("servan-theme", htmlEl.classList.contains("dark") ? "dark" : "light");
+    });
+
+    /* ============================================================
+       6. LANGUAGE SWITCHING
+       ============================================================ */
+    function setLanguage(lang) {
+      currentLang = lang;
+      htmlEl.lang = lang;
+      localStorage.setItem("servan-lang", lang);
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const isActive = btn.dataset.lang === lang;
+        btn.className = isActive
+          ? "lang-btn px-2.5 py-1 rounded-full transition-all bg-white dark:bg-white/15 text-gray-900 dark:text-white shadow-sm font-semibold"
+          : "lang-btn px-2.5 py-1 rounded-full transition-all text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white";
+      });
+
+      const t = UI_TEXT[lang];
+      document.getElementById("heroBadge").textContent = t.badge;
+      document.getElementById("heroTitle").innerHTML = t.heroTitleHtml;
+      document.getElementById("heroBio").textContent = t.heroBio;
+      document.getElementById("heroCta").querySelector("span").textContent = t.heroCta;
+      document.getElementById("contactBtnLabel").textContent = t.contact;
+      document.getElementById("projectsHeading").textContent = t.projectsHeading;
+      document.getElementById("projectsSub").textContent = t.projectsSub;
+      document.getElementById("banterLabel").textContent = t.banterLabel;
+      document.getElementById("footerSignoff").textContent = t.footerSignoff;
+      document.getElementById("modalFeaturesHeading").textContent = t.featuresHeading;
+      document.getElementById("modalTechHeading").textContent = t.techHeading;
+      document.getElementById("stageHint").textContent = t.stageHint;
+      document.getElementById("cameoHintPill").textContent = t.goToProject;
+      document.getElementById("chatPillLabel").textContent = t.chatPill;
+      document.getElementById("chatTitle").textContent = t.chatTitle;
+      document.getElementById("chatFooterHint").textContent = t.chatFooterHint;
+      document.getElementById("pingStudioBtn").textContent = t.pingStudio;
+
+      renderFilters();
+      renderProjects();
+      renderBanter();
+      rebuildChatMessages();
+
+      if (activeProjectId) {
+        const proj = PROJECTS.find((p) => p.id === activeProjectId);
+        if (proj) populateModal(proj, false);
+      }
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    /* ============================================================
+       7. FILTERS & PROJECT BENTO GRID
+       ============================================================ */
+    function renderFilters() {
+      const cats = UI_TEXT[currentLang].categories;
+      const keys = ["all", "saas", "games", "ai"];
+      filterBar.innerHTML = keys
+        .map((key) => {
+          const active = currentFilter === key;
+          const cls = active
+            ? "bg-gray-900 dark:bg-white text-white dark:text-gray-900 border-transparent shadow-sm"
+            : "bg-white dark:bg-white/5 text-gray-600 dark:text-gray-300 border-gray-200/80 dark:border-white/10 hover:border-gray-300 dark:hover:border-white/25";
+          return `<button type="button" data-filter="${key}" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${cls}">${cats[key]}</button>`;
+        })
+        .join("");
+
+      filterBar.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.dataset.filter;
+          renderFilters();
+          renderProjects();
+        });
       });
     }
 
-    function playOpenSound() {
-      // Romantik arpej (C5 - E5 - G5 - B5 - D6)
-      playChimeNotes([523.25, 659.25, 783.99, 987.77, 1174.66], 0.12, 1.0);
+    function getPartners(id) {
+      const partners = new Set();
+      CONNECTIONS.forEach(([a, b]) => {
+        if (a === id) partners.add(b);
+        if (b === id) partners.add(a);
+      });
+      return Array.from(partners);
     }
 
-    function playKubiSound() {
-      // Tatlı neşeli çift nota
-      playChimeNotes([587.33, 880, 1046.5], 0.08, 0.45);
-    }
+    function renderProjects() {
+      const t = UI_TEXT[currentLang];
+      const filtered = currentFilter === "all"
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.category === currentFilter);
 
-    function playCelebrationSound() {
-      playChimeNotes([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.07, 0.65);
-    }
+      projectGrid.innerHTML = filtered
+        .map((p, idx) => {
+          const techPills = p.tech
+            .slice(0, 3)
+            .map(
+              (item) =>
+                `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-300">${item}</span>`
+            )
+            .join("");
 
-    /* ============================================================
-       5. ARKA PLAN ALTIN PARILTI & KONFETİ CANVAS MOTORU
-       ============================================================ */
-    const pCanvas = document.getElementById("particleCanvas");
-    const pCtx = pCanvas.getContext("2d");
-    let cw = 0;
-    let ch = 0;
-    let stars = [];
-    let bursts = [];
+          // Make the first card span 2 columns on desktop when showing all 7 for a balanced Bento grid
+          const bentoSpan = currentFilter === "all" && idx === 0 ? "lg:col-span-2" : "";
 
-    function resizeParticleCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cw = window.innerWidth;
-      ch = window.innerHeight;
-      pCanvas.width = Math.floor(cw * dpr);
-      pCanvas.height = Math.floor(ch * dpr);
-      pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          return `
+            <article
+              data-id="${p.id}"
+              style="--accent-border: ${p.color}66; --accent-glow: ${p.color}36; --accent-soft: ${p.color}16;"
+              class="project-card ${bentoSpan} group cursor-pointer rounded-3xl p-6 bg-white/95 dark:bg-[#12141c]/95 backdrop-blur-sm border border-gray-200/80 dark:border-white/10 flex flex-col justify-between gap-5"
+              tabindex="0"
+              role="button"
+              aria-label="${p.name}"
+            >
+              <div>
+                <div class="flex items-start justify-between gap-3 mb-4">
+                  <div class="w-14 h-14 rounded-2xl p-1.5 flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
+                       style="background-color: ${p.color}14;">
+                    ${getMascotSVG(p.id, "card-" + p.id)}
+                  </div>
+                  <span class="text-[11px] font-mono font-medium px-2.5 py-1 rounded-full"
+                        style="background-color: ${p.color}14; color: ${p.color};">
+                    ${t.categories[p.category]}
+                  </span>
+                </div>
 
-      // Arka plan yumuşak parıltılarını yeniden üret
-      const count = Math.min(70, Math.max(28, Math.floor((cw * ch) / 19000)));
-      stars = Array.from({ length: count }, () => ({
-        x: Math.random() * cw,
-        y: Math.random() * ch,
-        r: Math.random() * 2.2 + 0.7,
-        vy: -(Math.random() * 0.25 + 0.08),
-        vx: (Math.random() - 0.5) * 0.18,
-        alpha: Math.random() * 0.55 + 0.2,
-        phase: Math.random() * Math.PI * 2,
-        isStar: Math.random() > 0.65
-      }));
-    }
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-gray-900 dark:text-white mb-2">
+                  ${p.name}
+                </h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                  ${p.pitch[currentLang]}
+                </p>
+              </div>
 
-    function spawnBurst(originX, originY, count = 48) {
-      const palette = ["#f9ebc2", "#d6b25e", "#60a5fa", "#93c5fd", "#fde68a", "#fb7185"];
-      for (let i = 0; i < count; i++) {
-        const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.45;
-        const speed = Math.random() * 8.5 + 3.2;
-        bursts.push({
-          x: originX,
-          y: originY,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - Math.random() * 2,
-          size: Math.random() * 6.5 + 3.5,
-          color: palette[Math.floor(Math.random() * palette.length)],
-          rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.22,
-          life: 1,
-          decay: Math.random() * 0.011 + 0.008,
-          shape: Math.random() > 0.72 ? "heart" : Math.random() > 0.45 ? "circle" : "rect"
-        });
-      }
-    }
+              <div class="space-y-4">
+                <div class="flex flex-wrap gap-1.5">${techPills}</div>
+                <div class="pt-3 border-t border-gray-100 dark:border-white/5 flex items-center justify-between text-xs font-semibold" style="color: ${p.color};">
+                  <span>${t.explore}</span>
+                  <svg class="w-4 h-4 transform transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                  </svg>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
 
-    function drawFourPointStar(ctx, x, y, r, color, alpha) {
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = color;
-      ctx.translate(x, y);
-      ctx.beginPath();
-      for (let i = 0; i < 4; i++) {
-        ctx.rotate(Math.PI / 2);
-        ctx.moveTo(0, -r * 2.1);
-        ctx.quadraticCurveTo(0, 0, r * 0.6, 0);
-        ctx.quadraticCurveTo(0, 0, 0, r * 2.1);
-      }
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function drawHeart(ctx, x, y, s, color, rot, alpha) {
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.translate(x, y);
-      ctx.rotate(rot);
-      ctx.scale(s / 12, s / 12);
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.moveTo(0, 4);
-      ctx.bezierCurveTo(-7, -2, -10, -8, -4, -10);
-      ctx.bezierCurveTo(-1, -11, 0, -8, 0, -6);
-      ctx.bezierCurveTo(0, -8, 1, -11, 4, -10);
-      ctx.bezierCurveTo(10, -8, 7, -2, 0, 4);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function animateParticles() {
-      pCtx.clearRect(0, 0, cw, ch);
-      const isPearl = currentTheme === "pearl";
-      const ambientColor = isPearl ? "#b48a34" : "#f5dca0";
-
-      // Arka plan süzülen parıltılar
-      for (const s of stars) {
-        s.x += s.vx;
-        s.y += s.vy;
-        s.phase += 0.025;
-        if (s.y < -10) {
-          s.y = ch + 10;
-          s.x = Math.random() * cw;
-        }
-        if (s.x < -10) s.x = cw + 10;
-        if (s.x > cw + 10) s.x = -10;
-
-        const twinkle = s.alpha * (0.55 + 0.45 * Math.sin(s.phase)) * (isPearl ? 0.55 : 0.9);
-        if (s.isStar) {
-          drawFourPointStar(pCtx, s.x, s.y, s.r, ambientColor, twinkle);
-        } else {
-          pCtx.beginPath();
-          pCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          pCtx.fillStyle = ambientColor;
-          pCtx.globalAlpha = twinkle;
-          pCtx.fill();
-          pCtx.globalAlpha = 1;
-        }
-      }
-
-      // Konfeti & Kalp Patlamaları
-      for (let i = bursts.length - 1; i >= 0; i--) {
-        const b = bursts[i];
-        b.x += b.vx;
-        b.y += b.vy;
-        b.vy += 0.16; // yumuşak yerçekimi
-        b.vx *= 0.99;
-        b.rot += b.vrot;
-        b.life -= b.decay;
-
-        if (b.life <= 0 || b.y > ch + 40) {
-          bursts.splice(i, 1);
-          continue;
-        }
-
-        if (b.shape === "heart") {
-          drawHeart(pCtx, b.x, b.y, b.size * 1.4, b.color, b.rot, b.life);
-        } else if (b.shape === "circle") {
-          pCtx.save();
-          pCtx.globalAlpha = b.life;
-          pCtx.fillStyle = b.color;
-          pCtx.beginPath();
-          pCtx.arc(b.x, b.y, b.size * 0.5, 0, Math.PI * 2);
-          pCtx.fill();
-          pCtx.restore();
-        } else {
-          pCtx.save();
-          pCtx.globalAlpha = b.life;
-          pCtx.translate(b.x, b.y);
-          pCtx.rotate(b.rot);
-          pCtx.fillStyle = b.color;
-          pCtx.fillRect(-b.size / 2, -b.size / 3.5, b.size, b.size / 1.7);
-          pCtx.restore();
-        }
-      }
-
-      requestAnimationFrame(animateParticles);
-    }
-
-    /* ============================================================
-       6. ZARF AÇILIŞI & BÖLÜM GÖRÜNME ANİMASYONU
-       ============================================================ */
-    function openInvitation(skipDelay = false) {
-      if (introOpened) return;
-      introOpened = true;
-
-      const box = document.getElementById("envelopeBox");
-      const overlay = document.getElementById("introOverlay");
-      const main = document.getElementById("mainContent");
-
-      if (!skipDelay) {
-        box.classList.add("is-opening");
-        playOpenSound();
-        spawnBurst(cw / 2, ch * 0.52, 72);
-      }
-
-      setTimeout(() => {
-        overlay.classList.add("is-closed");
-        main.classList.remove("is-hidden-intro");
-        window.scrollTo({ top: 0, behavior: "instant" });
-        observeRevealItems();
-        if (skipDelay) {
-          spawnBurst(cw / 2, ch * 0.35, 40);
-        }
-        renderExportCanvas();
-      }, skipDelay ? 80 : 950);
-    }
-
-    function observeRevealItems() {
-      const items = document.querySelectorAll(".reveal-item");
-      if (!("IntersectionObserver" in window)) {
-        items.forEach((el) => el.classList.add("is-visible"));
-        return;
-      }
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
+      projectGrid.querySelectorAll(".project-card").forEach((card) => {
+        const id = card.dataset.id;
+        card.addEventListener("click", () => openProjectModal(id));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openProjectModal(id);
           }
         });
-      }, { threshold: 0.14 });
-      items.forEach((el) => io.observe(el));
+        card.addEventListener("mouseenter", () => {
+          hoveredProjectId = id;
+          highlightEcosystem(id);
+        });
+        card.addEventListener("mouseleave", () => {
+          hoveredProjectId = null;
+          clearEcosystemHighlight();
+          drawActiveBanterLine();
+        });
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+        });
+      });
+
+      requestAnimationFrame(() => drawActiveBanterLine());
     }
 
     /* ============================================================
-       7. CANLI GERİ SAYIM (25 Ocak 2027)
+       8. SVG SIGNAL LINES ENGINE
        ============================================================ */
-    function updateCountdown() {
-      const target = new Date(INVITE.isoStart).getTime();
-      const now = Date.now();
-      const diff = target - now;
+    function drawSignalLines(pairs, primaryColor) {
+      const containerRect = document.getElementById("gridContainer").getBoundingClientRect();
+      signalSvg.setAttribute("viewBox", `0 0 ${containerRect.width} ${containerRect.height}`);
 
-      if (diff <= 0) {
-        document.getElementById("countdownGrid").classList.add("hidden");
-        document.getElementById("countdownDoneMsg").classList.remove("hidden");
-        return;
+      let svgContent = "";
+      pairs.forEach(([idA, idB], idx) => {
+        const elA = projectGrid.querySelector(`[data-id="${idA}"]`);
+        const elB = projectGrid.querySelector(`[data-id="${idB}"]`);
+        if (!elA || !elB) return;
+
+        const rA = elA.getBoundingClientRect();
+        const rB = elB.getBoundingClientRect();
+        const x1 = rA.left - containerRect.left + rA.width / 2;
+        const y1 = rA.top - containerRect.top + rA.height / 2;
+        const x2 = rB.left - containerRect.left + rB.width / 2;
+        const y2 = rB.top - containerRect.top + rB.height / 2;
+
+        const cx = (x1 + x2) / 2;
+        const cy = (y1 + y2) / 2 - 42;
+        const pathD = `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`;
+        const projA = PROJECTS.find((p) => p.id === idA);
+        const color = primaryColor || (projA ? projA.color : "#3b82f6");
+        const pathId = `sigPath-${idx}-${idA}-${idB}`;
+
+        svgContent += `
+          <path id="${pathId}" d="${pathD}" fill="none" stroke="${color}" stroke-width="2.2" stroke-opacity="0.5" class="signal-path"/>
+          <circle r="4" fill="${color}">
+            <animateMotion dur="2.1s" repeatCount="indefinite" path="${pathD}" />
+          </circle>
+        `;
+      });
+
+      signalSvg.innerHTML = svgContent;
+    }
+
+    function highlightEcosystem(id) {
+      const partners = getPartners(id);
+      const proj = PROJECTS.find((p) => p.id === id);
+
+      projectGrid.querySelectorAll(".project-card").forEach((card) => {
+        const cid = card.dataset.id;
+        card.classList.remove("partner-glow", "dimmed");
+        if (cid === id) return;
+        if (partners.includes(cid)) {
+          card.classList.add("partner-glow");
+        } else {
+          card.classList.add("dimmed");
+        }
+      });
+
+      const pairs = partners.map((pid) => [id, pid]);
+      drawSignalLines(pairs, proj ? proj.color : null);
+    }
+
+    function clearEcosystemHighlight() {
+      projectGrid.querySelectorAll(".project-card").forEach((card) => {
+        card.classList.remove("partner-glow", "dimmed");
+      });
+    }
+
+    /* ============================================================
+       9. LIVE BANTER BAR (CYCLES EVERY 7s)
+       ============================================================ */
+    function drawActiveBanterLine() {
+      if (hoveredProjectId) return;
+      const item = BANTER_PAIRS[banterIndex % BANTER_PAIRS.length];
+      const projFrom = PROJECTS.find((p) => p.id === item.from);
+      drawSignalLines([[item.from, item.to]], projFrom ? projFrom.color : "#3b82f6");
+    }
+
+    function renderBanter() {
+      const item = BANTER_PAIRS[banterIndex % BANTER_PAIRS.length];
+      const pFrom = PROJECTS.find((p) => p.id === item.from);
+      const pTo = PROJECTS.find((p) => p.id === item.to);
+      if (!pFrom || !pTo) return;
+
+      const [line1, line2] = item[currentLang];
+      const banterContent = document.getElementById("banterContent");
+
+      banterContent.innerHTML = `
+        <button type="button" data-open="${pFrom.id}" class="flex items-center gap-2 text-left group hover:opacity-85 transition-opacity">
+          <span class="w-7 h-7 rounded-xl p-0.5 shrink-0" style="background-color: ${pFrom.color}18;">${getMascotSVG(pFrom.id, "bn1-" + pFrom.id)}</span>
+          <span>
+            <strong class="font-semibold" style="color: ${pFrom.color};">${pFrom.name}:</strong>
+            <span class="text-gray-700 dark:text-gray-200">"${line1}"</span>
+          </span>
+        </button>
+        <span class="hidden sm:inline text-gray-300 dark:text-gray-600 font-mono">→</span>
+        <button type="button" data-open="${pTo.id}" class="flex items-center gap-2 text-left group hover:opacity-85 transition-opacity">
+          <span class="w-7 h-7 rounded-xl p-0.5 shrink-0" style="background-color: ${pTo.color}18;">${getMascotSVG(pTo.id, "bn2-" + pTo.id)}</span>
+          <span>
+            <strong class="font-semibold" style="color: ${pTo.color};">${pTo.name}:</strong>
+            <span class="text-gray-700 dark:text-gray-200">"${line2}"</span>
+          </span>
+        </button>
+      `;
+
+      banterContent.querySelectorAll("[data-open]").forEach((btn) => {
+        btn.addEventListener("click", () => openProjectModal(btn.dataset.open));
+      });
+
+      drawActiveBanterLine();
+    }
+
+    function startBanterLoop() {
+      clearInterval(banterTimer);
+      banterTimer = setInterval(() => {
+        banterIndex = (banterIndex + 1) % BANTER_PAIRS.length;
+        renderBanter();
+      }, 7000);
+    }
+
+    document.getElementById("nextBanterBtn").addEventListener("click", () => {
+      banterIndex = (banterIndex + 1) % BANTER_PAIRS.length;
+      renderBanter();
+      startBanterLoop();
+    });
+
+    /* ============================================================
+       10. PROJECT MODAL + INTERACTIVE HOST + GUEST CAMEO
+       ============================================================ */
+    function openProjectModal(projectId) {
+      const proj = PROJECTS.find((p) => p.id === projectId);
+      if (!proj) return;
+      activeProjectId = projectId;
+      populateModal(proj, true);
+
+      projectModal.classList.remove("hidden");
+      projectModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function populateModal(proj, resetStage) {
+      const t = UI_TEXT[currentLang];
+      document.getElementById("modalAccentBar").style.backgroundColor = proj.color;
+      document.getElementById("modalGlow").style.background = `radial-gradient(circle at 30% 0%, ${proj.color}, transparent 70%)`;
+
+      const headerMascot = document.getElementById("modalHeaderMascot");
+      headerMascot.style.backgroundColor = `${proj.color}18`;
+      headerMascot.innerHTML = `<div class="w-9 h-9">${getMascotSVG(proj.id, "mh-" + proj.id)}</div>`;
+
+      const catEl = document.getElementById("modalCategory");
+      catEl.textContent = t.categories[proj.category];
+      catEl.style.color = proj.color;
+
+      document.getElementById("modalTitle").textContent = proj.name;
+      document.getElementById("modalDesc").textContent = proj.desc[currentLang];
+
+      document.getElementById("modalFeatures").innerHTML = proj.features[currentLang]
+        .map(
+          (f) => `
+            <li class="flex items-start gap-2.5 text-sm text-gray-700 dark:text-gray-300">
+              <span class="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style="background-color: ${proj.color};"></span>
+              <span>${f}</span>
+            </li>
+          `
+        )
+        .join("");
+
+      document.getElementById("modalTech").innerHTML = proj.tech
+        .map(
+          (item) =>
+            `<span class="px-3 py-1 rounded-full text-xs font-mono bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-200 border border-gray-200/70 dark:border-white/10">${item}</span>`
+        )
+        .join("");
+
+      document.getElementById("modalLinks").innerHTML = `
+        ${proj.links.itch ? `
+          <a href="${proj.links.itch}" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white transition-transform hover:scale-[1.02] active:scale-95 shadow-sm"
+             style="background-color: ${proj.color};">
+            <span>${t.viewItch}</span>
+          </a>
+        ` : ""}
+        <a href="${proj.links.github}" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold ${proj.links.itch ? "bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-white/15" : "text-white hover:scale-[1.02] active:scale-95 shadow-sm"} transition-all"
+           ${proj.links.itch ? "" : `style="background-color: ${proj.color};"`}>
+          <span>${t.viewGithub}</span>
+        </a>
+        <a href="${proj.links.x}" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-white/15 transition-colors">
+          <span>${t.viewX}</span>
+        </a>
+      `;
+
+      // Stage Background
+      const stage = document.getElementById("modalStage");
+      stage.style.background = `linear-gradient(180deg, ${proj.color}08 0%, ${proj.color}16 100%)`;
+
+      if (resetStage) {
+        clearTimeout(cameoTimer);
+        clearTimeout(cameoReplyTimer);
+
+        // Host Mascot
+        document.getElementById("hostMascotSlot").innerHTML = getMascotSVG(proj.id, "stage-host-" + proj.id);
+        document.getElementById("hostBubbleSlot").innerHTML = "";
+
+        // Hide Guest Cameo initially
+        const cameoWrap = document.getElementById("cameoWrap");
+        cameoWrap.classList.remove("is-visible");
+        document.getElementById("cameoBubbleSlot").innerHTML = "";
+
+        // Schedule Guest Cameo at 3.5s
+        const guest = PROJECTS.find((p) => p.id === proj.cameo.guestId);
+        if (guest) {
+          document.getElementById("cameoMascotSlot").innerHTML = getMascotSVG(guest.id, "stage-guest-" + guest.id);
+          document.getElementById("cameoHintPill").textContent = t.goToProject;
+          document.getElementById("cameoBtn").onclick = () => openProjectModal(guest.id);
+
+          cameoTimer = setTimeout(() => {
+            if (activeProjectId !== proj.id) return;
+            cameoWrap.classList.add("is-visible");
+            document.getElementById("cameoBubbleSlot").innerHTML = `
+              <div class="bubble-anim px-3 py-1.5 rounded-2xl rounded-br-sm text-[11px] sm:text-xs font-medium text-white shadow-md" style="background-color: ${guest.color};">
+                <span class="opacity-80 font-mono text-[10px] mr-1">${guest.name}:</span>${proj.cameo.guestLine[currentLang]}
+              </div>
+            `;
+
+            // Host replies 1.2s later
+            cameoReplyTimer = setTimeout(() => {
+              if (activeProjectId !== proj.id) return;
+              showHostBubble(proj, proj.cameo.hostReply[currentLang]);
+            }, 1200);
+          }, 3500);
+        }
       }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-
-      document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
-      document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("cdMinutes").textContent = String(mins).padStart(2, "0");
-      document.getElementById("cdSeconds").textContent = String(secs).padStart(2, "0");
     }
 
+    function showHostBubble(proj, text) {
+      document.getElementById("hostBubbleSlot").innerHTML = `
+        <div class="bubble-anim px-3.5 py-2 rounded-2xl rounded-bl-sm text-[11px] sm:text-xs font-semibold text-white shadow-md" style="background-color: ${proj.color};">
+          ${text}
+        </div>
+      `;
+    }
+
+    document.getElementById("hostMascotBtn").addEventListener("click", () => {
+      const proj = PROJECTS.find((p) => p.id === activeProjectId);
+      if (!proj) return;
+      const slot = document.getElementById("hostMascotSlot");
+      slot.classList.remove("mascot-jump");
+      void slot.offsetWidth;
+      slot.classList.add("mascot-jump");
+      setTimeout(() => slot.classList.remove("mascot-jump"), 650);
+      showHostBubble(proj, proj.quote[currentLang]);
+    });
+
+    function closeProjectModal() {
+      clearTimeout(cameoTimer);
+      clearTimeout(cameoReplyTimer);
+      projectModal.classList.add("hidden");
+      projectModal.classList.remove("flex");
+      document.body.style.overflow = "";
+      activeProjectId = null;
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeProjectModal);
+    document.getElementById("modalBackdrop").addEventListener("click", closeProjectModal);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && activeProjectId) closeProjectModal();
+    });
+
     /* ============================================================
-       8. MAYA & KUBİ GÖZ TAKİBİ & GÖZ KIRPMA
+       11. LIVE STUDIO FEED ("EKİP SOHBETİ") DRAWER
        ============================================================ */
-    let eyeRaf = null;
-    function trackEyes(clientX, clientY) {
-      if (eyeRaf) return;
-      eyeRaf = requestAnimationFrame(() => {
-        document.querySelectorAll(".kubi-pupil-group").forEach((group) => {
-          const svg = group.ownerSVGElement;
+    let shownChatCount = 3;
+
+    function rebuildChatMessages() {
+      chatMessages.innerHTML = "";
+      for (let i = 0; i < shownChatCount; i++) {
+        appendChatMessage(STUDIO_FEED[i % STUDIO_FEED.length], false);
+      }
+    }
+
+    function appendChatMessage(entry, animate = true) {
+      const proj = PROJECTS.find((p) => p.id === entry.id);
+      if (!proj) return;
+
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      const row = document.createElement("div");
+      row.className = `flex items-start gap-2.5 ${animate ? "bubble-anim" : ""}`;
+      row.innerHTML = `
+        <button type="button" data-open="${proj.id}" class="w-8 h-8 rounded-xl p-0.5 shrink-0 hover:scale-110 transition-transform" style="background-color: ${proj.color}1f;" aria-label="${proj.name}">
+          ${getMascotSVG(proj.id, "ch-" + Math.random().toString(36).slice(2, 7))}
+        </button>
+        <div class="flex-1 bg-[#f1f5f9] dark:bg-[#1e293b] border border-slate-200/80 dark:border-slate-700/60 rounded-2xl rounded-tl-sm px-3 py-2">
+          <div class="flex items-center justify-between gap-2 mb-0.5">
+            <button type="button" data-open="${proj.id}" class="font-bold text-[11px] hover:underline text-left" style="color: ${proj.color};">${proj.name}</button>
+            <span class="text-[10px] font-mono text-[#64748b] dark:text-[#94a3b8]">${timeStr}</span>
+          </div>
+          <p class="text-[#0f172a] dark:text-[#f8fafc] leading-snug">${entry[currentLang]}</p>
+        </div>
+      `;
+
+      row.querySelectorAll("[data-open]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          toggleChat(false);
+          openProjectModal(btn.dataset.open);
+        });
+      });
+
+      chatMessages.appendChild(row);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function pushNextStudioMessage() {
+      const entry = STUDIO_FEED[shownChatCount % STUDIO_FEED.length];
+      shownChatCount++;
+      appendChatMessage(entry, true);
+    }
+
+    function toggleChat(forceState) {
+      chatOpen = typeof forceState === "boolean" ? forceState : !chatOpen;
+      chatDrawer.classList.toggle("is-open", chatOpen);
+
+      if (chatOpen) {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        clearInterval(chatTimer);
+        chatTimer = setInterval(() => {
+          if (chatOpen) pushNextStudioMessage();
+        }, 9000);
+      } else {
+        clearInterval(chatTimer);
+      }
+    }
+
+    document.getElementById("chatToggleBtn").addEventListener("click", () => toggleChat());
+    document.getElementById("closeChatBtn").addEventListener("click", () => toggleChat(false));
+    document.getElementById("pingStudioBtn").addEventListener("click", () => {
+      pushNextStudioMessage();
+    });
+
+    /* ============================================================
+       12. TOAST & CONTACT ACTION
+       ============================================================ */
+    function showToast(message) {
+      const toastEl = document.getElementById("toast");
+      document.getElementById("toastText").textContent = message;
+      toastEl.classList.remove("opacity-0", "translate-y-3");
+      toastEl.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("opacity-100", "translate-y-0");
+        toastEl.classList.add("opacity-0", "translate-y-3");
+      }, 3200);
+    }
+
+    document.getElementById("contactBtn").addEventListener("click", () => {
+      try {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = "@servankaradag";
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+      } catch (err) {
+        // Fallback silently if copy is blocked
+      }
+      showToast(UI_TEXT[currentLang].contactCopied);
+    });
+
+    /* ============================================================
+       13. MASCOT EYE TRACKING & NATURAL BLINKING
+       ============================================================ */
+    let eyeTrackRaf = null;
+    window.addEventListener("mousemove", (e) => {
+      if (eyeTrackRaf) return;
+      eyeTrackRaf = requestAnimationFrame(() => {
+        const pupils = document.querySelectorAll(".mascot-pupil");
+        pupils.forEach((pupil) => {
+          const svg = pupil.ownerSVGElement;
           if (!svg) return;
           const rect = svg.getBoundingClientRect();
           if (rect.width === 0 || rect.height === 0) return;
 
-          const vb = svg.viewBox && svg.viewBox.baseVal;
-          const vbW = vb && vb.width ? vb.width : 260;
-          const vbH = vb && vb.height ? vb.height : 165;
+          const baseCx = parseFloat(pupil.dataset.cx);
+          const baseCy = parseFloat(pupil.dataset.cy);
+          const eyeScreenX = rect.left + (baseCx / 80) * rect.width;
+          const eyeScreenY = rect.top + (baseCy / 80) * rect.height;
 
-          const baseCx = parseFloat(group.dataset.cx);
-          const baseCy = parseFloat(group.dataset.cy);
-          const eyeX = rect.left + (baseCx / vbW) * rect.width;
-          const eyeY = rect.top + (baseCy / vbH) * rect.height;
-
-          const dx = clientX - eyeX;
-          const dy = clientY - eyeY;
+          const dx = e.clientX - eyeScreenX;
+          const dy = e.clientY - eyeScreenY;
           const angle = Math.atan2(dy, dx);
-          const dist = Math.min(2.6, Math.hypot(dx, dy) / 65);
+          const maxOffset = 2.0;
+          const dist = Math.min(maxOffset, Math.hypot(dx, dy) / 60);
 
-          const ox = (Math.cos(angle) * dist).toFixed(2);
-          const oy = (Math.sin(angle) * dist).toFixed(2);
-          group.setAttribute("transform", `translate(${ox}, ${oy})`);
+          pupil.setAttribute("cx", (baseCx + Math.cos(angle) * dist).toFixed(2));
+          pupil.setAttribute("cy", (baseCy + Math.sin(angle) * dist).toFixed(2));
         });
-        eyeRaf = null;
+        eyeTrackRaf = null;
       });
-    }
-
-    window.addEventListener("mousemove", (e) => trackEyes(e.clientX, e.clientY));
-    window.addEventListener("touchmove", (e) => {
-      if (e.touches && e.touches[0]) {
-        trackEyes(e.touches[0].clientX, e.touches[0].clientY);
-      }
-    }, { passive: true });
+    });
 
     function scheduleBlink() {
-      const delay = 2200 + Math.random() * 2800;
+      const delay = 2200 + Math.random() * 3200;
       setTimeout(() => {
-        const groups = document.querySelectorAll(".kubi-eye-group");
-        groups.forEach((g) => g.classList.add("is-blinking"));
-        setTimeout(() => {
-          groups.forEach((g) => g.classList.remove("is-blinking"));
-        }, 135);
+        const eyeGroups = document.querySelectorAll(".mascot-eye-group");
+        if (eyeGroups.length > 0) {
+          const target = eyeGroups[Math.floor(Math.random() * eyeGroups.length)];
+          target.classList.add("is-blinking");
+          setTimeout(() => target.classList.remove("is-blinking"), 130);
+        }
         scheduleBlink();
       }, delay);
     }
 
     /* ============================================================
-       9. HD PNG DAVETİYE ÇİZİM MOTORU (CANVAS YARDIMCILARI)
+       14. RESIZE HANDLER & INITIALIZATION
        ============================================================ */
-    function drawRoundRect(ctx, x, y, w, h, r) {
-      const radius = Math.min(r, w / 2, h / 2);
-      ctx.beginPath();
-      ctx.moveTo(x + radius, y);
-      ctx.arcTo(x + w, y, x + w, y + h, radius);
-      ctx.arcTo(x + w, y + h, x, y + h, radius);
-      ctx.arcTo(x, y + h, x, y, radius);
-      ctx.arcTo(x, y, x + w, y, radius);
-      ctx.closePath();
-    }
-
-    function drawCornerFlourish(ctx, x, y, sx, sy, color, size) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(sx, sy);
-      ctx.strokeStyle = color;
-      ctx.fillStyle = color;
-      ctx.lineCap = "round";
-
-      ctx.lineWidth = 2.4;
-      ctx.beginPath();
-      ctx.moveTo(0, size);
-      ctx.lineTo(0, 22);
-      ctx.quadraticCurveTo(0, 0, 22, 0);
-      ctx.lineTo(size, 0);
-      ctx.stroke();
-
-      ctx.globalAlpha = 0.65;
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(14, size * 0.72);
-      ctx.lineTo(14, 26);
-      ctx.quadraticCurveTo(14, 14, 26, 14);
-      ctx.lineTo(size * 0.72, 14);
-      ctx.stroke();
-
-      ctx.globalAlpha = 1;
-      ctx.beginPath();
-      ctx.arc(14, 14, 3.2, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function drawStarryEyeOnCanvas(ctx, cx, cy, irisAccent, withLashes, isLeft) {
-      // Kirpikler (Maya için)
-      if (withLashes) {
-        ctx.save();
-        ctx.strokeStyle = "#4c3373";
-        ctx.lineWidth = 2.1;
-        ctx.lineCap = "round";
-        const dir = isLeft ? -1 : 1;
-        ctx.beginPath();
-        ctx.moveTo(cx + dir * 11, cy - 5);
-        ctx.lineTo(cx + dir * 18, cy - 10);
-        ctx.moveTo(cx + dir * 9, cy - 9);
-        ctx.lineTo(cx + dir * 15, cy - 14);
-        ctx.moveTo(cx + dir * 6, cy - 11);
-        ctx.lineTo(cx + dir * 10, cy - 16);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      // Beyaz Göz Akı
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, 12, 13, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Koyu İris
-      ctx.fillStyle = "#101828";
-      ctx.beginPath();
-      ctx.arc(cx, cy + 0.5, 9.4, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Alt Renkli Yansıma Hilali
-      ctx.strokeStyle = irisAccent;
-      ctx.lineWidth = 2.3;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.arc(cx, cy + 0.5, 6.8, Math.PI * 0.2, Math.PI * 0.8);
-      ctx.stroke();
-
-      // Parlak Beyaz Işıklar & Yıldız
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.arc(cx - 3.4, cy - 3.6, 3.3, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(cx + 4, cy + 3.6, 1.6, 0, Math.PI * 2);
-      ctx.fill();
-      drawFourPointStar(ctx, cx + 3.2, cy - 3.2, 1.7, "#ffffff", 0.95);
-    }
-
-    function drawMayaKubiCoupleOnCanvas(ctx, cx, cy, scale) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.scale(scale, scale);
-
-      // Arka Romantik Parıltı Halesi
-      const aura = ctx.createRadialGradient(0, 4, 16, 0, 4, 125);
-      aura.addColorStop(0, "rgba(214, 178, 94, 0.32)");
-      aura.addColorStop(0.5, "rgba(180, 149, 226, 0.16)");
-      aura.addColorStop(0.75, "rgba(56, 158, 230, 0.14)");
-      aura.addColorStop(1, "rgba(56, 158, 230, 0)");
-      ctx.fillStyle = aura;
-      ctx.beginPath();
-      ctx.arc(0, 4, 125, 0, Math.PI * 2);
-      ctx.fill();
-
-      // ----- SOL: MAYA (x merkez: -59) -----
-      ctx.save();
-      ctx.translate(-59, 0);
-
-      // Tül Duvak
-      ctx.fillStyle = "rgba(255, 255, 255, 0.42)";
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(-20, -40);
-      ctx.bezierCurveTo(-50, -30, -58, 12, -52, 54);
-      ctx.lineTo(42, 48);
-      ctx.bezierCurveTo(46, 6, 40, -32, 18, -40);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Bacaklar & Ayakkabılar
-      ctx.fillStyle = "#a180d3";
-      drawRoundRect(ctx, -19, 41, 12, 22, 6);
-      ctx.fill();
-      drawRoundRect(ctx, 7, 41, 12, 22, 6);
-      ctx.fill();
-      ctx.fillStyle = "#fffaf0";
-      ctx.strokeStyle = "#d6b25e";
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.ellipse(-15, 63, 9, 5, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.ellipse(15, 63, 9, 5, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      // Pofuduk Lila Gövde
-      const mayaGrad = ctx.createRadialGradient(-12, -22, 8, 0, 0, 62);
-      mayaGrad.addColorStop(0, "#e4d6fa");
-      mayaGrad.addColorStop(0.55, "#c3a7ea");
-      mayaGrad.addColorStop(1, "#9674cb");
-      ctx.fillStyle = mayaGrad;
-      ctx.strokeStyle = "rgba(236, 226, 252, 0.75)";
-      ctx.lineWidth = 2;
-      drawRoundRect(ctx, -41, -42, 82, 84, 26);
-      ctx.fill();
-      ctx.stroke();
-
-      // Üst Peluş Parlama
-      ctx.fillStyle = "rgba(255,255,255,0.28)";
-      ctx.beginPath();
-      ctx.ellipse(-14, -32, 18, 5, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Minik Altın Taç
-      ctx.fillStyle = "#e6c36e";
-      ctx.beginPath();
-      ctx.moveTo(-14, -42);
-      ctx.lineTo(-9, -52);
-      ctx.lineTo(-4, -46);
-      ctx.lineTo(0, -55);
-      ctx.lineTo(4, -46);
-      ctx.lineTo(9, -52);
-      ctx.lineTo(14, -42);
-      ctx.closePath();
-      ctx.fill();
-
-      // Sarı Papatya Çiçeği & Yeşil Yaprak (Sağ Üst)
-      ctx.save();
-      ctx.translate(29, -36);
-      ctx.rotate(0.24);
-      ctx.fillStyle = "#86c96c";
-      ctx.beginPath();
-      ctx.ellipse(12, 8, 8, 4.5, 0.4, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#fef08a";
-      for (let i = 0; i < 5; i++) {
-        const ang = (i * Math.PI * 2) / 5 - Math.PI / 2;
-        ctx.beginPath();
-        ctx.arc(Math.cos(ang) * 7.5, Math.sin(ang) * 7.5, 4.8, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.fillStyle = "#f59e0b";
-      ctx.beginPath();
-      ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      // Kaşlar & Gözler
-      ctx.strokeStyle = "#7c5bb0";
-      ctx.lineWidth = 2.4;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(-23, -28);
-      ctx.quadraticCurveTo(-15, -32, -9, -28);
-      ctx.moveTo(9, -28);
-      ctx.quadraticCurveTo(15, -32, 23, -28);
-      ctx.stroke();
-
-      drawStarryEyeOnCanvas(ctx, -15, -10, "#a78bfa", true, true);
-      drawStarryEyeOnCanvas(ctx, 15, -10, "#a78bfa", true, false);
-
-      // Allıklar & Gülüş
-      ctx.fillStyle = "rgba(251, 113, 133, 0.5)";
-      ctx.beginPath();
-      ctx.ellipse(-29, 4, 7, 4, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(29, 4, 7, 4, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#6b1d35";
-      ctx.beginPath();
-      ctx.moveTo(-11, 5);
-      ctx.lineTo(11, 5);
-      ctx.quadraticCurveTo(11, 19, 0, 19);
-      ctx.quadraticCurveTo(-11, 19, -11, 5);
-      ctx.fill();
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(-9, 5, 18, 3.2);
-      ctx.fillStyle = "#fb7185";
-      ctx.beginPath();
-      ctx.ellipse(0, 16, 6, 2.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // İnci Kolye & Nişan Elbisesi
-      ctx.fillStyle = "#fffdf7";
-      for (let i = -3; i <= 3; i++) {
-        ctx.beginPath();
-        ctx.arc(i * 5.6, 26 - Math.abs(i) * 1.1, 2.3, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.fillStyle = "#fffaf0";
-      ctx.strokeStyle = "#d6b25e";
-      ctx.lineWidth = 1.4;
-      drawRoundRect(ctx, -41, 26, 82, 20, 10);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-
-      // ----- SAĞ: KUBİ (x merkez: +59) -----
-      ctx.save();
-      ctx.translate(59, 0);
-
-      // Bacaklar & Rugan Ayakkabılar
-      ctx.fillStyle = "#237ad0";
-      drawRoundRect(ctx, -19, 41, 12, 22, 6);
-      ctx.fill();
-      drawRoundRect(ctx, 7, 41, 12, 22, 6);
-      ctx.fill();
-      ctx.fillStyle = "#0f172a";
-      ctx.beginPath();
-      ctx.ellipse(-15, 63, 9.5, 5, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(15, 63, 9.5, 5, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Pofuduk Mavi Gövde
-      const kubiGrad = ctx.createRadialGradient(-12, -22, 8, 0, 0, 62);
-      kubiGrad.addColorStop(0, "#76d2ff");
-      kubiGrad.addColorStop(0.55, "#389ee6");
-      kubiGrad.addColorStop(1, "#1d6bc0");
-      ctx.fillStyle = kubiGrad;
-      ctx.strokeStyle = "rgba(166, 226, 255, 0.75)";
-      ctx.lineWidth = 2;
-      drawRoundRect(ctx, -41, -42, 82, 84, 26);
-      ctx.fill();
-      ctx.stroke();
-
-      // Üst Peluş Parlama
-      ctx.fillStyle = "rgba(255,255,255,0.32)";
-      ctx.beginPath();
-      ctx.ellipse(-14, -32, 18, 5, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Kaşlar & Gözler
-      ctx.strokeStyle = "#15579e";
-      ctx.lineWidth = 2.6;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(-23, -28);
-      ctx.quadraticCurveTo(-15, -32, -9, -28);
-      ctx.moveTo(9, -28);
-      ctx.quadraticCurveTo(15, -32, 23, -28);
-      ctx.stroke();
-
-      drawStarryEyeOnCanvas(ctx, -15, -10, "#60a5fa", false, true);
-      drawStarryEyeOnCanvas(ctx, 15, -10, "#60a5fa", false, false);
-
-      // Allıklar & Gülüş
-      ctx.fillStyle = "rgba(251, 113, 133, 0.5)";
-      ctx.beginPath();
-      ctx.ellipse(-29, 4, 7, 4, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(29, 4, 7, 4, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#5e1b33";
-      ctx.beginPath();
-      ctx.moveTo(-11, 5);
-      ctx.lineTo(11, 5);
-      ctx.quadraticCurveTo(11, 19, 0, 19);
-      ctx.quadraticCurveTo(-11, 19, -11, 5);
-      ctx.fill();
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(-9, 5, 18, 3.2);
-      ctx.fillStyle = "#fb7185";
-      ctx.beginPath();
-      ctx.ellipse(0, 16, 6, 2.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Smokin Ceket + Beyaz V-Yaka + Papyon + Yaka Çiçeği
-      ctx.fillStyle = "#141d30";
-      ctx.strokeStyle = "#475569";
-      ctx.lineWidth = 1.2;
-      drawRoundRect(ctx, -41, 24, 82, 22, 10);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.moveTo(-15, 24);
-      ctx.lineTo(15, 24);
-      ctx.lineTo(0, 44);
-      ctx.closePath();
-      ctx.fill();
-
-      // Kırmızı Yaka Çiçeği
-      ctx.fillStyle = "#e11d48";
-      ctx.beginPath();
-      ctx.arc(20, 34, 3.8, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Papyon
-      ctx.fillStyle = "#090d16";
-      ctx.beginPath();
-      ctx.moveTo(0, 26);
-      ctx.lineTo(-14, 19);
-      ctx.quadraticCurveTo(-17, 26, -14, 33);
-      ctx.closePath();
-      ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(0, 26);
-      ctx.lineTo(14, 19);
-      ctx.quadraticCurveTo(17, 26, 14, 33);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = "#e6c36e";
-      ctx.beginPath();
-      ctx.arc(0, 26, 3.8, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      // ----- ORTADA EL ELE TUTUŞMA, KALP & TEKTAŞ YÜZÜK -----
-      ctx.strokeStyle = "#b495e2";
-      ctx.lineWidth = 8.5;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(-18, 17);
-      ctx.lineTo(-2, 17);
-      ctx.stroke();
-      ctx.strokeStyle = "#389ee6";
-      ctx.beginPath();
-      ctx.moveTo(18, 17);
-      ctx.lineTo(2, 17);
-      ctx.stroke();
-
-      drawHeart(ctx, 0, -2, 14, "#fb7185", 0, 1);
-
-      // Tektaş Yüzük
-      ctx.save();
-      ctx.translate(0, -56);
-      ctx.strokeStyle = "#e6c36e";
-      ctx.lineWidth = 3.8;
-      ctx.beginPath();
-      ctx.arc(0, 6, 10, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.fillStyle = "#e0f2fe";
-      ctx.strokeStyle = "#93c5fd";
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(0, -11);
-      ctx.lineTo(7, -4);
-      ctx.lineTo(0, 0);
-      ctx.lineTo(-7, -4);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-      drawFourPointStar(ctx, 13, -11, 3.6, "#fef08a", 0.95);
-      ctx.restore();
-
-      ctx.restore();
-    }
-
-    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-      const words = text.split(" ");
-      let line = "";
-      let currY = y;
-      for (let i = 0; i < words.length; i++) {
-        const testLine = line + words[i] + " ";
-        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
-          ctx.fillText(line.trim(), x, currY);
-          line = words[i] + " ";
-          currY += lineHeight;
-        } else {
-          line = testLine;
-        }
-      }
-      ctx.fillText(line.trim(), x, currY);
-      return currY + lineHeight;
-    }
-
-    function renderInvitationToCanvas(canvas, format, theme) {
-      const W = 1080;
-      const H = format === "story" ? 1920 : 1350;
-      canvas.width = W;
-      canvas.height = H;
-      const ctx = canvas.getContext("2d");
-
-      const isPearl = theme === "pearl";
-      const bgGrad = ctx.createRadialGradient(W / 2, H * 0.22, 60, W / 2, H / 2, H * 0.8);
-      if (isPearl) {
-        bgGrad.addColorStop(0, "#fffdf8");
-        bgGrad.addColorStop(0.55, "#f5ede0");
-        bgGrad.addColorStop(1, "#e7d8be");
-      } else {
-        bgGrad.addColorStop(0, "#1c2848");
-        bgGrad.addColorStop(0.55, "#0d1428");
-        bgGrad.addColorStop(1, "#060912");
-      }
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, W, H);
-
-      const goldMid = isPearl ? "#b48a34" : "#d9b561";
-      const goldLight = isPearl ? "#9a7426" : "#f9ebc2";
-      const textMain = isPearl ? "#2a241b" : "#f8f4e8";
-      const textMuted = isPearl ? "#5c503e" : "#cfc6b0";
-
-      // Arka plan yumuşak yıldız tozları
-      for (let i = 0; i < 42; i++) {
-        const sx = (i * 197) % W;
-        const sy = (i * 313) % H;
-        drawFourPointStar(ctx, sx, sy, (i % 3) + 1.5, goldMid, isPearl ? 0.16 : 0.26);
-      }
-
-      // Dış ve iç altın çerçeve
-      ctx.strokeStyle = goldMid;
-      ctx.lineWidth = 3;
-      drawRoundRect(ctx, 48, 48, W - 96, H - 96, 42);
-      ctx.stroke();
-
-      ctx.save();
-      ctx.globalAlpha = 0.45;
-      ctx.lineWidth = 1.6;
-      drawRoundRect(ctx, 72, 72, W - 144, H - 144, 30);
-      ctx.stroke();
-      ctx.restore();
-
-      // Köşe Süslemeleri
-      drawCornerFlourish(ctx, 84, 84, 1, 1, goldMid, 82);
-      drawCornerFlourish(ctx, W - 84, 84, -1, 1, goldMid, 82);
-      drawCornerFlourish(ctx, 84, H - 84, 1, -1, goldMid, 82);
-      drawCornerFlourish(ctx, W - 84, H - 84, -1, -1, goldMid, 82);
-
-      // İçerik dikey yerleşim oranları
-      const isStory = format === "story";
-      let y = isStory ? 235 : 155;
-
-      // Eyebrow
-      ctx.textAlign = "center";
-      ctx.fillStyle = goldMid;
-      ctx.font = '600 24px "Plus Jakarta Sans", system-ui, sans-serif';
-      ctx.fillText("—  NİŞAN TÖRENİ  —", W / 2, y);
-
-      // Maya & Kubi Gala Çifti
-      y += isStory ? 185 : 138;
-      drawMayaKubiCoupleOnCanvas(ctx, W / 2, y, isStory ? 2.15 : 1.62);
-
-      // İsimler
-      y += isStory ? 225 : 165;
-      const nameGrad = ctx.createLinearGradient(200, y - 90, 880, y + 60);
-      nameGrad.addColorStop(0, goldMid);
-      nameGrad.addColorStop(0.5, goldLight);
-      nameGrad.addColorStop(1, goldMid);
-      ctx.fillStyle = nameGrad;
-      ctx.font = `700 ${isStory ? 132 : 108}px "Cormorant Garamond", Georgia, serif`;
-      ctx.fillText(INVITE.bride, W / 2, y);
-
-      y += isStory ? 84 : 68;
-      ctx.fillStyle = goldMid;
-      ctx.font = `italic 600 ${isStory ? 72 : 56}px "Cormorant Garamond", Georgia, serif`;
-      ctx.fillText("&", W / 2, y);
-
-      y += isStory ? 124 : 98;
-      ctx.fillStyle = nameGrad;
-      ctx.font = `700 ${isStory ? 132 : 108}px "Cormorant Garamond", Georgia, serif`;
-      ctx.fillText(INVITE.groom, W / 2, y);
-
-      // Davet Metni
-      y += isStory ? 95 : 68;
-      ctx.fillStyle = textMain;
-      ctx.font = `italic 500 ${isStory ? 38 : 31}px "Cormorant Garamond", Georgia, serif`;
-      ctx.fillText("“Bir ömür boyu birlikteliğe ilk adım...”", W / 2, y);
-
-      y += isStory ? 56 : 44;
-      ctx.fillStyle = textMuted;
-      ctx.font = `400 ${isStory ? 28 : 23}px "Plus Jakarta Sans", system-ui, sans-serif`;
-      y = wrapCanvasText(
-        ctx,
-        "Mutluluğumuzu siz değerli ailemiz ve dostlarımızla paylaşmak istiyoruz. Nişanımıza bekliyoruz!",
-        W / 2,
-        y,
-        W - 220,
-        isStory ? 44 : 36
-      );
-
-      // Altın Çizgi
-      y += isStory ? 36 : 16;
-      const divGrad = ctx.createLinearGradient(220, y, W - 220, y);
-      divGrad.addColorStop(0, "transparent");
-      divGrad.addColorStop(0.5, goldMid);
-      divGrad.addColorStop(1, "transparent");
-      ctx.fillStyle = divGrad;
-      ctx.fillRect(220, y, W - 440, 2.5);
-
-      // Tarih Kutusu
-      y += isStory ? 90 : 62;
-      ctx.fillStyle = isPearl ? "rgba(255,252,246,0.72)" : "rgba(16,24,43,0.68)";
-      ctx.strokeStyle = goldMid;
-      ctx.lineWidth = 2;
-      drawRoundRect(ctx, W / 2 - 280, y - 34, 560, isStory ? 185 : 142, 26);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = goldMid;
-      ctx.font = `600 ${isStory ? 24 : 20}px "Plus Jakarta Sans", system-ui, sans-serif`;
-      ctx.fillText("OCAK  ·  PAZARTESİ  ·  SAAT " + INVITE.timeDisplay, W / 2, y + 12);
-
-      ctx.fillStyle = nameGrad;
-      ctx.font = `700 ${isStory ? 88 : 68}px "Cormorant Garamond", Georgia, serif`;
-      ctx.fillText("25  /  2027", W / 2, y + (isStory ? 110 : 86));
-
-      // Mekan & Adres
-      y += isStory ? 235 : 170;
-      ctx.fillStyle = textMain;
-      ctx.font = `700 ${isStory ? 38 : 31}px "Cormorant Garamond", Georgia, serif`;
-      ctx.fillText(INVITE.venueName, W / 2, y);
-
-      y += isStory ? 46 : 36;
-      ctx.fillStyle = textMuted;
-      ctx.font = `400 ${isStory ? 23 : 20}px "Plus Jakarta Sans", system-ui, sans-serif`;
-      wrapCanvasText(ctx, INVITE.address, W / 2, y, W - 210, isStory ? 36 : 30);
-
-      // Alt İmza
-      ctx.fillStyle = goldMid;
-      ctx.font = '500 20px "Plus Jakarta Sans", system-ui, sans-serif';
-      ctx.fillText("servankaradag.github.io/davetiye", W / 2, H - 102);
-    }
-
-    function renderExportCanvas() {
-      const previewCanvas = document.getElementById("exportPreviewCanvas");
-      if (!previewCanvas) return;
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => {
-          renderInvitationToCanvas(previewCanvas, exportFormat, currentTheme);
-        });
-      } else {
-        renderInvitationToCanvas(previewCanvas, exportFormat, currentTheme);
-      }
-    }
-
-    function downloadInvitationPNG() {
-      try {
-        const offCanvas = document.createElement("canvas");
-        renderInvitationToCanvas(offCanvas, exportFormat, currentTheme);
-        const dataUrl = offCanvas.toDataURL("image/png");
-        const link = document.createElement("a");
-        link.href = dataUrl;
-        link.download = `Asli-ve-Servan-Nisan-Davetiyesi-${exportFormat}.png`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        showToast("Davetiye PNG olarak indirildi! 🎉");
-      } catch (err) {
-        showToast("İndirme sırasında bir sorun oluştu.");
-      }
-    }
-
-    /* ============================================================
-       10. TAKVİM (.ICS), KOPYALAMA & WHATSAPP PAYLAŞIM
-       ============================================================ */
-    function downloadICS() {
-      const icsLines = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Servan Karadag//Nisan Davetiyesi//TR",
-        "CALSCALE:GREGORIAN",
-        "BEGIN:VEVENT",
-        "UID:asli-servan-nisan-2027@servankaradag.github.io",
-        "DTSTAMP:20261229T150000Z",
-        `DTSTART:${INVITE.isoStartIcs}`,
-        `DTEND:${INVITE.isoEndIcs}`,
-        `SUMMARY:${INVITE.coupleLabel} Nişan Töreni`,
-        `DESCRIPTION:Aslı ve Servan'ın nişan törenine davetlisiniz! Detaylar: ${INVITE.inviteUrl}`,
-        `LOCATION:${INVITE.venueName}\\, ${INVITE.address}`,
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ].join("\r\n");
-
-      const blob = new Blob([icsLines], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "Asli-ve-Servan-Nisan.ics";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast("Takvim dosyası (.ics) indirildi! 📅");
-    }
-
-    function copyTextFallback(text, successMsg) {
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast(successMsg);
-      } catch (e) {
-        showToast("Metin kopyalanamadı.");
-      }
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      document.getElementById("toastText").textContent = msg;
-      toast.classList.remove("opacity-0", "translate-y-4");
-      toast.classList.add("opacity-100", "translate-y-0");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove("opacity-100", "translate-y-0");
-        toast.classList.add("opacity-0", "translate-y-4");
-      }, 3000);
-    }
-
-    /* ============================================================
-       11. TEMA, SES & FORMAT DÜĞMELERİ
-       ============================================================ */
-    function updateFormatButtons() {
-      document.querySelectorAll(".format-btn").forEach((btn) => {
-        const isActive = btn.dataset.format === exportFormat;
-        if (isActive) {
-          btn.style.background = "linear-gradient(135deg, #d9b561, #b88e33)";
-          btn.style.color = "#161209";
-          btn.className = "format-btn px-4 py-2 rounded-full transition-all font-semibold shadow-sm";
-        } else {
-          btn.style.background = "transparent";
-          btn.style.color = "var(--text-muted)";
-          btn.className = "format-btn px-4 py-2 rounded-full transition-all hover:opacity-100";
-        }
-      });
-    }
-
-    document.getElementById("themeToggle").addEventListener("click", () => {
-      currentTheme = currentTheme === "midnight" ? "pearl" : "midnight";
-      document.body.dataset.theme = currentTheme;
-      document.getElementById("themeIcon").textContent = currentTheme === "midnight" ? "🌙" : "🤍";
-      document.getElementById("themeLabel").textContent = currentTheme === "midnight" ? "Gece" : "İnci";
-      renderExportCanvas();
-    });
-
-    document.getElementById("soundToggle").addEventListener("click", () => {
-      soundEnabled = !soundEnabled;
-      document.getElementById("soundIcon").textContent = soundEnabled ? "🔔" : "🔕";
-      document.getElementById("soundLabel").textContent = soundEnabled ? "Ses Açık" : "Sessiz";
-      if (soundEnabled) playChimeNotes([659.25, 987.77], 0.08, 0.35);
-    });
-
-    document.querySelectorAll(".format-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        exportFormat = btn.dataset.format;
-        updateFormatButtons();
-        renderExportCanvas();
-      });
-    });
-
-    // Zarf Açma Etkileşimleri
-    document.getElementById("envelopeBox").addEventListener("click", () => openInvitation(false));
-    document.getElementById("waxSealBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      openInvitation(false);
-    });
-    document.getElementById("openInviteBtn").addEventListener("click", () => openInvitation(false));
-    document.getElementById("skipIntroDownload").addEventListener("click", () => openInvitation(true));
-
-    // Hero Kubi Etkileşimi
-    document.getElementById("heroKubiBtn").addEventListener("click", () => {
-      const slot = document.getElementById("heroKubiSlot");
-      slot.classList.remove("kubi-jump");
-      void slot.offsetWidth;
-      slot.classList.add("kubi-jump");
-      setTimeout(() => slot.classList.remove("kubi-jump"), 700);
-
-      quoteIndex = (quoteIndex + 1) % INVITE.kubiQuotes.length;
-      const speech = document.getElementById("kubiSpeech");
-      speech.classList.remove("bubble-anim");
-      void speech.offsetWidth;
-      speech.textContent = INVITE.kubiQuotes[quoteIndex];
-      speech.classList.add("bubble-anim");
-
-      const rect = slot.getBoundingClientRect();
-      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 36);
-      playKubiSound();
-    });
-
-    // Konfeti Kutlama Butonu
-    document.getElementById("celebrateBtn").addEventListener("click", () => {
-      spawnBurst(cw * 0.25, ch * 0.65, 38);
-      spawnBurst(cw * 0.75, ch * 0.65, 38);
-      spawnBurst(cw * 0.5, ch * 0.45, 50);
-      playCelebrationSound();
-    });
-
-    // Adres, Takvim, PNG, WhatsApp & Link Aksiyonları
-    document.getElementById("copyAddressBtn").addEventListener("click", () => {
-      copyTextFallback(INVITE.address, "Adres kopyalandı! 📋");
-    });
-
-    document.getElementById("copyLinkBtn").addEventListener("click", () => {
-      copyTextFallback(INVITE.inviteUrl, "Davetiye linki kopyalandı! 🔗");
-    });
-
-    document.getElementById("whatsappShareBtn").addEventListener("click", () => {
-      const message = `Aslı & Servan'ın nişan törenine davetlisiniz! 💍\n📅 25 Ocak 2027 Pazartesi\n📍 Buket Davet Evi ve Organizasyon (Kepez / Antalya)\n\nAnimasyonlu davetiyeyi açmak için:\n${INVITE.inviteUrl}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
-    });
-
-    document.getElementById("downloadIcsBtn").addEventListener("click", downloadICS);
-    document.getElementById("downloadPngBtn").addEventListener("click", downloadInvitationPNG);
-
-    /* ============================================================
-       12. BAŞLATMA (WINDOW ONLOAD)
-       ============================================================ */
-    let resizeDebouncer = null;
+    let resizeTimer = null;
     window.addEventListener("resize", () => {
-      clearTimeout(resizeDebouncer);
-      resizeDebouncer = setTimeout(resizeParticleCanvas, 120);
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (hoveredProjectId) {
+          highlightEcosystem(hoveredProjectId);
+        } else {
+          drawActiveBanterLine();
+        }
+      }, 120);
     });
 
-    window.onload = function () {
-      // Maya & Kubi çiftini yerleştir
-      document.getElementById("introKubiSlot").innerHTML = getMayaKubiCoupleSVG("intro");
-      document.getElementById("heroKubiSlot").innerHTML = getMayaKubiCoupleSVG("hero");
-      document.getElementById("eventTimeDisplay").textContent = INVITE.timeDisplay;
-
-      // Arka plan canvas + animasyon döngüsü
-      resizeParticleCanvas();
-      animateParticles();
-
-      // Geri sayım, göz kırpma ve önizleme tuvali
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("yearSpan").textContent = new Date().getFullYear();
+      initTheme();
+      const savedLang = localStorage.getItem("servan-lang");
+      setLanguage(savedLang && UI_TEXT[savedLang] ? savedLang : "tr");
+      startBanterLoop();
       scheduleBlink();
-      updateFormatButtons();
-      renderExportCanvas();
-    };
+    });
   </script>
 </body>
 </html>
