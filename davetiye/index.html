@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Aslı &amp; Servan · Nişan Davetiyesi</title>
   <meta name="description" content="Aslı ve Servan'ın nişan törenine davetlisiniz! 25 Ocak 2027 · Buket Davet Evi ve Organizasyon, Kepez / Antalya." />
 
@@ -390,12 +391,151 @@
       visibility: hidden;
       pointer-events: none;
     }
+
+    /* Sinematik zarf açılışında üst başlık yukarı süzülerek soluklaşır */
+    #introHeader {
+      transition: opacity 0.6s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #introHeader.is-fading {
+      opacity: 0;
+      transform: translateY(-28px);
+    }
+
+    /* Sol üst müzik kontrolü & altın ekolayzer çubukları */
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.32); }
+      50%      { transform: scaleY(1); }
+    }
+    .music-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      width: 12px;
+    }
+    .music-eq span {
+      display: block;
+      width: 2.5px;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--gold-mid);
+      transform-origin: bottom center;
+      transform: scaleY(0.35);
+      transition: transform 0.25s ease;
+    }
+    #musicToggle.is-playing .music-eq span:nth-child(1) {
+      animation: eqBounce 0.78s ease-in-out infinite;
+    }
+    #musicToggle.is-playing .music-eq span:nth-child(2) {
+      animation: eqBounce 0.62s ease-in-out infinite 0.18s;
+    }
+    #musicToggle.is-playing .music-eq span:nth-child(3) {
+      animation: eqBounce 0.86s ease-in-out infinite 0.34s;
+    }
+    #musicToggle.is-playing {
+      border-color: var(--gold-light);
+      box-shadow: 0 8px 24px -8px rgba(214, 178, 94, 0.45);
+    }
+
+    /* Ana kartta zarif altın yaldız (foil) ışık yansıması */
+    #heroCard {
+      --mx: 50%;
+      --my: 25%;
+    }
+    .foil-sheen {
+      background: radial-gradient(
+        460px circle at var(--mx) var(--my),
+        rgba(249, 235, 194, 0.14) 0%,
+        rgba(214, 178, 94, 0.05) 35%,
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    #heroCard:hover .foil-sheen {
+      opacity: 1;
+    }
+    body[data-theme="pearl"] .foil-sheen {
+      background: radial-gradient(
+        460px circle at var(--mx) var(--my),
+        rgba(180, 138, 52, 0.13) 0%,
+        rgba(226, 195, 117, 0.05) 38%,
+        transparent 70%
+      );
+    }
+    @keyframes foilSweep {
+      0%, 72%   { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
+      82%       { opacity: 0.45; }
+      100%      { transform: translateX(240%) skewX(-20deg); opacity: 0; }
+    }
+    .foil-sweep {
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(249, 235, 194, 0.13) 50%,
+        transparent 100%
+      );
+      animation: foilSweep 10s ease-in-out infinite;
+    }
+
+    /* Açılır/kapanır mekan harita önizlemesi */
+    #mapPreviewWrap {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, margin-top 0.45s ease;
+      margin-top: 0;
+    }
+    #mapPreviewWrap.is-open {
+      max-height: 360px;
+      opacity: 1;
+      margin-top: 1.5rem;
+    }
+    body[data-theme="midnight"] #venueMapIframe {
+      filter: brightness(0.9) contrast(1.06) saturate(0.92);
+    }
+
+    /* YouTube IFrame & yedek ses oynatıcısı (ekran dışında, görsel örtüşme olmadan) */
+    #ytMusicHost {
+      position: fixed;
+      left: -9999px;
+      top: -9999px;
+      width: 200px;
+      height: 200px;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
   </style>
 </head>
 <body data-theme="midnight" class="bg-luxury antialiased selection:bg-amber-400/30">
 
-  <!-- ARKA PLAN PARILTI & KONFETİ CANVAS (Tam Ekran, Duyarlı) -->
+  <!-- ARKA PLAN PARILTI & DERİNLİK CANVAS (Kartların Arkası) -->
   <canvas id="particleCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+  <!-- ÖN PLAN KONFETİ & HAVAİ FİŞEK CANVAS (Kartların ve Zarfın Önü) -->
+  <canvas id="fxCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-[45]" aria-hidden="true"></canvas>
+
+  <!-- YOUTUBE + RESMİ SES ARKA PLAN MÜZİK OYNATICISI (Kenan Doğulu - Baş Harfi Ben) -->
+  <div id="ytMusicHost" aria-hidden="true">
+    <iframe id="ytMusicPlayer" width="200" height="200"
+      title="Kenan Doğulu - Baş Harfi Ben"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      referrerpolicy="strict-origin-when-cross-origin"
+      frameborder="0"></iframe>
+    <audio id="itunesFallbackAudio" loop playsinline preload="none"></audio>
+  </div>
+
+  <!-- ==================== ÜST SOL MÜZİK KONTROLÜ ==================== -->
+  <div class="fixed top-3 left-3 sm:top-5 sm:left-5 z-50">
+    <button id="musicToggle" type="button" aria-label="Baş Harfi Ben şarkısını çal veya duraklat"
+      title="Kenan Doğulu — Baş Harfi Ben"
+      class="ghost-btn backdrop-blur-md px-3 sm:px-3.5 py-2 rounded-full text-xs font-medium flex items-center gap-2 shadow-lg">
+      <span class="music-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span id="musicStateIcon" class="text-[11px]">▶</span>
+      <span id="musicLabel" class="max-w-[105px] sm:max-w-none truncate">Baş Harfi Ben</span>
+    </button>
+  </div>
 
   <!-- ==================== ÜST KONTROL ÇUBUĞU ==================== -->
   <header class="fixed top-3 right-3 sm:top-5 sm:right-5 z-50 flex items-center gap-2">
@@ -415,8 +555,8 @@
   <!-- ==================== AÇILIR ZARF EKRANI (INTRO) ==================== -->
   <section id="introOverlay" class="fixed inset-0 z-40 flex flex-col items-center justify-center px-5 py-10 bg-luxury">
     <!-- Hafif üst başlık -->
-    <div class="text-center mb-6 sm:mb-8 relative z-10">
-      <p class="text-[11px] sm:text-xs font-medium tracking-[0.28em] uppercase" style="color: var(--gold-mid);">
+    <div id="introHeader" class="text-center mb-6 sm:mb-8 relative z-10">
+      <p id="introEyebrow" class="text-[11px] sm:text-xs font-medium tracking-[0.28em] uppercase" style="color: var(--gold-mid);">
         Özel Bir Davetiniz Var
       </p>
       <h2 class="font-serif italic text-2xl sm:text-3xl mt-1.5" style="color: var(--text-main);">
@@ -472,7 +612,11 @@
     <div class="max-w-3xl mx-auto space-y-8 sm:space-y-10">
 
       <!-- ====== 1. ANA GÖSTERİŞLİ DAVETİYE KARTI ====== -->
-      <section class="luxury-card relative rounded-[2rem] sm:rounded-[2.5rem] px-6 sm:px-12 py-12 sm:py-16 text-center overflow-hidden">
+      <section id="heroCard" class="luxury-card relative rounded-[2rem] sm:rounded-[2.5rem] px-6 sm:px-12 py-12 sm:py-16 text-center overflow-hidden">
+        <!-- Altın Yaldız (Foil) Işık Yansıması -->
+        <div class="foil-sheen pointer-events-none absolute inset-0 z-0" aria-hidden="true"></div>
+        <div class="foil-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 z-0" aria-hidden="true"></div>
+
         <!-- İnce İç Altın Çerçeve -->
         <div class="pointer-events-none absolute inset-3 sm:inset-5 rounded-[1.5rem] sm:rounded-[2rem]" style="border: 1px solid var(--gold-border-soft);"></div>
 
@@ -509,6 +653,11 @@
             Nişan Töreni
           </span>
           <span class="w-6 sm:w-10 h-px" style="background: var(--gold-mid);"></span>
+        </div>
+
+        <!-- Kişiselleştirilmiş Davetli Karşılaması (?misafir=...) -->
+        <div id="guestGreetingWrap" class="hidden relative z-10 mb-3">
+          <span id="guestGreeting" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium luxury-subcard" style="color: var(--gold-light);"></span>
         </div>
 
         <!-- GALA KIYAFETLİ MAYA & KUBİ ÇİFTİ (Etkileşimli!) -->
@@ -656,6 +805,20 @@
             <span>Takvime Ekle (.ics)</span>
             <span>📅</span>
           </button>
+
+          <button id="toggleMapBtn" type="button" aria-expanded="false" class="ghost-btn px-5 py-3 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2">
+            <span id="toggleMapLabel">Haritayı Önizle</span>
+            <span>🗺️</span>
+          </button>
+        </div>
+
+        <!-- Açılır/Kapanır Altın Çerçeveli Harita Önizlemesi -->
+        <div id="mapPreviewWrap" aria-hidden="true">
+          <div class="rounded-2xl overflow-hidden p-1.5 shadow-xl" style="border: 1px solid var(--gold-border); background: var(--card-inner);">
+            <iframe id="venueMapIframe" title="Buket Davet Evi Harita Önizlemesi"
+              class="w-full h-64 sm:h-72 rounded-xl border-0"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
         </div>
       </section>
 
@@ -746,7 +909,13 @@
       venueName: "Buket Davet Evi ve Organizasyon",
       address: "Ritim Antalya sitesi BUKET DAVET EVİ, Hüsnü Karakaş, Hasan Polatkan Cad. 17/AD a101 yanı, 07320 Kepez/Antalya, Türkiye",
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=Buket+Davet+Evi+Ritim+Antalya+Hasan+Polatkan+Cad+17%2FAD+Kepez+Antalya&query_place_id=ChIJmfe0q0KFwxQRVmIUexGnQbY",
+      mapEmbedUrl: "https://maps.google.com/maps?q=Buket+Davet+Evi+Ritim+Antalya+Hasan+Polatkan+Cad+17%2FAD+Kepez+Antalya&t=&z=16&ie=UTF8&iwloc=&output=embed",
       inviteUrl: "https://servankaradag.github.io/davetiye",
+      musicTitle: "Baş Harfi Ben",
+      musicArtist: "Kenan Doğulu",
+      musicYoutubeId: "6vNHHKmhZo0",
+      musicItunesTrackId: "1594074721",
+      musicFallbackAudioUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/4b/5e/f04b5eec-d6ce-24f4-c341-66a9545b2947/mzaf_13399566956804463981.plus.aac.p.m4a",
       kubiQuotes: [
         "Maya & Kubi: Aslı ve Servan için hazırız! 💍",
         "Kubi: Smokinim ve papyonum yakışmış mı? 🤵",
@@ -766,8 +935,19 @@
     let soundEnabled = true;
     let audioCtx = null;
     let quoteIndex = 0;
+    let kubiTapCount = 0;
     let introOpened = false;
     let toastTimer = null;
+    let ytPlayer = null;
+    let ytReady = false;
+    let ytError = false;
+    let audioFallbackActive = false;
+    let musicMode = "youtube"; // "youtube" | "itunes" | "musicbox"
+    let musicWanted = false;
+    let musicPlaying = false;
+    let fallbackMusicTimer = null;
+    let mapPreviewOpen = false;
+    let mapLoaded = false;
 
     /* ============================================================
        3. GERÇEKÇİ POFUDUK MAYA (DUVAK & ELBİSE) & KUBİ (SMOKİN & PAPYON) SVG
@@ -1088,15 +1268,319 @@
       playChimeNotes([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.07, 0.65);
     }
 
+    function playFireworkSound() {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        // Yumuşak kıvılcım/parıltı patlaması (gürültülü olmayan lüks efekt)
+        const bufferSize = Math.floor(ctx.sampleRate * 0.22);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 2.2);
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(1400, now);
+        filter.frequency.exponentialRampToValueAtTime(520, now + 0.22);
+        filter.Q.value = 1.4;
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now);
+
+        // Üstüne narin altın çan kıvılcımı
+        playChimeNotes([1046.5, 1318.5, 1567.98], 0.045, 0.42);
+      } catch (e) {}
+    }
+
     /* ============================================================
-       5. ARKA PLAN ALTIN PARILTI & KONFETİ CANVAS MOTORU
+       4B. ARKA PLAN MÜZİĞİ — KENAN DOĞULU: BAŞ HARFİ BEN (3 KADEMELİ MOTOR)
+       1) Resmi YouTube IFrame API (tam şarkı)
+       2) Resmi Apple/iTunes AAC ses akışı (YouTube embed kısıtı varsa)
+       3) Dahili romantik müzik kutusu (çevrimdışıysa)
+       ============================================================ */
+    function updateMusicUI() {
+      const btn = document.getElementById("musicToggle");
+      const icon = document.getElementById("musicStateIcon");
+      const label = document.getElementById("musicLabel");
+      if (!btn || !icon || !label) return;
+      const isMusicBox = musicMode === "musicbox";
+      label.textContent = isMusicBox ? "Müzik Kutusu" : INVITE.musicTitle;
+      if (musicPlaying) {
+        btn.classList.add("is-playing");
+        icon.textContent = "❚❚";
+      } else {
+        btn.classList.remove("is-playing");
+        icon.textContent = "▶";
+      }
+    }
+
+    function stopFallbackMusicBox() {
+      if (fallbackMusicTimer) {
+        clearInterval(fallbackMusicTimer);
+        fallbackMusicTimer = null;
+      }
+    }
+
+    function stopItunesAudio() {
+      const audio = document.getElementById("itunesFallbackAudio");
+      if (audio) {
+        try { audio.pause(); } catch (e) {}
+      }
+      audioFallbackActive = false;
+    }
+
+    function startFallbackMusicBox() {
+      stopFallbackMusicBox();
+      stopItunesAudio();
+      if (!soundEnabled) return;
+      musicMode = "musicbox";
+      const chords = [
+        [261.63, 329.63, 392.0, 523.25],
+        [220.0, 261.63, 329.63, 440.0],
+        [174.61, 220.0, 261.63, 349.23],
+        [196.0, 246.94, 293.66, 392.0]
+      ];
+      let step = 0;
+      const playStep = () => {
+        if (!musicWanted || !soundEnabled) return;
+        playChimeNotes(chords[step % chords.length], 0.22, 1.35);
+        step++;
+      };
+      musicPlaying = true;
+      updateMusicUI();
+      playStep();
+      fallbackMusicTimer = setInterval(playStep, 2600);
+    }
+
+    function startItunesSongFallback(showNotice = false) {
+      stopFallbackMusicBox();
+      if (!soundEnabled || !musicWanted) return;
+      const audio = document.getElementById("itunesFallbackAudio");
+      if (!audio) {
+        startFallbackMusicBox();
+        return;
+      }
+      musicMode = "itunes";
+      audioFallbackActive = true;
+      if (!audio.src) {
+        audio.src = INVITE.musicFallbackAudioUrl;
+      }
+      audio.volume = 0.65;
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.then(() => {
+          musicPlaying = true;
+          updateMusicUI();
+          if (showNotice) showToast(`♪ ${INVITE.musicArtist} — ${INVITE.musicTitle}`);
+        }).catch(() => {
+          // URL süresi dolduysa iTunes Lookup API'den taze preview URL çekmeyi dene
+          fetch(`https://itunes.apple.com/lookup?id=${INVITE.musicItunesTrackId}&country=tr`)
+            .then((r) => r.json())
+            .then((data) => {
+              const freshUrl = data && data.results && data.results[0] && data.results[0].previewUrl;
+              if (freshUrl && freshUrl !== audio.src && musicWanted && soundEnabled) {
+                audio.src = freshUrl;
+                return audio.play().then(() => {
+                  musicPlaying = true;
+                  updateMusicUI();
+                  if (showNotice) showToast(`♪ ${INVITE.musicArtist} — ${INVITE.musicTitle}`);
+                });
+              }
+              throw new Error("no fresh audio");
+            })
+            .catch(() => {
+              if (musicWanted && soundEnabled) startFallbackMusicBox();
+            });
+        });
+      } else {
+        musicPlaying = true;
+        updateMusicUI();
+      }
+    }
+
+    function initYouTubeMusicPlayer() {
+      const iframe = document.getElementById("ytMusicPlayer");
+      if (iframe && !iframe.src) {
+        const params = new URLSearchParams({
+          enablejsapi: "1",
+          autoplay: "0",
+          controls: "0",
+          loop: "1",
+          playlist: INVITE.musicYoutubeId,
+          playsinline: "1",
+          rel: "0",
+          modestbranding: "1",
+          fs: "0",
+          disablekb: "1"
+        });
+        if (window.location.protocol && window.location.protocol.startsWith("http")) {
+          params.set("origin", window.location.origin);
+        }
+        iframe.src = `https://www.youtube.com/embed/${INVITE.musicYoutubeId}?${params.toString()}`;
+      }
+
+      if (window.YT && window.YT.Player) {
+        createYTPlayer();
+        return;
+      }
+      window.onYouTubeIframeAPIReady = createYTPlayer;
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      tag.async = true;
+      tag.onerror = () => {
+        ytError = true;
+        musicMode = "itunes";
+        if (musicWanted && soundEnabled) startItunesSongFallback(false);
+        updateMusicUI();
+      };
+      document.head.appendChild(tag);
+    }
+
+    function createYTPlayer() {
+      if (ytPlayer) return;
+      try {
+        ytPlayer = new YT.Player("ytMusicPlayer", {
+          events: {
+            onReady: () => {
+              ytReady = true;
+              try { ytPlayer.setVolume(68); } catch (e) {}
+              if (musicWanted && soundEnabled && !ytError && !audioFallbackActive) {
+                try {
+                  ytPlayer.unMute();
+                  ytPlayer.playVideo();
+                } catch (e) {}
+              }
+            },
+            onStateChange: (ev) => {
+              if (!window.YT || !window.YT.PlayerState) return;
+              if (ev.data === YT.PlayerState.PLAYING) {
+                stopFallbackMusicBox();
+                stopItunesAudio();
+                musicMode = "youtube";
+                musicPlaying = true;
+                updateMusicUI();
+              } else if (ev.data === YT.PlayerState.PAUSED) {
+                if (!audioFallbackActive) {
+                  musicPlaying = false;
+                  updateMusicUI();
+                }
+              } else if (ev.data === YT.PlayerState.ENDED) {
+                if (musicWanted && soundEnabled) {
+                  try { ytPlayer.seekTo(0); ytPlayer.playVideo(); } catch (e) {}
+                }
+              }
+            },
+            onError: () => {
+              ytError = true;
+              musicMode = "itunes";
+              if (musicWanted && soundEnabled) {
+                startItunesSongFallback(false);
+              }
+              updateMusicUI();
+            }
+          }
+        });
+      } catch (e) {
+        ytError = true;
+        musicMode = "itunes";
+      }
+    }
+
+    function startBackgroundMusic(showNotice = false) {
+      musicWanted = true;
+      if (!soundEnabled) return;
+      if (ytReady && !ytError && ytPlayer && typeof ytPlayer.playVideo === "function") {
+        try {
+          stopItunesAudio();
+          stopFallbackMusicBox();
+          musicMode = "youtube";
+          ytPlayer.unMute();
+          ytPlayer.setVolume(68);
+          ytPlayer.playVideo();
+          musicPlaying = true;
+          updateMusicUI();
+          if (showNotice) showToast(`♪ ${INVITE.musicArtist} — ${INVITE.musicTitle}`);
+          // 2.5 sn içinde YouTube başlamazsa otomatik iTunes "Baş Harfi Ben" akışına geç
+          setTimeout(() => {
+            if (!musicWanted || !soundEnabled || audioFallbackActive) return;
+            try {
+              const st = ytPlayer && typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : -1;
+              if (st !== 1 && st !== 3) {
+                ytError = true;
+                startItunesSongFallback(false);
+              }
+            } catch (e) {
+              ytError = true;
+              startItunesSongFallback(false);
+            }
+          }, 2500);
+          return;
+        } catch (e) {}
+      }
+      if (ytError) {
+        startItunesSongFallback(showNotice);
+      } else {
+        // YouTube henüz hazır değilken direkt gerçek Baş Harfi Ben ses akışını başlat
+        startItunesSongFallback(showNotice);
+      }
+    }
+
+    function pauseBackgroundMusic() {
+      musicWanted = false;
+      musicPlaying = false;
+      stopFallbackMusicBox();
+      stopItunesAudio();
+      if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === "function") {
+        try { ytPlayer.pauseVideo(); } catch (e) {}
+      }
+      updateMusicUI();
+    }
+
+    function toggleBackgroundMusic() {
+      if (musicPlaying || musicWanted) {
+        pauseBackgroundMusic();
+        showToast("Müzik duraklatıldı ⏸");
+      } else {
+        if (!soundEnabled) {
+          soundEnabled = true;
+          document.getElementById("soundIcon").textContent = "🔔";
+          document.getElementById("soundLabel").textContent = "Ses Açık";
+        }
+        startBackgroundMusic(true);
+      }
+    }
+
+    /* ============================================================
+       5. ÇİFT KATMANLI KONFETİ & HAVAİ FİŞEK CANVAS MOTORU (ARKA + ÖN PLAN)
        ============================================================ */
     const pCanvas = document.getElementById("particleCanvas");
     const pCtx = pCanvas.getContext("2d");
+    const fxCanvas = document.getElementById("fxCanvas");
+    const fxCtx = fxCanvas.getContext("2d");
     let cw = 0;
     let ch = 0;
     let stars = [];
-    let bursts = [];
+    let bgBursts = [];
+    let bgHalos = [];
+    let fgConfetti = [];
+    let fgRockets = [];
+    let fgSparks = [];
+    let fgRings = [];
+
+    const CELEBRATION_PALETTE = [
+      "#f9ebc2", "#d6b25e", "#fbbf24", "#c3a7ea", "#60a5fa", "#93c5fd", "#fb7185", "#ffffff"
+    ];
 
     function resizeParticleCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1105,6 +1589,10 @@
       pCanvas.width = Math.floor(cw * dpr);
       pCanvas.height = Math.floor(ch * dpr);
       pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      fxCanvas.width = Math.floor(cw * dpr);
+      fxCanvas.height = Math.floor(ch * dpr);
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       // Arka plan yumuşak parıltılarını yeniden üret
       const count = Math.min(70, Math.max(28, Math.floor((cw * ch) / 19000)));
@@ -1120,25 +1608,180 @@
       }));
     }
 
-    function spawnBurst(originX, originY, count = 48) {
-      const palette = ["#f9ebc2", "#d6b25e", "#60a5fa", "#93c5fd", "#fde68a", "#fb7185"];
-      for (let i = 0; i < count; i++) {
-        const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.45;
-        const speed = Math.random() * 8.5 + 3.2;
-        bursts.push({
-          x: originX,
-          y: originY,
+    function createConfettiPiece(originX, originY, options = {}) {
+      const isShower = Boolean(options.shower);
+      const angle = isShower
+        ? Math.PI / 2 + (Math.random() - 0.5) * 0.9
+        : -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.55;
+      const speed = isShower
+        ? Math.random() * 3.4 + 1.8
+        : Math.random() * 9.2 + 3.4;
+      const rShape = Math.random();
+      const shape = rShape > 0.78 ? "heart" : rShape > 0.58 ? "star" : rShape > 0.34 ? "ribbon" : "rect";
+      return {
+        x: originX + (isShower ? (Math.random() - 0.5) * (options.spreadX || 120) : 0),
+        y: originY,
+        vx: Math.cos(angle) * speed + (isShower ? (Math.random() - 0.5) * 1.8 : 0),
+        vy: isShower ? Math.abs(Math.sin(angle) * speed) * 0.65 : Math.sin(angle) * speed - Math.random() * 2.4,
+        size: (Math.random() * 6.5 + 4.5) * (options.scale || 1),
+        color: CELEBRATION_PALETTE[Math.floor(Math.random() * CELEBRATION_PALETTE.length)],
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.18,
+        tilt: Math.random() * Math.PI * 2,
+        vtilt: Math.random() * 0.14 + 0.06,
+        swayPhase: Math.random() * Math.PI * 2,
+        swaySpeed: Math.random() * 0.07 + 0.03,
+        swayAmp: Math.random() * 0.65 + 0.25,
+        gravity: isShower ? 0.075 : 0.145,
+        drag: isShower ? 0.992 : 0.988,
+        life: 1,
+        decay: isShower ? (Math.random() * 0.0045 + 0.0038) : (Math.random() * 0.009 + 0.0065),
+        shape
+      };
+    }
+
+    function spawnBurst(originX, originY, count = 48, layer = "both") {
+      const fgCount = layer === "bg" ? 0 : layer === "fg" ? count : Math.ceil(count * 0.68);
+      const bgCount = layer === "fg" ? 0 : layer === "bg" ? count : Math.ceil(count * 0.45);
+      for (let i = 0; i < fgCount; i++) {
+        fgConfetti.push(createConfettiPiece(originX, originY, { scale: 1 }));
+      }
+      for (let i = 0; i < bgCount; i++) {
+        bgBursts.push(createConfettiPiece(originX, originY, { scale: 1.25 }));
+      }
+    }
+
+    function spawnConfettiShower(count = 72) {
+      const fgCount = Math.ceil(count * 0.72);
+      const bgCount = Math.ceil(count * 0.38);
+      for (let i = 0; i < fgCount; i++) {
+        fgConfetti.push(createConfettiPiece(Math.random() * cw, -12 - Math.random() * 70, {
+          shower: true,
+          spreadX: 60,
+          scale: 1.05
+        }));
+      }
+      for (let i = 0; i < bgCount; i++) {
+        bgBursts.push(createConfettiPiece(Math.random() * cw, -16 - Math.random() * 80, {
+          shower: true,
+          spreadX: 80,
+          scale: 1.35
+        }));
+      }
+    }
+
+    function detonateFirework(x, y, palette, sparkCount = 54) {
+      const mainColor = palette[0];
+      // Arka planda derinlik veren yumuşak büyük parlama halesi
+      bgHalos.push({
+        x,
+        y,
+        r: 18,
+        maxR: Math.min(cw, ch) * 0.32,
+        color: mainColor,
+        life: 0.72,
+        decay: 0.022
+      });
+      // Ön planda keskin genişleyen şok halkası
+      fgRings.push({
+        x,
+        y,
+        r: 8,
+        maxR: 96,
+        color: mainColor,
+        life: 0.9,
+        decay: 0.042
+      });
+
+      // Ön plan çok katmanlı kıvılcımlar
+      for (let i = 0; i < sparkCount; i++) {
+        const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.16;
+        const speed = (Math.random() * 4.8 + 2.2) * (i % 3 === 0 ? 1.25 : 0.82);
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        fgSparks.push({
+          x,
+          y,
+          px: x,
+          py: y,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - Math.random() * 2,
-          size: Math.random() * 6.5 + 3.5,
-          color: palette[Math.floor(Math.random() * palette.length)],
-          rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.22,
+          vy: Math.sin(angle) * speed,
+          size: Math.random() * 2.4 + 1.4,
+          color,
           life: 1,
-          decay: Math.random() * 0.011 + 0.008,
-          shape: Math.random() > 0.72 ? "heart" : Math.random() > 0.45 ? "circle" : "rect"
+          decay: Math.random() * 0.015 + 0.012,
+          twinkle: Math.random() > 0.55
         });
       }
+
+      // Arka planda da yumuşak eşlik eden bokeh parçacıkları
+      for (let i = 0; i < Math.floor(sparkCount * 0.45); i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5.2 + 1.6;
+        bgBursts.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: Math.random() * 6 + 4,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.12,
+          tilt: 0,
+          vtilt: 0.08,
+          swayPhase: 0,
+          swaySpeed: 0.04,
+          swayAmp: 0.2,
+          gravity: 0.06,
+          drag: 0.965,
+          life: 0.95,
+          decay: 0.016,
+          shape: "star"
+        });
+      }
+
+      playFireworkSound();
+    }
+
+    function launchFirework(startX, targetX, targetY, customPalette) {
+      const palettes = [
+        ["#fef08a", "#d6b25e", "#ffffff", "#f9ebc2"],
+        ["#e4d6fa", "#c3a7ea", "#f9ebc2", "#ffffff"],
+        ["#76d2ff", "#60a5fa", "#fef08a", "#ffffff"],
+        ["#fda4af", "#fb7185", "#f9ebc2", "#ffffff"]
+      ];
+      const palette = customPalette || palettes[Math.floor(Math.random() * palettes.length)];
+      const frames = 26 + Math.floor(Math.random() * 10);
+      const startY = ch + 14;
+      const vx = (targetX - startX) / frames;
+      const vy = (targetY - startY) / frames - 0.08 * frames * 0.5;
+      fgRockets.push({
+        x: startX,
+        y: startY,
+        vx,
+        vy,
+        targetY,
+        age: 0,
+        maxAge: frames,
+        palette,
+        trail: []
+      });
+    }
+
+    function triggerGrandCelebration() {
+      // Ön + arka planda anında zengin konfeti yağmuru
+      spawnConfettiShower(84);
+      spawnBurst(cw * 0.18, ch * 0.72, 34, "both");
+      spawnBurst(cw * 0.82, ch * 0.72, 34, "both");
+      playCelebrationSound();
+
+      // Kademeli 3 lüks havai fişek (hem ön hem arka katmanda patlar)
+      launchFirework(cw * 0.22, cw * 0.28, ch * (0.24 + Math.random() * 0.12));
+      setTimeout(() => {
+        launchFirework(cw * 0.78, cw * 0.72, ch * (0.22 + Math.random() * 0.12));
+      }, 280);
+      setTimeout(() => {
+        launchFirework(cw * 0.5, cw * 0.5, ch * (0.18 + Math.random() * 0.1), ["#fef08a", "#d6b25e", "#c3a7ea", "#60a5fa", "#ffffff"]);
+      }, 580);
     }
 
     function drawFourPointStar(ctx, x, y, r, color, alpha) {
@@ -1174,12 +1817,59 @@
       ctx.restore();
     }
 
+    function stepAndDrawConfettiList(ctx, list, alphaScale = 1) {
+      for (let i = list.length - 1; i >= 0; i--) {
+        const b = list[i];
+        b.swayPhase += b.swaySpeed;
+        b.x += b.vx + Math.sin(b.swayPhase) * b.swayAmp;
+        b.y += b.vy;
+        b.vy += b.gravity;
+        b.vx *= b.drag;
+        if (b.vy > 5.8) b.vy = 5.8;
+        b.rot += b.vrot;
+        b.tilt += b.vtilt;
+        b.life -= b.decay;
+
+        if (b.life <= 0 || b.y > ch + 50 || b.x < -60 || b.x > cw + 60) {
+          list.splice(i, 1);
+          continue;
+        }
+
+        const alpha = Math.max(0, Math.min(1, b.life * alphaScale));
+        if (b.shape === "heart") {
+          drawHeart(ctx, b.x, b.y, b.size * 1.25, b.color, b.rot, alpha);
+        } else if (b.shape === "star") {
+          drawFourPointStar(ctx, b.x, b.y, b.size * 0.42, b.color, alpha);
+        } else if (b.shape === "ribbon") {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(b.x, b.y);
+          ctx.rotate(b.rot);
+          ctx.scale(1, Math.max(0.22, Math.abs(Math.cos(b.tilt))));
+          ctx.fillStyle = b.color;
+          ctx.fillRect(-b.size * 0.85, -b.size * 0.18, b.size * 1.7, b.size * 0.36);
+          ctx.restore();
+        } else {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(b.x, b.y);
+          ctx.rotate(b.rot);
+          ctx.scale(1, Math.max(0.18, Math.abs(Math.cos(b.tilt))));
+          ctx.fillStyle = b.color;
+          ctx.fillRect(-b.size * 0.55, -b.size * 0.36, b.size * 1.1, b.size * 0.72);
+          ctx.restore();
+        }
+      }
+    }
+
     function animateParticles() {
       pCtx.clearRect(0, 0, cw, ch);
+      fxCtx.clearRect(0, 0, cw, ch);
+
       const isPearl = currentTheme === "pearl";
       const ambientColor = isPearl ? "#b48a34" : "#f5dca0";
 
-      // Arka plan süzülen parıltılar
+      // 1. ARKA PLAN: Süzülen parıltılar
       for (const s of stars) {
         s.x += s.vx;
         s.y += s.vy;
@@ -1204,62 +1894,162 @@
         }
       }
 
-      // Konfeti & Kalp Patlamaları
-      for (let i = bursts.length - 1; i >= 0; i--) {
-        const b = bursts[i];
-        b.x += b.vx;
-        b.y += b.vy;
-        b.vy += 0.16; // yumuşak yerçekimi
-        b.vx *= 0.99;
-        b.rot += b.vrot;
-        b.life -= b.decay;
-
-        if (b.life <= 0 || b.y > ch + 40) {
-          bursts.splice(i, 1);
+      // 2. ARKA PLAN: Havai fişek derinlik haleleri
+      for (let i = bgHalos.length - 1; i >= 0; i--) {
+        const h = bgHalos[i];
+        h.r += (h.maxR - h.r) * 0.14;
+        h.life -= h.decay;
+        if (h.life <= 0) {
+          bgHalos.splice(i, 1);
           continue;
         }
+        const grad = pCtx.createRadialGradient(h.x, h.y, 4, h.x, h.y, h.r);
+        grad.addColorStop(0, h.color);
+        grad.addColorStop(1, "transparent");
+        pCtx.save();
+        pCtx.globalAlpha = h.life * (isPearl ? 0.25 : 0.42);
+        pCtx.fillStyle = grad;
+        pCtx.beginPath();
+        pCtx.arc(h.x, h.y, h.r, 0, Math.PI * 2);
+        pCtx.fill();
+        pCtx.restore();
+      }
 
-        if (b.shape === "heart") {
-          drawHeart(pCtx, b.x, b.y, b.size * 1.4, b.color, b.rot, b.life);
-        } else if (b.shape === "circle") {
-          pCtx.save();
-          pCtx.globalAlpha = b.life;
-          pCtx.fillStyle = b.color;
-          pCtx.beginPath();
-          pCtx.arc(b.x, b.y, b.size * 0.5, 0, Math.PI * 2);
-          pCtx.fill();
-          pCtx.restore();
-        } else {
-          pCtx.save();
-          pCtx.globalAlpha = b.life;
-          pCtx.translate(b.x, b.y);
-          pCtx.rotate(b.rot);
-          pCtx.fillStyle = b.color;
-          pCtx.fillRect(-b.size / 2, -b.size / 3.5, b.size, b.size / 1.7);
-          pCtx.restore();
+      // 3. ARKA PLAN: Derinlik konfetileri & bokeh parçacıkları
+      stepAndDrawConfettiList(pCtx, bgBursts, isPearl ? 0.65 : 0.78);
+
+      // 4. ÖN PLAN: Yükselen havai fişek roketleri
+      for (let i = fgRockets.length - 1; i >= 0; i--) {
+        const r = fgRockets[i];
+        r.trail.push({ x: r.x, y: r.y });
+        if (r.trail.length > 9) r.trail.shift();
+        r.x += r.vx;
+        r.y += r.vy;
+        r.vy += 0.08;
+        r.age++;
+
+        // Kuyruk çizimi
+        for (let t = 0; t < r.trail.length; t++) {
+          const pt = r.trail[t];
+          const ratio = (t + 1) / r.trail.length;
+          fxCtx.save();
+          fxCtx.globalAlpha = ratio * 0.75;
+          fxCtx.fillStyle = r.palette[0];
+          fxCtx.beginPath();
+          fxCtx.arc(pt.x, pt.y, 1.4 + ratio * 1.8, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+        }
+        drawFourPointStar(fxCtx, r.x, r.y, 3.2, "#ffffff", 0.95);
+
+        if (r.age >= r.maxAge || r.y <= r.targetY) {
+          detonateFirework(r.x, r.y, r.palette);
+          fgRockets.splice(i, 1);
         }
       }
+
+      // 5. ÖN PLAN: Genişleyen patlama şok halkaları
+      for (let i = fgRings.length - 1; i >= 0; i--) {
+        const rg = fgRings[i];
+        rg.r += (rg.maxR - rg.r) * 0.16;
+        rg.life -= rg.decay;
+        if (rg.life <= 0) {
+          fgRings.splice(i, 1);
+          continue;
+        }
+        fxCtx.save();
+        fxCtx.globalAlpha = rg.life * 0.55;
+        fxCtx.strokeStyle = rg.color;
+        fxCtx.lineWidth = 2;
+        fxCtx.beginPath();
+        fxCtx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
+        fxCtx.stroke();
+        fxCtx.restore();
+      }
+
+      // 6. ÖN PLAN: Havai fişek kıvılcımları
+      for (let i = fgSparks.length - 1; i >= 0; i--) {
+        const sp = fgSparks[i];
+        sp.px = sp.x;
+        sp.py = sp.y;
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vx *= 0.955;
+        sp.vy = sp.vy * 0.955 + 0.068;
+        sp.life -= sp.decay;
+
+        if (sp.life <= 0) {
+          fgSparks.splice(i, 1);
+          continue;
+        }
+        const flicker = sp.twinkle ? (0.55 + 0.45 * Math.sin(sp.life * 38)) : 1;
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, sp.life * flicker);
+        fxCtx.strokeStyle = sp.color;
+        fxCtx.lineWidth = sp.size;
+        fxCtx.lineCap = "round";
+        fxCtx.beginPath();
+        fxCtx.moveTo(sp.px, sp.py);
+        fxCtx.lineTo(sp.x, sp.y);
+        fxCtx.stroke();
+        fxCtx.restore();
+      }
+
+      // 7. ÖN PLAN: Kartların üstünden dökülen 3D konfetiler, şeritler ve kalpler
+      stepAndDrawConfettiList(fxCtx, fgConfetti, 0.96);
 
       requestAnimationFrame(animateParticles);
     }
 
     /* ============================================================
-       6. ZARF AÇILIŞI & BÖLÜM GÖRÜNME ANİMASYONU
+       6. ZARF AÇILIŞI, KİŞİSELLEŞTİRME & BÖLÜM GÖRÜNME ANİMASYONU
        ============================================================ */
+    function applyGuestPersonalization() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const raw = params.get("misafir") || params.get("guest");
+        if (!raw) return;
+        const guestName = raw.trim().replace(/\s+/g, " ").slice(0, 48);
+        if (!guestName) return;
+
+        const eyebrow = document.getElementById("introEyebrow");
+        if (eyebrow) {
+          eyebrow.textContent = `Sevgili ${guestName} · Özel Bir Davetiniz Var`;
+        }
+        const greetWrap = document.getElementById("guestGreetingWrap");
+        const greetEl = document.getElementById("guestGreeting");
+        if (greetWrap && greetEl) {
+          greetEl.textContent = `✨ Sevgili ${guestName}, mutluluğumuza davetlisiniz`;
+          greetWrap.classList.remove("hidden");
+        }
+      } catch (e) {}
+    }
+
     function openInvitation(skipDelay = false) {
       if (introOpened) return;
       introOpened = true;
 
       const box = document.getElementById("envelopeBox");
       const coupleWrap = document.getElementById("introCoupleWrap");
+      const introHeader = document.getElementById("introHeader");
       const overlay = document.getElementById("introOverlay");
       const main = document.getElementById("mainContent");
+
+      // Kullanıcı tıklama anında Baş Harfi Ben şarkısını başlat
+      if (soundEnabled) {
+        startBackgroundMusic(false);
+      }
 
       if (!skipDelay) {
         box.classList.add("is-opening");
         if (coupleWrap) coupleWrap.classList.add("is-lifting");
+        if (introHeader) introHeader.classList.add("is-fading");
         playOpenSound();
-        spawnBurst(cw / 2, ch * 0.52, 72);
+        spawnBurst(cw / 2, ch * 0.5, 76, "both");
+        launchFirework(cw * 0.2, cw * 0.26, ch * 0.26, ["#fef08a", "#d6b25e", "#ffffff"]);
+        setTimeout(() => {
+          launchFirework(cw * 0.8, cw * 0.74, ch * 0.24, ["#e4d6fa", "#60a5fa", "#f9ebc2", "#ffffff"]);
+        }, 260);
       }
 
       setTimeout(() => {
@@ -1268,10 +2058,12 @@
         window.scrollTo({ top: 0, behavior: "instant" });
         observeRevealItems();
         if (skipDelay) {
-          spawnBurst(cw / 2, ch * 0.35, 40);
+          spawnBurst(cw / 2, ch * 0.35, 44, "both");
+        } else {
+          spawnConfettiShower(46);
         }
         renderExportCanvas();
-      }, skipDelay ? 80 : 950);
+      }, skipDelay ? 80 : 1350);
     }
 
     function observeRevealItems() {
@@ -2058,11 +2850,53 @@
       renderExportCanvas();
     });
 
+    document.getElementById("musicToggle").addEventListener("click", toggleBackgroundMusic);
+
     document.getElementById("soundToggle").addEventListener("click", () => {
       soundEnabled = !soundEnabled;
       document.getElementById("soundIcon").textContent = soundEnabled ? "🔔" : "🔕";
       document.getElementById("soundLabel").textContent = soundEnabled ? "Ses Açık" : "Sessiz";
-      if (soundEnabled) playChimeNotes([659.25, 987.77], 0.08, 0.35);
+      if (!soundEnabled) {
+        stopFallbackMusicBox();
+        stopItunesAudio();
+        if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === "function") {
+          try { ytPlayer.pauseVideo(); } catch (e) {}
+        }
+        musicPlaying = false;
+        updateMusicUI();
+      } else {
+        playChimeNotes([659.25, 987.77], 0.08, 0.35);
+        if (musicWanted) startBackgroundMusic(false);
+      }
+    });
+
+    // Ana kart altın yaldız (foil) fare takibi
+    const heroCardEl = document.getElementById("heroCard");
+    if (heroCardEl) {
+      heroCardEl.addEventListener("pointermove", (e) => {
+        const rect = heroCardEl.getBoundingClientRect();
+        const mx = ((e.clientX - rect.left) / rect.width) * 100;
+        const my = ((e.clientY - rect.top) / rect.height) * 100;
+        heroCardEl.style.setProperty("--mx", `${mx.toFixed(1)}%`);
+        heroCardEl.style.setProperty("--my", `${my.toFixed(1)}%`);
+      });
+    }
+
+    // Açılır/kapanır mekan harita önizlemesi
+    document.getElementById("toggleMapBtn").addEventListener("click", () => {
+      const wrap = document.getElementById("mapPreviewWrap");
+      const iframe = document.getElementById("venueMapIframe");
+      const label = document.getElementById("toggleMapLabel");
+      const btn = document.getElementById("toggleMapBtn");
+      mapPreviewOpen = !mapPreviewOpen;
+      if (mapPreviewOpen && !mapLoaded) {
+        iframe.src = INVITE.mapEmbedUrl;
+        mapLoaded = true;
+      }
+      wrap.classList.toggle("is-open", mapPreviewOpen);
+      wrap.setAttribute("aria-hidden", String(!mapPreviewOpen));
+      btn.setAttribute("aria-expanded", String(mapPreviewOpen));
+      label.textContent = mapPreviewOpen ? "Haritayı Gizle" : "Haritayı Önizle";
     });
 
     document.querySelectorAll(".format-btn").forEach((btn) => {
@@ -2082,33 +2916,43 @@
     document.getElementById("openInviteBtn").addEventListener("click", () => openInvitation(false));
     document.getElementById("skipIntroDownload").addEventListener("click", () => openInvitation(true));
 
-    // Hero Kubi Etkileşimi
+    // Hero Kubi Etkileşimi (+ 3. Dokunuş Tektaş Havai Fişek Sürprizi)
     document.getElementById("heroKubiBtn").addEventListener("click", () => {
+      kubiTapCount++;
       const slot = document.getElementById("heroKubiSlot");
       slot.classList.remove("kubi-jump");
       void slot.offsetWidth;
       slot.classList.add("kubi-jump");
       setTimeout(() => slot.classList.remove("kubi-jump"), 700);
 
-      quoteIndex = (quoteIndex + 1) % INVITE.kubiQuotes.length;
       const speech = document.getElementById("kubiSpeech");
       speech.classList.remove("bubble-anim");
       void speech.offsetWidth;
-      speech.textContent = INVITE.kubiQuotes[quoteIndex];
-      speech.classList.add("bubble-anim");
 
       const rect = slot.getBoundingClientRect();
-      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 36);
-      playKubiSound();
+      const centerX = rect.left + rect.width / 2;
+      const ringY = rect.top + rect.height * 0.16;
+
+      if (kubiTapCount % 3 === 0) {
+        speech.textContent = "💍 Sürpriz! Aslı & Servan için tektaş havai fişeği! ✨";
+        speech.style.background = "linear-gradient(135deg, #d9b561, #b88e33)";
+        speech.style.color = "#161209";
+        detonateFirework(centerX, ringY, ["#fef08a", "#d6b25e", "#e0f2fe", "#ffffff"], 58);
+        spawnBurst(centerX, rect.top + rect.height * 0.45, 52, "both");
+        playCelebrationSound();
+      } else {
+        quoteIndex = (quoteIndex + 1) % INVITE.kubiQuotes.length;
+        speech.textContent = INVITE.kubiQuotes[quoteIndex];
+        speech.style.background = "linear-gradient(135deg, rgba(168,139,219,0.95), rgba(56,158,230,0.95))";
+        speech.style.color = "#fff";
+        spawnBurst(centerX, rect.top + rect.height / 2, 42, "both");
+        playKubiSound();
+      }
+      speech.classList.add("bubble-anim");
     });
 
-    // Konfeti Kutlama Butonu
-    document.getElementById("celebrateBtn").addEventListener("click", () => {
-      spawnBurst(cw * 0.25, ch * 0.65, 38);
-      spawnBurst(cw * 0.75, ch * 0.65, 38);
-      spawnBurst(cw * 0.5, ch * 0.45, 50);
-      playCelebrationSound();
-    });
+    // Konfeti & Havai Fişek Kutlama Butonu
+    document.getElementById("celebrateBtn").addEventListener("click", triggerGrandCelebration);
 
     // Adres, Takvim, PNG, WhatsApp & Link Aksiyonları
     document.getElementById("copyAddressBtn").addEventListener("click", () => {
@@ -2137,14 +2981,21 @@
     });
 
     window.onload = function () {
+      // Kişiselleştirilmiş davetli ismi (?misafir=...)
+      applyGuestPersonalization();
+
       // Maya & Kubi çiftini yerleştir
       document.getElementById("introKubiSlot").innerHTML = getMayaKubiCoupleSVG("intro");
       document.getElementById("heroKubiSlot").innerHTML = getMayaKubiCoupleSVG("hero");
       document.getElementById("eventTimeDisplay").textContent = INVITE.timeDisplay;
 
-      // Arka plan canvas + animasyon döngüsü
+      // Arka + ön plan canvas ve animasyon döngüsü
       resizeParticleCanvas();
       animateParticles();
+
+      // YouTube "Baş Harfi Ben" arka plan müzik oynatıcısını hazırla
+      initYouTubeMusicPlayer();
+      updateMusicUI();
 
       // Geri sayım, göz kırpma ve önizleme tuvali
       updateCountdown();
