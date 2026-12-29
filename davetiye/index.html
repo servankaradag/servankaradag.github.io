@@ -7,10 +7,23 @@
   <title>Aslı &amp; Servan · Nişan Davetiyesi</title>
   <meta name="description" content="Aslı ve Servan'ın nişan törenine davetlisiniz! 25 Ocak 2027 · Buket Davet Evi ve Organizasyon, Kepez / Antalya." />
 
-  <!-- Sosyal Medya / WhatsApp Paylaşım Kartı (Open Graph) -->
+  <!-- Sosyal Medya / WhatsApp Paylaşım Kartı (Open Graph & Twitter) -->
   <meta property="og:title" content="Aslı & Servan — Nişanımıza Bekliyoruz" />
   <meta property="og:description" content="25 Ocak 2027 Pazartesi · Buket Davet Evi ve Organizasyon, Kepez / Antalya. Animasyonlu davetiyeyi açmak için dokunun." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://servankaradag.github.io/davetiye/" />
+  <meta property="og:image" content="https://servankaradag.github.io/davetiye/og-preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aslı & Servan — Nişanımıza Bekliyoruz" />
+  <meta name="twitter:description" content="25 Ocak 2027 Pazartesi · Buket Davet Evi ve Organizasyon, Kepez / Antalya." />
+  <meta name="twitter:image" content="https://servankaradag.github.io/davetiye/og-preview.jpg" />
+
+  <!-- QR Kod Üretici (HD PNG Davetiye Kartı Konum QR Kodu için) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
 
   <!-- Altın A&S Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23f7e7a9'/%3E%3Cstop offset='50%25' stop-color='%23d4af37'/%3E%3Cstop offset='100%25' stop-color='%239b7520'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%230b1120'/%3E%3Crect x='4' y='4' width='56' height='56' rx='15' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='35' r='13' fill='none' stroke='url(%23g)' stroke-width='3.8'/%3E%3Cpolygon points='32,12 38,20 32,24 26,20' fill='%23e0f2fe' stroke='%23d4af37' stroke-width='1.5'/%3E%3C/svg%3E" />
@@ -506,6 +519,44 @@
       pointer-events: none;
       overflow: hidden;
     }
+
+    /* Gecenin Akışı Zaman Çizelgesi */
+    .timeline-line {
+      background: linear-gradient(180deg, transparent 0%, var(--gold-mid) 12%, var(--gold-light) 50%, var(--gold-mid) 88%, transparent 100%);
+    }
+    .timeline-dot {
+      background: radial-gradient(circle, var(--gold-light) 0%, var(--gold-mid) 70%, var(--gold-dark) 100%);
+      box-shadow: 0 0 0 4px var(--bg-secondary), 0 0 14px rgba(214, 178, 94, 0.55);
+    }
+
+    /* LCV & Link Üretici Form Alanları */
+    .luxury-input {
+      background: var(--card-inner);
+      border: 1px solid var(--gold-border-soft);
+      color: var(--text-main);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .luxury-input::placeholder {
+      color: var(--text-soft);
+    }
+    .luxury-input:focus {
+      outline: none;
+      border-color: var(--gold-mid);
+      box-shadow: 0 0 0 3px rgba(214, 178, 94, 0.16);
+    }
+    .choice-pill {
+      background: var(--card-inner);
+      border: 1px solid var(--gold-border-soft);
+      color: var(--text-muted);
+      transition: all 0.25s ease;
+    }
+    .choice-pill.is-active {
+      background: linear-gradient(135deg, #d9b561 0%, #b88e33 100%);
+      border-color: transparent;
+      color: #161209;
+      font-weight: 600;
+      box-shadow: 0 8px 20px -8px rgba(214, 178, 94, 0.55);
+    }
   </style>
 </head>
 <body data-theme="midnight" class="bg-luxury antialiased selection:bg-amber-400/30">
@@ -610,6 +661,57 @@
   <!-- ==================== ANA ANİMASYONLU DAVETİYE ==================== -->
   <main id="mainContent" class="relative z-10 is-hidden-intro px-4 sm:px-6 pt-16 sm:pt-20 pb-20">
     <div class="max-w-3xl mx-auto space-y-8 sm:space-y-10">
+
+      <!-- ====== GİZLİ MİSAFİR LİNK ÜRETİCİ (Yalnızca ?hazirla=1 ile görünür) ====== -->
+      <section id="hostLinkBuilder" class="hidden luxury-card rounded-[2rem] px-6 sm:px-8 py-7 text-left" style="border-color: var(--gold-mid);">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <p class="text-[10px] font-semibold uppercase tracking-[0.26em]" style="color: var(--gold-mid);">
+              Ev Sahibi Modu (?hazirla=1)
+            </p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold" style="color: var(--text-main);">
+              Kişiye Özel Misafir Link Üretici
+            </h2>
+          </div>
+          <button id="hostPreviewEnvelopeBtn" type="button" class="ghost-btn px-3.5 py-1.5 rounded-full text-xs font-medium">
+            Zarfı Önizle ✉️
+          </button>
+        </div>
+
+        <p class="text-xs sm:text-sm mb-4" style="color: var(--text-muted);">
+          Misafir adını yazın; kişiye özel davetiye linki ve hazır WhatsApp mesajı anında oluşsun. Normal misafirler bu paneli hiç görmez.
+        </p>
+
+        <div class="grid sm:grid-cols-[1fr_auto] gap-3 items-center mb-3">
+          <input id="hostGuestNameInput" type="text" maxlength="48" placeholder="Örn: Ahmet &amp; Ayşe veya Sevgili Teyzem"
+            class="luxury-input w-full px-4 py-3 rounded-xl text-sm" />
+          <div class="flex flex-wrap gap-2">
+            <button id="hostSendWaBtn" type="button" class="gold-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+              <span>WhatsApp Gönder</span>
+              <span>💬</span>
+            </button>
+            <button id="hostCopyLinkBtn" type="button" class="ghost-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+              <span>Linki Kopyala</span>
+              <span>🔗</span>
+            </button>
+            <button id="hostOpenPreviewBtn" type="button" class="ghost-btn px-3.5 py-3 rounded-xl text-xs sm:text-sm font-semibold" title="Bu misafir adıyla yeni sekmede önizle">
+              👁️
+            </button>
+          </div>
+        </div>
+
+        <div class="luxury-subcard rounded-xl px-3.5 py-2.5 text-[11px] sm:text-xs font-mono break-all" style="color: var(--gold-light);">
+          <span id="hostGeneratedUrl">https://servankaradag.github.io/davetiye/</span>
+        </div>
+
+        <div id="hostHistoryWrap" class="hidden mt-4 pt-3" style="border-top: 1px solid var(--gold-border-soft);">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] uppercase tracking-wider font-semibold" style="color: var(--text-soft);">Son Hazırlanan Davetiyeler</span>
+            <button id="hostClearHistoryBtn" type="button" class="text-[11px] underline opacity-75 hover:opacity-100" style="color: var(--text-muted);">Temizle</button>
+          </div>
+          <div id="hostHistoryList" class="flex flex-wrap gap-2"></div>
+        </div>
+      </section>
 
       <!-- ====== 1. ANA GÖSTERİŞLİ DAVETİYE KARTI ====== -->
       <section id="heroCard" class="luxury-card relative rounded-[2rem] sm:rounded-[2.5rem] px-6 sm:px-12 py-12 sm:py-16 text-center overflow-hidden">
@@ -772,6 +874,23 @@
         </p>
       </section>
 
+      <!-- ====== 2B. GECENİN AKIŞI (PROGRAM ZAMAN ÇİZELGESİ) ====== -->
+      <section class="reveal-item luxury-card rounded-[2rem] px-6 sm:px-10 py-9 sm:py-11">
+        <div class="text-center mb-8">
+          <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.26em] mb-1" style="color: var(--gold-mid);">
+            Nişan Programı
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold" style="color: var(--text-main);">
+            Gecenin Akışı
+          </h2>
+        </div>
+
+        <div class="relative max-w-xl mx-auto">
+          <div class="timeline-line absolute left-5 sm:left-6 top-2 bottom-2 w-px" aria-hidden="true"></div>
+          <ol id="scheduleTimeline" class="space-y-4 sm:space-y-5"></ol>
+        </div>
+      </section>
+
       <!-- ====== 3. MEKAN & ADRES ====== -->
       <section class="reveal-item luxury-card rounded-[2rem] px-6 sm:px-10 py-9 sm:py-11 text-center">
         <div class="w-12 h-12 rounded-2xl luxury-subcard mx-auto flex items-center justify-center text-2xl mb-4">
@@ -818,6 +937,71 @@
             <iframe id="venueMapIframe" title="Buket Davet Evi Harita Önizlemesi"
               class="w-full h-64 sm:h-72 rounded-xl border-0"
               loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== 3B. KATILIM BİLDİRİMİ (WHATSAPP LCV / RSVP) ====== -->
+      <section id="rsvpSection" class="reveal-item luxury-card rounded-[2rem] px-6 sm:px-10 py-9 sm:py-11 text-center">
+        <div class="w-12 h-12 rounded-2xl luxury-subcard mx-auto flex items-center justify-center text-2xl mb-4">
+          💌
+        </div>
+        <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.26em] mb-1" style="color: var(--gold-mid);">
+          LCV · Katılım Bildirimi
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold mb-2" style="color: var(--text-main);">
+          Mutluluğumuza Ortak Olun
+        </h2>
+        <p class="text-sm max-w-md mx-auto mb-7" style="color: var(--text-muted);">
+          Hazırlıklarımızı en güzel şekilde planlayabilmemiz için katılım durumunuzu tek tıkla bize iletebilirsiniz.
+        </p>
+
+        <div class="max-w-md mx-auto space-y-4 text-left">
+          <!-- Durum Seçimi -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-rsvp-status="attending" class="rsvp-status-btn choice-pill is-active px-4 py-3 rounded-2xl text-xs sm:text-sm text-center">
+              Katılıyorum ✨
+            </button>
+            <button type="button" data-rsvp-status="regret" class="rsvp-status-btn choice-pill px-4 py-3 rounded-2xl text-xs sm:text-sm text-center">
+              Gönlüm Sizinle 💛
+            </button>
+          </div>
+
+          <!-- İsim -->
+          <div>
+            <label for="rsvpName" class="block text-[11px] font-medium uppercase tracking-wider mb-1.5" style="color: var(--text-soft);">Adınız &amp; Soyadınız</label>
+            <input id="rsvpName" type="text" maxlength="60" placeholder="Örn: Ahmet Yılmaz"
+              class="luxury-input w-full px-4 py-3 rounded-xl text-sm" />
+          </div>
+
+          <!-- Kişi Sayısı -->
+          <div id="rsvpCountWrap">
+            <span class="block text-[11px] font-medium uppercase tracking-wider mb-1.5" style="color: var(--text-soft);">Katılacak Kişi Sayısı</span>
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" data-rsvp-count="1 Kişi" class="rsvp-count-btn choice-pill is-active py-2.5 rounded-xl text-xs text-center">1 Kişi</button>
+              <button type="button" data-rsvp-count="2 Kişi" class="rsvp-count-btn choice-pill py-2.5 rounded-xl text-xs text-center">2 Kişi</button>
+              <button type="button" data-rsvp-count="3 Kişi" class="rsvp-count-btn choice-pill py-2.5 rounded-xl text-xs text-center">3 Kişi</button>
+              <button type="button" data-rsvp-count="4+ Kişi" class="rsvp-count-btn choice-pill py-2.5 rounded-xl text-xs text-center">4+ Kişi</button>
+            </div>
+          </div>
+
+          <!-- Not -->
+          <div>
+            <label for="rsvpNote" class="block text-[11px] font-medium uppercase tracking-wider mb-1.5" style="color: var(--text-soft);">Tebrik Notunuz (İsteğe Bağlı)</label>
+            <input id="rsvpNote" type="text" maxlength="140" placeholder="Örn: Ömür boyu mutluluklar dileriz!"
+              class="luxury-input w-full px-4 py-3 rounded-xl text-sm" />
+          </div>
+
+          <!-- Gönder Butonları -->
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button id="rsvpWhatsappBtn" type="button" class="gold-btn px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2">
+              <span>WhatsApp ile Bildir</span>
+              <span>💬</span>
+            </button>
+            <button id="rsvpCopyBtn" type="button" class="ghost-btn px-5 py-3.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2">
+              <span>Mesajı Kopyala</span>
+              <span>📋</span>
+            </button>
           </div>
         </div>
       </section>
@@ -909,13 +1093,21 @@
       venueName: "Buket Davet Evi ve Organizasyon",
       address: "Ritim Antalya sitesi BUKET DAVET EVİ, Hüsnü Karakaş, Hasan Polatkan Cad. 17/AD a101 yanı, 07320 Kepez/Antalya, Türkiye",
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=Buket+Davet+Evi+Ritim+Antalya+Hasan+Polatkan+Cad+17%2FAD+Kepez+Antalya&query_place_id=ChIJmfe0q0KFwxQRVmIUexGnQbY",
+      mapQrUrl: "https://maps.google.com/?q=Buket+Davet+Evi+Kepez+Antalya",
       mapEmbedUrl: "https://maps.google.com/maps?q=Buket+Davet+Evi+Ritim+Antalya+Hasan+Polatkan+Cad+17%2FAD+Kepez+Antalya&t=&z=16&ie=UTF8&iwloc=&output=embed",
       inviteUrl: "https://servankaradag.github.io/davetiye",
+      rsvpWhatsappPhone: "", // Opsiyonel: "905xxxxxxxxx" girersen direkt senin WhatsApp sohbetin açılır
       musicTitle: "Baş Harfi Ben",
       musicArtist: "Kenan Doğulu",
       musicYoutubeId: "6vNHHKmhZo0",
       musicItunesTrackId: "1594074721",
       musicFallbackAudioUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/4b/5e/f04b5eec-d6ce-24f4-c341-66a9545b2947/mzaf_13399566956804463981.plus.aac.p.m4a",
+      schedule: [
+        { time: "19:00", icon: "🥂", title: "Karşılama & Hoş Geldiniz", desc: "Ailemiz ve sevdiklerimizle bir araya geliş" },
+        { time: "20:00", icon: "💍", title: "Nişan & Yüzük Merasimi", desc: "Kurdele kesimi ve mutluluğumuza ilk imza" },
+        { time: "20:45", icon: "🎂", title: "Pasta & Hatıra Kareleri", desc: "Tatlı anlar ve birlikte fotoğraf çekimi" },
+        { time: "21:30", icon: "🎶", title: "Müzik & Kutlama", desc: "Gecenin ritmiyle doyasıya eğlence" }
+      ],
       kubiQuotes: [
         "Maya & Kubi: Aslı ve Servan için hazırız! 💍",
         "Kubi: Smokinim ve papyonum yakışmış mı? 🤵",
@@ -948,6 +1140,18 @@
     let fallbackMusicTimer = null;
     let mapPreviewOpen = false;
     let mapLoaded = false;
+    let activeGuestName = "";
+    let rsvpStatus = "attending";
+    let rsvpCount = "1 Kişi";
+
+    // Mobil dokunsal geri bildirim (destekleyen cihazlarda hafif titreşim)
+    function triggerHaptic(pattern = 18) {
+      try {
+        if (navigator && typeof navigator.vibrate === "function") {
+          navigator.vibrate(pattern);
+        }
+      } catch (e) {}
+    }
 
     /* ============================================================
        3. GERÇEKÇİ POFUDUK MAYA (DUVAK & ELBİSE) & KUBİ (SMOKİN & PAPYON) SVG
@@ -2002,32 +2206,202 @@
     }
 
     /* ============================================================
-       6. ZARF AÇILIŞI, KİŞİSELLEŞTİRME & BÖLÜM GÖRÜNME ANİMASYONU
+       6. ZARF AÇILIŞI, KİŞİSELLEŞTİRME, PROGRAM & EV SAHİBİ PANELİ
        ============================================================ */
+    function renderScheduleTimeline() {
+      const list = document.getElementById("scheduleTimeline");
+      if (!list || !Array.isArray(INVITE.schedule)) return;
+      list.innerHTML = "";
+      INVITE.schedule.forEach((item) => {
+        const li = document.createElement("li");
+        li.className = "relative pl-12 sm:pl-14";
+
+        const dot = document.createElement("span");
+        dot.className = "timeline-dot absolute left-5 sm:left-6 -translate-x-1/2 top-5 w-3 h-3 rounded-full";
+        dot.setAttribute("aria-hidden", "true");
+
+        const card = document.createElement("div");
+        card.className = "luxury-subcard rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 flex items-start gap-3.5";
+
+        const iconBox = document.createElement("div");
+        iconBox.className = "w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center text-lg";
+        iconBox.style.background = "var(--pill-bg)";
+        iconBox.style.border = "1px solid var(--gold-border-soft)";
+        iconBox.textContent = item.icon;
+
+        const body = document.createElement("div");
+        body.className = "min-w-0";
+
+        const timeBadge = document.createElement("span");
+        timeBadge.className = "inline-block text-[11px] font-semibold tracking-[0.2em] uppercase";
+        timeBadge.style.color = "var(--gold-mid)";
+        timeBadge.textContent = item.time;
+
+        const title = document.createElement("h3");
+        title.className = "font-serif text-lg sm:text-xl font-semibold leading-snug mt-0.5";
+        title.style.color = "var(--text-main)";
+        title.textContent = item.title;
+
+        const desc = document.createElement("p");
+        desc.className = "text-xs sm:text-[13px] mt-0.5 leading-relaxed";
+        desc.style.color = "var(--text-muted)";
+        desc.textContent = item.desc;
+
+        body.appendChild(timeBadge);
+        body.appendChild(title);
+        body.appendChild(desc);
+        card.appendChild(iconBox);
+        card.appendChild(body);
+        li.appendChild(dot);
+        li.appendChild(card);
+        list.appendChild(li);
+      });
+    }
+
     function applyGuestPersonalization() {
       try {
         const params = new URLSearchParams(window.location.search);
         const raw = params.get("misafir") || params.get("guest");
-        if (!raw) return;
-        const guestName = raw.trim().replace(/\s+/g, " ").slice(0, 48);
-        if (!guestName) return;
-
-        const eyebrow = document.getElementById("introEyebrow");
-        if (eyebrow) {
-          eyebrow.textContent = `Sevgili ${guestName} · Özel Bir Davetiniz Var`;
+        if (raw) {
+          const guestName = raw.trim().replace(/\s+/g, " ").slice(0, 48);
+          if (guestName) {
+            activeGuestName = guestName;
+            const eyebrow = document.getElementById("introEyebrow");
+            if (eyebrow) {
+              eyebrow.textContent = `Sevgili ${guestName} · Özel Bir Davetiniz Var`;
+            }
+            const greetWrap = document.getElementById("guestGreetingWrap");
+            const greetEl = document.getElementById("guestGreeting");
+            if (greetWrap && greetEl) {
+              greetEl.textContent = `✨ Sevgili ${guestName}, mutluluğumuza davetlisiniz`;
+              greetWrap.classList.remove("hidden");
+            }
+            const rsvpNameInput = document.getElementById("rsvpName");
+            if (rsvpNameInput && !rsvpNameInput.value) {
+              rsvpNameInput.value = guestName;
+            }
+          }
         }
-        const greetWrap = document.getElementById("guestGreetingWrap");
-        const greetEl = document.getElementById("guestGreeting");
-        if (greetWrap && greetEl) {
-          greetEl.textContent = `✨ Sevgili ${guestName}, mutluluğumuza davetlisiniz`;
-          greetWrap.classList.remove("hidden");
+
+        // Gizli Ev Sahibi Link Üretici (?hazirla=1 veya ?admin=1)
+        const hostFlag = params.get("hazirla") || params.get("admin");
+        if (hostFlag === "1" || hostFlag === "true") {
+          initHostLinkBuilder();
         }
       } catch (e) {}
+    }
+
+    function initHostLinkBuilder() {
+      const panel = document.getElementById("hostLinkBuilder");
+      const input = document.getElementById("hostGuestNameInput");
+      const urlOut = document.getElementById("hostGeneratedUrl");
+      const historyWrap = document.getElementById("hostHistoryWrap");
+      const historyList = document.getElementById("hostHistoryList");
+      if (!panel || !input || !urlOut) return;
+
+      panel.classList.remove("hidden");
+      // Ev sahibi modunda doğrudan link üreticiye erişmek için zarfı atla
+      const overlay = document.getElementById("introOverlay");
+      const main = document.getElementById("mainContent");
+      if (overlay && main) {
+        introOpened = true;
+        overlay.classList.add("is-closed");
+        main.classList.remove("is-hidden-intro");
+        observeRevealItems();
+      }
+
+      const STORAGE_KEY = "asli_servan_host_guests_v1";
+      const loadHistory = () => {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) { return []; }
+      };
+      const saveHistory = (name) => {
+        if (!name) return;
+        const list = loadHistory().filter((n) => n.toLowerCase() !== name.toLowerCase());
+        list.unshift(name);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 18))); } catch (e) {}
+        renderHistory();
+      };
+      const getBuiltUrl = () => {
+        const clean = input.value.trim().replace(/\s+/g, " ").slice(0, 48);
+        const base = `${INVITE.inviteUrl.replace(/\/$/, "")}/`;
+        return clean ? `${base}?misafir=${encodeURIComponent(clean)}` : base;
+      };
+      const updatePreviewUrl = () => {
+        urlOut.textContent = getBuiltUrl();
+      };
+      const renderHistory = () => {
+        const items = loadHistory();
+        if (!items.length) {
+          historyWrap.classList.add("hidden");
+          return;
+        }
+        historyWrap.classList.remove("hidden");
+        historyList.innerHTML = "";
+        items.forEach((name) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "ghost-btn px-3 py-1 rounded-full text-[11px] font-medium";
+          chip.textContent = `✓ ${name}`;
+          chip.addEventListener("click", () => {
+            input.value = name;
+            updatePreviewUrl();
+          });
+          historyList.appendChild(chip);
+        });
+      };
+
+      input.addEventListener("input", updatePreviewUrl);
+      document.getElementById("hostCopyLinkBtn").addEventListener("click", () => {
+        const name = input.value.trim();
+        const built = getBuiltUrl();
+        saveHistory(name);
+        triggerHaptic(18);
+        copyTextFallback(built, name ? `${name} için özel link kopyalandı! 🔗` : "Davetiye linki kopyalandı! 🔗");
+      });
+      document.getElementById("hostSendWaBtn").addEventListener("click", () => {
+        const name = input.value.trim();
+        const built = getBuiltUrl();
+        saveHistory(name);
+        triggerHaptic(20);
+        const greeting = name ? `Sevgili ${name},\n\n` : "";
+        const msg = `${greeting}Aslı & Servan'ın nişan törenine davetlisiniz! 💍\n📅 25 Ocak 2027 Pazartesi · Saat ${INVITE.timeDisplay}\n📍 Buket Davet Evi ve Organizasyon (Kepez / Antalya)\n\nSize özel animasyonlu davetiyeyi açmak için:\n${built}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      });
+      document.getElementById("hostOpenPreviewBtn").addEventListener("click", () => {
+        const clean = input.value.trim().replace(/\s+/g, " ").slice(0, 48);
+        const target = clean ? `${window.location.pathname}?misafir=${encodeURIComponent(clean)}` : window.location.pathname;
+        window.open(target, "_blank", "noopener,noreferrer");
+      });
+      document.getElementById("hostClearHistoryBtn").addEventListener("click", () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        renderHistory();
+      });
+      document.getElementById("hostPreviewEnvelopeBtn").addEventListener("click", () => {
+        const overlayEl = document.getElementById("introOverlay");
+        const mainEl = document.getElementById("mainContent");
+        const boxEl = document.getElementById("envelopeBox");
+        const wrapEl = document.getElementById("introCoupleWrap");
+        const hdrEl = document.getElementById("introHeader");
+        introOpened = false;
+        if (boxEl) boxEl.classList.remove("is-opening");
+        if (wrapEl) wrapEl.classList.remove("is-lifting");
+        if (hdrEl) hdrEl.classList.remove("is-fading");
+        if (overlayEl) overlayEl.classList.remove("is-closed");
+        if (mainEl) mainEl.classList.add("is-hidden-intro");
+      });
+
+      updatePreviewUrl();
+      renderHistory();
     }
 
     function openInvitation(skipDelay = false) {
       if (introOpened) return;
       introOpened = true;
+
+      triggerHaptic(skipDelay ? 15 : [18, 45, 28]);
 
       const box = document.getElementById("envelopeBox");
       const coupleWrap = document.getElementById("introCoupleWrap");
@@ -2587,6 +2961,45 @@
       return currY + lineHeight;
     }
 
+    function drawQrOnCanvas(ctx, text, x, y, size, fgColor, bgColor, borderColor) {
+      if (typeof window.qrcode !== "function") return false;
+      try {
+        const qr = window.qrcode(0, "M");
+        qr.addData(text);
+        qr.make();
+        const count = qr.getModuleCount();
+        const pad = Math.round(size * 0.09);
+        const inner = size - pad * 2;
+        const cell = inner / count;
+
+        ctx.save();
+        ctx.fillStyle = bgColor;
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 2;
+        drawRoundRect(ctx, x, y, size, size, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = fgColor;
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (qr.isDark(r, c)) {
+              ctx.fillRect(
+                x + pad + c * cell,
+                y + pad + r * cell,
+                Math.ceil(cell),
+                Math.ceil(cell)
+              );
+            }
+          }
+        }
+        ctx.restore();
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
     function renderInvitationToCanvas(canvas, format, theme) {
       const W = 1080;
       const H = format === "story" ? 1920 : 1350;
@@ -2641,7 +3054,8 @@
 
       // İçerik dikey yerleşim oranları
       const isStory = format === "story";
-      let y = isStory ? 235 : 155;
+      const hasGuest = Boolean(activeGuestName);
+      let y = isStory ? (hasGuest ? 205 : 235) : (hasGuest ? 132 : 150);
 
       // Eyebrow
       ctx.textAlign = "center";
@@ -2649,50 +3063,58 @@
       ctx.font = '600 24px "Plus Jakarta Sans", system-ui, sans-serif';
       ctx.fillText("—  NİŞAN TÖRENİ  —", W / 2, y);
 
+      // Kişiselleştirilmiş Davetli Adı (?misafir=...)
+      if (hasGuest) {
+        y += isStory ? 46 : 36;
+        ctx.fillStyle = goldLight;
+        ctx.font = `italic 600 ${isStory ? 34 : 28}px "Cormorant Garamond", Georgia, serif`;
+        ctx.fillText(`Sevgili ${activeGuestName}, davetlisiniz`, W / 2, y);
+      }
+
       // Maya & Kubi Gala Çifti
-      y += isStory ? 185 : 138;
-      drawMayaKubiCoupleOnCanvas(ctx, W / 2, y, isStory ? 2.15 : 1.62);
+      y += isStory ? (hasGuest ? 168 : 185) : (hasGuest ? 118 : 132);
+      drawMayaKubiCoupleOnCanvas(ctx, W / 2, y, isStory ? 2.1 : 1.54);
 
       // İsimler
-      y += isStory ? 225 : 165;
+      y += isStory ? 220 : 156;
       const nameGrad = ctx.createLinearGradient(200, y - 90, 880, y + 60);
       nameGrad.addColorStop(0, goldMid);
       nameGrad.addColorStop(0.5, goldLight);
       nameGrad.addColorStop(1, goldMid);
       ctx.fillStyle = nameGrad;
-      ctx.font = `700 ${isStory ? 132 : 108}px "Cormorant Garamond", Georgia, serif`;
+      ctx.font = `700 ${isStory ? 132 : 104}px "Cormorant Garamond", Georgia, serif`;
       ctx.fillText(INVITE.bride, W / 2, y);
 
-      y += isStory ? 84 : 68;
+      y += isStory ? 84 : 64;
       ctx.fillStyle = goldMid;
-      ctx.font = `italic 600 ${isStory ? 72 : 56}px "Cormorant Garamond", Georgia, serif`;
+      ctx.font = `italic 600 ${isStory ? 72 : 54}px "Cormorant Garamond", Georgia, serif`;
       ctx.fillText("&", W / 2, y);
 
-      y += isStory ? 124 : 98;
+      y += isStory ? 124 : 94;
       ctx.fillStyle = nameGrad;
-      ctx.font = `700 ${isStory ? 132 : 108}px "Cormorant Garamond", Georgia, serif`;
+      ctx.font = `700 ${isStory ? 132 : 104}px "Cormorant Garamond", Georgia, serif`;
       ctx.fillText(INVITE.groom, W / 2, y);
 
       // Davet Metni
-      y += isStory ? 95 : 68;
+      y += isStory ? 92 : 62;
       ctx.fillStyle = textMain;
-      ctx.font = `italic 500 ${isStory ? 38 : 31}px "Cormorant Garamond", Georgia, serif`;
+      ctx.font = `italic 500 ${isStory ? 38 : 30}px "Cormorant Garamond", Georgia, serif`;
       ctx.fillText("“Bir ömür boyu birlikteliğe ilk adım...”", W / 2, y);
 
-      y += isStory ? 56 : 44;
+      y += isStory ? 54 : 40;
       ctx.fillStyle = textMuted;
-      ctx.font = `400 ${isStory ? 28 : 23}px "Plus Jakarta Sans", system-ui, sans-serif`;
+      ctx.font = `400 ${isStory ? 28 : 22}px "Plus Jakarta Sans", system-ui, sans-serif`;
       y = wrapCanvasText(
         ctx,
         "Mutluluğumuzu siz değerli ailemiz ve dostlarımızla paylaşmak istiyoruz. Nişanımıza bekliyoruz!",
         W / 2,
         y,
         W - 220,
-        isStory ? 44 : 36
+        isStory ? 44 : 34
       );
 
       // Altın Çizgi
-      y += isStory ? 36 : 16;
+      y += isStory ? 32 : 14;
       const divGrad = ctx.createLinearGradient(220, y, W - 220, y);
       divGrad.addColorStop(0, "transparent");
       divGrad.addColorStop(0.5, goldMid);
@@ -2701,37 +3123,79 @@
       ctx.fillRect(220, y, W - 440, 2.5);
 
       // Tarih Kutusu
-      y += isStory ? 90 : 62;
+      y += isStory ? 84 : 54;
       ctx.fillStyle = isPearl ? "rgba(255,252,246,0.72)" : "rgba(16,24,43,0.68)";
       ctx.strokeStyle = goldMid;
       ctx.lineWidth = 2;
-      drawRoundRect(ctx, W / 2 - 280, y - 34, 560, isStory ? 185 : 142, 26);
+      drawRoundRect(ctx, W / 2 - 280, y - 34, 560, isStory ? 180 : 132, 26);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = goldMid;
-      ctx.font = `600 ${isStory ? 24 : 20}px "Plus Jakarta Sans", system-ui, sans-serif`;
-      ctx.fillText("OCAK  ·  PAZARTESİ  ·  SAAT " + INVITE.timeDisplay, W / 2, y + 12);
+      ctx.font = `600 ${isStory ? 24 : 19}px "Plus Jakarta Sans", system-ui, sans-serif`;
+      ctx.fillText("OCAK  ·  PAZARTESİ  ·  SAAT " + INVITE.timeDisplay, W / 2, y + 10);
 
       ctx.fillStyle = nameGrad;
-      ctx.font = `700 ${isStory ? 88 : 68}px "Cormorant Garamond", Georgia, serif`;
-      ctx.fillText("25  /  2027", W / 2, y + (isStory ? 110 : 86));
+      ctx.font = `700 ${isStory ? 86 : 64}px "Cormorant Garamond", Georgia, serif`;
+      ctx.fillText("25  /  2027", W / 2, y + (isStory ? 106 : 80));
 
-      // Mekan & Adres
-      y += isStory ? 235 : 170;
-      ctx.fillStyle = textMain;
-      ctx.font = `700 ${isStory ? 38 : 31}px "Cormorant Garamond", Georgia, serif`;
-      ctx.fillText(INVITE.venueName, W / 2, y);
+      // Alt Mekan & Konum QR Bloğu (İki Sütunlu Editoryal Yerleşim)
+      const qrSize = isStory ? 154 : 122;
+      const qrX = W - 134 - qrSize;
+      const qrY = isStory ? y + 206 : y + 132;
+      const hasQr = drawQrOnCanvas(
+        ctx,
+        INVITE.mapQrUrl,
+        qrX,
+        qrY,
+        qrSize,
+        isPearl ? "#2a241b" : "#0b1224",
+        isPearl ? "#fffdf8" : "#f9ebc2",
+        goldMid
+      );
 
-      y += isStory ? 46 : 36;
-      ctx.fillStyle = textMuted;
-      ctx.font = `400 ${isStory ? 23 : 20}px "Plus Jakarta Sans", system-ui, sans-serif`;
-      wrapCanvasText(ctx, INVITE.address, W / 2, y, W - 210, isStory ? 36 : 30);
+      if (hasQr) {
+        // Sol Sütun: Mekan, Adres ve Site
+        ctx.textAlign = "left";
+        const leftX = 132;
+        const leftMaxW = qrX - leftX - 38;
+        let ly = qrY + (isStory ? 34 : 26);
 
-      // Alt İmza
-      ctx.fillStyle = goldMid;
-      ctx.font = '500 20px "Plus Jakarta Sans", system-ui, sans-serif';
-      ctx.fillText("servankaradag.github.io/davetiye", W / 2, H - 102);
+        ctx.fillStyle = textMain;
+        ctx.font = `700 ${isStory ? 36 : 29}px "Cormorant Garamond", Georgia, serif`;
+        ctx.fillText(INVITE.venueName, leftX, ly);
+
+        ly += isStory ? 42 : 34;
+        ctx.fillStyle = textMuted;
+        ctx.font = `400 ${isStory ? 22 : 18}px "Plus Jakarta Sans", system-ui, sans-serif`;
+        ly = wrapCanvasText(ctx, INVITE.address, leftX, ly, leftMaxW, isStory ? 32 : 26);
+
+        ctx.fillStyle = goldMid;
+        ctx.font = `500 ${isStory ? 20 : 17}px "Plus Jakarta Sans", system-ui, sans-serif`;
+        ctx.fillText("servankaradag.github.io/davetiye", leftX, ly + 8);
+
+        // Sağ Sütun: QR Alt Etiketi
+        ctx.textAlign = "center";
+        ctx.fillStyle = goldMid;
+        ctx.font = `600 ${isStory ? 16 : 14}px "Plus Jakarta Sans", system-ui, sans-serif`;
+        ctx.fillText("KONUM QR", qrX + qrSize / 2, qrY + qrSize + (isStory ? 24 : 20));
+      } else {
+        // QR kütüphanesi çevrimdışıysa ortalanmış klasik düzen
+        y += isStory ? 235 : 162;
+        ctx.textAlign = "center";
+        ctx.fillStyle = textMain;
+        ctx.font = `700 ${isStory ? 38 : 31}px "Cormorant Garamond", Georgia, serif`;
+        ctx.fillText(INVITE.venueName, W / 2, y);
+
+        y += isStory ? 46 : 36;
+        ctx.fillStyle = textMuted;
+        ctx.font = `400 ${isStory ? 23 : 20}px "Plus Jakarta Sans", system-ui, sans-serif`;
+        wrapCanvasText(ctx, INVITE.address, W / 2, y, W - 210, isStory ? 36 : 30);
+
+        ctx.fillStyle = goldMid;
+        ctx.font = '500 20px "Plus Jakarta Sans", system-ui, sans-serif';
+        ctx.fillText("servankaradag.github.io/davetiye", W / 2, H - 102);
+      }
     }
 
     function renderExportCanvas() {
@@ -2934,6 +3398,7 @@
       const ringY = rect.top + rect.height * 0.16;
 
       if (kubiTapCount % 3 === 0) {
+        triggerHaptic([20, 40, 25, 40, 35]);
         speech.textContent = "💍 Sürpriz! Aslı & Servan için tektaş havai fişeği! ✨";
         speech.style.background = "linear-gradient(135deg, #d9b561, #b88e33)";
         speech.style.color = "#161209";
@@ -2941,6 +3406,7 @@
         spawnBurst(centerX, rect.top + rect.height * 0.45, 52, "both");
         playCelebrationSound();
       } else {
+        triggerHaptic(16);
         quoteIndex = (quoteIndex + 1) % INVITE.kubiQuotes.length;
         speech.textContent = INVITE.kubiQuotes[quoteIndex];
         speech.style.background = "linear-gradient(135deg, rgba(168,139,219,0.95), rgba(56,158,230,0.95))";
@@ -2952,24 +3418,96 @@
     });
 
     // Konfeti & Havai Fişek Kutlama Butonu
-    document.getElementById("celebrateBtn").addEventListener("click", triggerGrandCelebration);
+    document.getElementById("celebrateBtn").addEventListener("click", () => {
+      triggerHaptic([22, 50, 30]);
+      triggerGrandCelebration();
+    });
+
+    // LCV / Katılım Bildirimi (WhatsApp RSVP) Etkileşimleri
+    document.querySelectorAll(".rsvp-status-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        rsvpStatus = btn.dataset.rsvpStatus;
+        document.querySelectorAll(".rsvp-status-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+        const countWrap = document.getElementById("rsvpCountWrap");
+        if (countWrap) countWrap.classList.toggle("hidden", rsvpStatus !== "attending");
+        triggerHaptic(12);
+      });
+    });
+
+    document.querySelectorAll(".rsvp-count-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        rsvpCount = btn.dataset.rsvpCount;
+        document.querySelectorAll(".rsvp-count-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+        triggerHaptic(10);
+      });
+    });
+
+    function buildRsvpMessage() {
+      const nameVal = (document.getElementById("rsvpName").value || "").trim();
+      const noteVal = (document.getElementById("rsvpNote").value || "").trim();
+      const statusText = rsvpStatus === "attending" ? `Katılıyorum (${rsvpCount}) ✨` : "Gönlüm Sizinle 💛";
+      const lines = [
+        "💍 Aslı & Servan Nişan LCV",
+        `👤 İsim: ${nameVal || "Belirtilmedi"}`,
+        `✅ Durum: ${statusText}`
+      ];
+      if (noteVal) lines.push(`💌 Not: ${noteVal}`);
+      return lines.join("\n");
+    }
+
+    document.getElementById("rsvpWhatsappBtn").addEventListener("click", () => {
+      const nameInput = document.getElementById("rsvpName");
+      if (!nameInput.value.trim()) {
+        nameInput.focus();
+        showToast("Lütfen önce adınızı yazın ✍️");
+        triggerHaptic([15, 30, 15]);
+        return;
+      }
+      const msg = buildRsvpMessage();
+      triggerHaptic([18, 40, 24]);
+      spawnBurst(cw / 2, ch * 0.55, 42, "both");
+      playKubiSound();
+      const phone = (INVITE.rsvpWhatsappPhone || "").replace(/\D/g, "");
+      const waBase = phone ? `https://wa.me/${phone}` : "https://wa.me/";
+      window.open(`${waBase}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("rsvpCopyBtn").addEventListener("click", () => {
+      const nameInput = document.getElementById("rsvpName");
+      if (!nameInput.value.trim()) {
+        nameInput.focus();
+        showToast("Lütfen önce adınızı yazın ✍️");
+        return;
+      }
+      triggerHaptic(16);
+      copyTextFallback(buildRsvpMessage(), "LCV mesajınız kopyalandı! 📋");
+    });
 
     // Adres, Takvim, PNG, WhatsApp & Link Aksiyonları
     document.getElementById("copyAddressBtn").addEventListener("click", () => {
+      triggerHaptic(14);
       copyTextFallback(INVITE.address, "Adres kopyalandı! 📋");
     });
 
     document.getElementById("copyLinkBtn").addEventListener("click", () => {
+      triggerHaptic(14);
       copyTextFallback(INVITE.inviteUrl, "Davetiye linki kopyalandı! 🔗");
     });
 
     document.getElementById("whatsappShareBtn").addEventListener("click", () => {
+      triggerHaptic(16);
       const message = `Aslı & Servan'ın nişan törenine davetlisiniz! 💍\n📅 25 Ocak 2027 Pazartesi\n📍 Buket Davet Evi ve Organizasyon (Kepez / Antalya)\n\nAnimasyonlu davetiyeyi açmak için:\n${INVITE.inviteUrl}`;
       window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
     });
 
-    document.getElementById("downloadIcsBtn").addEventListener("click", downloadICS);
-    document.getElementById("downloadPngBtn").addEventListener("click", downloadInvitationPNG);
+    document.getElementById("downloadIcsBtn").addEventListener("click", () => {
+      triggerHaptic(16);
+      downloadICS();
+    });
+    document.getElementById("downloadPngBtn").addEventListener("click", () => {
+      triggerHaptic(18);
+      downloadInvitationPNG();
+    });
 
     /* ============================================================
        12. BAŞLATMA (WINDOW ONLOAD)
@@ -2981,8 +3519,9 @@
     });
 
     window.onload = function () {
-      // Kişiselleştirilmiş davetli ismi (?misafir=...)
+      // Kişiselleştirilmiş davetli ismi (?misafir=...) & gizli link üretici (?hazirla=1)
       applyGuestPersonalization();
+      renderScheduleTimeline();
 
       // Maya & Kubi çiftini yerleştir
       document.getElementById("introKubiSlot").innerHTML = getMayaKubiCoupleSVG("intro");
