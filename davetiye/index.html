@@ -293,6 +293,31 @@
       transform: translateY(-55%) translateZ(24px) scale(1.03);
       z-index: 30;
     }
+    .envelope-recipient-tag {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      z-index: 5;
+      max-width: 84%;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.45s ease;
+    }
+    body[data-theme="pearl"] .envelope-recipient-tag {
+      background: rgba(255, 252, 246, 0.88);
+      box-shadow: 0 6px 18px rgba(92, 70, 35, 0.16);
+    }
+    .envelope-box.is-opening .envelope-recipient-tag {
+      opacity: 0;
+      transform: translateX(-50%) translateY(8px);
+    }
 
     /* ============================================================
        MAYA & KUBİ GALA ANİMASYONLARI
@@ -606,11 +631,12 @@
   <!-- ==================== AÇILIR ZARF EKRANI (INTRO) ==================== -->
   <section id="introOverlay" class="fixed inset-0 z-40 flex flex-col items-center justify-center px-5 py-10 bg-luxury">
     <!-- Hafif üst başlık -->
-    <div id="introHeader" class="text-center mb-6 sm:mb-8 relative z-10">
+    <div id="introHeader" class="text-center mb-6 sm:mb-8 relative z-10 max-w-xl mx-auto px-2">
       <p id="introEyebrow" class="text-[11px] sm:text-xs font-medium tracking-[0.28em] uppercase" style="color: var(--gold-mid);">
         Özel Bir Davetiniz Var
       </p>
-      <h2 class="font-serif italic text-2xl sm:text-3xl mt-1.5" style="color: var(--text-main);">
+      <h1 id="introGuestTitle" class="hidden font-serif font-bold text-3xl sm:text-5xl gold-text leading-tight mt-1.5 py-0.5"></h1>
+      <h2 id="introSubTitle" class="font-serif italic text-2xl sm:text-3xl mt-1.5" style="color: var(--text-main);">
         Maya ve Kubi size bir haber getirdi
       </h2>
     </div>
@@ -641,6 +667,11 @@
         <button id="waxSealBtn" type="button" class="wax-seal" aria-label="Mührü aç ve davetiyeyi görüntüle">
           <span class="font-serif font-bold text-lg tracking-wider">A&amp;S</span>
         </button>
+
+        <!-- Kişiye Özel Kaligrafik Zarf İsim Etiketi (?misafir=...) -->
+        <div id="envelopeRecipientTag" class="envelope-recipient-tag hidden text-center">
+          <span id="envelopeRecipientName" class="block font-serif italic font-semibold text-sm sm:text-base truncate" style="color: var(--gold-light);"></span>
+        </div>
       </div>
 
       <!-- Açma İpucu -->
@@ -693,6 +724,10 @@
             <button id="hostCopyLinkBtn" type="button" class="ghost-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5">
               <span>Linki Kopyala</span>
               <span>🔗</span>
+            </button>
+            <button id="hostDownloadPngBtn" type="button" class="ghost-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5" title="Bu misafire özel HD PNG kartı indir">
+              <span>Özel PNG İndir</span>
+              <span>🖼️</span>
             </button>
             <button id="hostOpenPreviewBtn" type="button" class="ghost-btn px-3.5 py-3 rounded-xl text-xs sm:text-sm font-semibold" title="Bu misafir adıyla yeni sekmede önizle">
               👁️
@@ -757,9 +792,19 @@
           <span class="w-6 sm:w-10 h-px" style="background: var(--gold-mid);"></span>
         </div>
 
-        <!-- Kişiselleştirilmiş Davetli Karşılaması (?misafir=...) -->
-        <div id="guestGreetingWrap" class="hidden relative z-10 mb-3">
-          <span id="guestGreeting" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium luxury-subcard" style="color: var(--gold-light);"></span>
+        <!-- Kişiselleştirilmiş Prestijli Davetli Bloğu (?misafir=...) -->
+        <div id="guestGreetingWrap" class="hidden relative z-10 mx-auto max-w-md mb-5">
+          <div class="luxury-subcard rounded-2xl px-6 py-4 sm:px-8 sm:py-5 relative overflow-hidden" style="border-color: var(--gold-border); box-shadow: 0 12px 32px -12px rgba(214, 178, 94, 0.28);">
+            <div class="flex items-center justify-center gap-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.28em]" style="color: var(--gold-mid);">
+              <span aria-hidden="true">✦</span>
+              <span>Size Özel Davetiye</span>
+              <span aria-hidden="true">✦</span>
+            </div>
+            <p id="guestGreeting" class="font-serif font-bold text-3xl sm:text-4xl gold-text leading-tight mt-1.5 py-0.5"></p>
+            <p class="font-serif italic text-sm sm:text-base mt-1" style="color: var(--text-muted);">
+              Bu özel günümüzde sizi aramızda görmekten mutluluk duyarız
+            </p>
+          </div>
         </div>
 
         <!-- GALA KIYAFETLİ MAYA & KUBİ ÇİFTİ (Etkileşimli!) -->
@@ -2258,29 +2303,88 @@
       });
     }
 
+    function formatGuestSalutation(name) {
+      if (!name) return "";
+      return /^(sevgili|say[ıi]n|can[ıi]m|de[ğg]erli)\b/i.test(name) ? name : `Sevgili ${name}`;
+    }
+
+    function setGuestNameLive(rawName, rerenderCanvas = false) {
+      const guestName = (rawName || "").trim().replace(/\s+/g, " ").slice(0, 48);
+      activeGuestName = guestName;
+      const salutation = formatGuestSalutation(guestName);
+
+      const eyebrow = document.getElementById("introEyebrow");
+      const guestTitle = document.getElementById("introGuestTitle");
+      const subTitle = document.getElementById("introSubTitle");
+      const envTag = document.getElementById("envelopeRecipientTag");
+      const envTagName = document.getElementById("envelopeRecipientName");
+      const greetWrap = document.getElementById("guestGreetingWrap");
+      const greetEl = document.getElementById("guestGreeting");
+      const kubiSpeech = document.getElementById("kubiSpeech");
+      const rsvpNameInput = document.getElementById("rsvpName");
+
+      if (guestName) {
+        if (eyebrow) eyebrow.textContent = "Size Özel Bir Davetimiz Var";
+        if (guestTitle) {
+          guestTitle.textContent = salutation;
+          guestTitle.classList.remove("hidden");
+        }
+        if (subTitle) {
+          subTitle.textContent = "Maya ve Kubi size özel bir davet getirdi";
+          subTitle.className = "font-serif italic text-lg sm:text-xl mt-1 opacity-90";
+        }
+        if (envTag && envTagName) {
+          envTagName.textContent = `✦ ${salutation} ✦`;
+          envTag.classList.remove("hidden");
+        }
+        if (greetWrap && greetEl) {
+          greetEl.textContent = salutation;
+          greetWrap.classList.remove("hidden");
+        }
+        if (kubiSpeech) {
+          const welcomeQuote = `Maya & Kubi: Hoş geldiniz ${guestName}, sizin için hazırız! 💍`;
+          kubiSpeech.textContent = welcomeQuote;
+          INVITE.kubiQuotes[0] = welcomeQuote;
+        }
+        if (rsvpNameInput) {
+          rsvpNameInput.value = guestName;
+        }
+      } else {
+        if (eyebrow) eyebrow.textContent = "Özel Bir Davetiniz Var";
+        if (guestTitle) {
+          guestTitle.textContent = "";
+          guestTitle.classList.add("hidden");
+        }
+        if (subTitle) {
+          subTitle.textContent = "Maya ve Kubi size bir haber getirdi";
+          subTitle.className = "font-serif italic text-2xl sm:text-3xl mt-1.5";
+        }
+        if (envTag && envTagName) {
+          envTagName.textContent = "";
+          envTag.classList.add("hidden");
+        }
+        if (greetWrap && greetEl) {
+          greetEl.textContent = "";
+          greetWrap.classList.add("hidden");
+        }
+        if (kubiSpeech) {
+          const defaultQuote = "Maya & Kubi: Aslı ve Servan için hazırız! 💍";
+          kubiSpeech.textContent = defaultQuote;
+          INVITE.kubiQuotes[0] = defaultQuote;
+        }
+      }
+
+      if (rerenderCanvas) {
+        renderExportCanvas();
+      }
+    }
+
     function applyGuestPersonalization() {
       try {
         const params = new URLSearchParams(window.location.search);
         const raw = params.get("misafir") || params.get("guest");
         if (raw) {
-          const guestName = raw.trim().replace(/\s+/g, " ").slice(0, 48);
-          if (guestName) {
-            activeGuestName = guestName;
-            const eyebrow = document.getElementById("introEyebrow");
-            if (eyebrow) {
-              eyebrow.textContent = `Sevgili ${guestName} · Özel Bir Davetiniz Var`;
-            }
-            const greetWrap = document.getElementById("guestGreetingWrap");
-            const greetEl = document.getElementById("guestGreeting");
-            if (greetWrap && greetEl) {
-              greetEl.textContent = `✨ Sevgili ${guestName}, mutluluğumuza davetlisiniz`;
-              greetWrap.classList.remove("hidden");
-            }
-            const rsvpNameInput = document.getElementById("rsvpName");
-            if (rsvpNameInput && !rsvpNameInput.value) {
-              rsvpNameInput.value = guestName;
-            }
-          }
+          setGuestNameLive(raw, false);
         }
 
         // Gizli Ev Sahibi Link Üretici (?hazirla=1 veya ?admin=1)
@@ -2331,6 +2435,7 @@
       };
       const updatePreviewUrl = () => {
         urlOut.textContent = getBuiltUrl();
+        setGuestNameLive(input.value, true);
       };
       const renderHistory = () => {
         const items = loadHistory();
@@ -2353,6 +2458,10 @@
         });
       };
 
+      if (activeGuestName && !input.value) {
+        input.value = activeGuestName;
+      }
+
       input.addEventListener("input", updatePreviewUrl);
       document.getElementById("hostCopyLinkBtn").addEventListener("click", () => {
         const name = input.value.trim();
@@ -2361,12 +2470,19 @@
         triggerHaptic(18);
         copyTextFallback(built, name ? `${name} için özel link kopyalandı! 🔗` : "Davetiye linki kopyalandı! 🔗");
       });
+      document.getElementById("hostDownloadPngBtn").addEventListener("click", () => {
+        const name = input.value.trim();
+        setGuestNameLive(name, true);
+        saveHistory(name);
+        triggerHaptic(18);
+        downloadInvitationPNG();
+      });
       document.getElementById("hostSendWaBtn").addEventListener("click", () => {
         const name = input.value.trim();
         const built = getBuiltUrl();
         saveHistory(name);
         triggerHaptic(20);
-        const greeting = name ? `Sevgili ${name},\n\n` : "";
+        const greeting = name ? `${formatGuestSalutation(name)},\n\n` : "";
         const msg = `${greeting}Aslı & Servan'ın nişan törenine davetlisiniz! 💍\n📅 25 Ocak 2027 Pazartesi · Saat ${INVITE.timeDisplay}\n📍 Buket Davet Evi ve Organizasyon (Kepez / Antalya)\n\nSize özel animasyonlu davetiyeyi açmak için:\n${built}`;
         window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
       });
@@ -3055,7 +3171,7 @@
       // İçerik dikey yerleşim oranları
       const isStory = format === "story";
       const hasGuest = Boolean(activeGuestName);
-      let y = isStory ? (hasGuest ? 205 : 235) : (hasGuest ? 132 : 150);
+      let y = isStory ? (hasGuest ? 168 : 235) : (hasGuest ? 116 : 150);
 
       // Eyebrow
       ctx.textAlign = "center";
@@ -3063,58 +3179,101 @@
       ctx.font = '600 24px "Plus Jakarta Sans", system-ui, sans-serif';
       ctx.fillText("—  NİŞAN TÖRENİ  —", W / 2, y);
 
-      // Kişiselleştirilmiş Davetli Adı (?misafir=...)
+      // Kişiselleştirilmiş Prestijli Altın Davetli Kartuşu (?misafir=...)
       if (hasGuest) {
-        y += isStory ? 46 : 36;
-        ctx.fillStyle = goldLight;
-        ctx.font = `italic 600 ${isStory ? 34 : 28}px "Cormorant Garamond", Georgia, serif`;
-        ctx.fillText(`Sevgili ${activeGuestName}, davetlisiniz`, W / 2, y);
+        const plaqueY = y + (isStory ? 24 : 16);
+        const plaqueH = isStory ? 116 : 90;
+        const guestLine = formatGuestSalutation(activeGuestName);
+        let guestFontSize = isStory ? 48 : 38;
+        if (guestLine.length > 24) guestFontSize = isStory ? 40 : 32;
+        if (guestLine.length > 34) guestFontSize = isStory ? 34 : 27;
+
+        ctx.font = `700 ${guestFontSize}px "Cormorant Garamond", Georgia, serif`;
+        const measuredW = ctx.measureText(guestLine).width;
+        const plaqueW = Math.min(W - 210, Math.max(isStory ? 500 : 440, measuredW + 150));
+        const plaqueX = (W - plaqueW) / 2;
+
+        // Kartuş arka planı & çift tonlu altın kenarlık
+        ctx.save();
+        ctx.fillStyle = isPearl ? "rgba(255, 252, 246, 0.9)" : "rgba(16, 26, 50, 0.85)";
+        ctx.strokeStyle = goldMid;
+        ctx.lineWidth = 2.4;
+        drawRoundRect(ctx, plaqueX, plaqueY, plaqueW, plaqueH, 24);
+        ctx.fill();
+        ctx.stroke();
+
+        // İnce iç altın çerçeve
+        ctx.globalAlpha = 0.35;
+        ctx.lineWidth = 1;
+        drawRoundRect(ctx, plaqueX + 7, plaqueY + 7, plaqueW - 14, plaqueH - 14, 18);
+        ctx.stroke();
+        ctx.restore();
+
+        // İki yanda 4 köşeli altın yıldız süslemeleri
+        drawFourPointStar(ctx, plaqueX + 36, plaqueY + plaqueH / 2, isStory ? 6 : 5, goldLight, 0.9);
+        drawFourPointStar(ctx, plaqueX + plaqueW - 36, plaqueY + plaqueH / 2, isStory ? 6 : 5, goldLight, 0.9);
+
+        // Üst küçük altın etiket
+        ctx.fillStyle = goldMid;
+        ctx.font = `600 ${isStory ? 16 : 14}px "Plus Jakarta Sans", system-ui, sans-serif`;
+        ctx.fillText("S İ Z E   Ö Z E L   D A V E T İ Y E", W / 2, plaqueY + (isStory ? 35 : 27));
+
+        // Büyük parlak altın misafir adı
+        const guestGrad = ctx.createLinearGradient(plaqueX, plaqueY, plaqueX + plaqueW, plaqueY + plaqueH);
+        guestGrad.addColorStop(0, goldMid);
+        guestGrad.addColorStop(0.5, goldLight);
+        guestGrad.addColorStop(1, goldMid);
+        ctx.fillStyle = guestGrad;
+        ctx.font = `700 ${guestFontSize}px "Cormorant Garamond", Georgia, serif`;
+        ctx.fillText(guestLine, W / 2, plaqueY + (isStory ? 89 : 69));
+
+        y = plaqueY + plaqueH;
       }
 
       // Maya & Kubi Gala Çifti
-      y += isStory ? (hasGuest ? 168 : 185) : (hasGuest ? 118 : 132);
-      drawMayaKubiCoupleOnCanvas(ctx, W / 2, y, isStory ? 2.1 : 1.54);
+      y += isStory ? (hasGuest ? 136 : 185) : (hasGuest ? 98 : 132);
+      drawMayaKubiCoupleOnCanvas(ctx, W / 2, y, isStory ? (hasGuest ? 1.82 : 2.1) : (hasGuest ? 1.24 : 1.54));
 
       // İsimler
-      y += isStory ? 220 : 156;
+      y += isStory ? (hasGuest ? 232 : 220) : (hasGuest ? 168 : 156);
       const nameGrad = ctx.createLinearGradient(200, y - 90, 880, y + 60);
       nameGrad.addColorStop(0, goldMid);
       nameGrad.addColorStop(0.5, goldLight);
       nameGrad.addColorStop(1, goldMid);
       ctx.fillStyle = nameGrad;
-      ctx.font = `700 ${isStory ? 132 : 104}px "Cormorant Garamond", Georgia, serif`;
+      ctx.font = `700 ${isStory ? (hasGuest ? 124 : 132) : (hasGuest ? 96 : 104)}px "Cormorant Garamond", Georgia, serif`;
       ctx.fillText(INVITE.bride, W / 2, y);
 
-      y += isStory ? 84 : 64;
+      y += isStory ? (hasGuest ? 78 : 84) : (hasGuest ? 56 : 64);
       ctx.fillStyle = goldMid;
-      ctx.font = `italic 600 ${isStory ? 72 : 54}px "Cormorant Garamond", Georgia, serif`;
+      ctx.font = `italic 600 ${isStory ? (hasGuest ? 68 : 72) : (hasGuest ? 48 : 54)}px "Cormorant Garamond", Georgia, serif`;
       ctx.fillText("&", W / 2, y);
 
-      y += isStory ? 124 : 94;
+      y += isStory ? (hasGuest ? 116 : 124) : (hasGuest ? 86 : 94);
       ctx.fillStyle = nameGrad;
-      ctx.font = `700 ${isStory ? 132 : 104}px "Cormorant Garamond", Georgia, serif`;
+      ctx.font = `700 ${isStory ? (hasGuest ? 124 : 132) : (hasGuest ? 96 : 104)}px "Cormorant Garamond", Georgia, serif`;
       ctx.fillText(INVITE.groom, W / 2, y);
 
       // Davet Metni
-      y += isStory ? 92 : 62;
+      y += isStory ? (hasGuest ? 84 : 92) : (hasGuest ? 54 : 62);
       ctx.fillStyle = textMain;
-      ctx.font = `italic 500 ${isStory ? 38 : 30}px "Cormorant Garamond", Georgia, serif`;
+      ctx.font = `italic 500 ${isStory ? 38 : (hasGuest ? 28 : 30)}px "Cormorant Garamond", Georgia, serif`;
       ctx.fillText("“Bir ömür boyu birlikteliğe ilk adım...”", W / 2, y);
 
-      y += isStory ? 54 : 40;
+      y += isStory ? 52 : (hasGuest ? 36 : 40);
       ctx.fillStyle = textMuted;
-      ctx.font = `400 ${isStory ? 28 : 22}px "Plus Jakarta Sans", system-ui, sans-serif`;
+      ctx.font = `400 ${isStory ? 28 : (hasGuest ? 21 : 22)}px "Plus Jakarta Sans", system-ui, sans-serif`;
       y = wrapCanvasText(
         ctx,
         "Mutluluğumuzu siz değerli ailemiz ve dostlarımızla paylaşmak istiyoruz. Nişanımıza bekliyoruz!",
         W / 2,
         y,
         W - 220,
-        isStory ? 44 : 34
+        isStory ? 42 : (hasGuest ? 31 : 34)
       );
 
       // Altın Çizgi
-      y += isStory ? 32 : 14;
+      y += isStory ? (hasGuest ? 26 : 32) : (hasGuest ? 10 : 14);
       const divGrad = ctx.createLinearGradient(220, y, W - 220, y);
       divGrad.addColorStop(0, "transparent");
       divGrad.addColorStop(0.5, goldMid);
@@ -3123,26 +3282,26 @@
       ctx.fillRect(220, y, W - 440, 2.5);
 
       // Tarih Kutusu
-      y += isStory ? 84 : 54;
+      y += isStory ? (hasGuest ? 74 : 84) : (hasGuest ? 46 : 54);
       ctx.fillStyle = isPearl ? "rgba(255,252,246,0.72)" : "rgba(16,24,43,0.68)";
       ctx.strokeStyle = goldMid;
       ctx.lineWidth = 2;
-      drawRoundRect(ctx, W / 2 - 280, y - 34, 560, isStory ? 180 : 132, 26);
+      drawRoundRect(ctx, W / 2 - 280, y - 34, 560, isStory ? 174 : 124, 26);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = goldMid;
       ctx.font = `600 ${isStory ? 24 : 19}px "Plus Jakarta Sans", system-ui, sans-serif`;
-      ctx.fillText("OCAK  ·  PAZARTESİ  ·  SAAT " + INVITE.timeDisplay, W / 2, y + 10);
+      ctx.fillText("OCAK  ·  PAZARTESİ  ·  SAAT " + INVITE.timeDisplay, W / 2, y + 8);
 
       ctx.fillStyle = nameGrad;
-      ctx.font = `700 ${isStory ? 86 : 64}px "Cormorant Garamond", Georgia, serif`;
-      ctx.fillText("25  /  2027", W / 2, y + (isStory ? 106 : 80));
+      ctx.font = `700 ${isStory ? 84 : 62}px "Cormorant Garamond", Georgia, serif`;
+      ctx.fillText("25  /  2027", W / 2, y + (isStory ? 102 : 74));
 
       // Alt Mekan & Konum QR Bloğu (İki Sütunlu Editoryal Yerleşim)
-      const qrSize = isStory ? 154 : 122;
+      const qrSize = isStory ? 154 : 118;
       const qrX = W - 134 - qrSize;
-      const qrY = isStory ? y + 206 : y + 132;
+      const qrY = isStory ? y + (hasGuest ? 186 : 206) : y + (hasGuest ? 114 : 132);
       const hasQr = drawQrOnCanvas(
         ctx,
         INVITE.mapQrUrl,
@@ -3210,6 +3369,16 @@
       }
     }
 
+    function slugifyGuestName(name) {
+      const trMap = { "ç": "c", "Ç": "c", "ğ": "g", "Ğ": "g", "ı": "i", "İ": "i", "ö": "o", "Ö": "o", "ş": "s", "Ş": "s", "ü": "u", "Ü": "u" };
+      return (name || "")
+        .replace(/[çÇğĞıİöÖşŞüÜ]/g, (ch) => trMap[ch] || ch)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 36);
+    }
+
     function downloadInvitationPNG() {
       try {
         const offCanvas = document.createElement("canvas");
@@ -3217,11 +3386,14 @@
         const dataUrl = offCanvas.toDataURL("image/png");
         const link = document.createElement("a");
         link.href = dataUrl;
-        link.download = `Asli-ve-Servan-Nisan-Davetiyesi-${exportFormat}.png`;
+        const guestSlug = slugifyGuestName(activeGuestName);
+        link.download = guestSlug
+          ? `Asli-ve-Servan-Davetiye-${guestSlug}-${exportFormat}.png`
+          : `Asli-ve-Servan-Nisan-Davetiyesi-${exportFormat}.png`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        showToast("Davetiye PNG olarak indirildi! 🎉");
+        showToast(activeGuestName ? `${activeGuestName} için özel PNG indirildi! 🎉` : "Davetiye PNG olarak indirildi! 🎉");
       } catch (err) {
         showToast("İndirme sırasında bir sorun oluştu.");
       }
