@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servan Karadag — Software, Games & Creative Systems</title>
+  <meta name="description" content="Servan Karadag — Bremen merkezli yazılım geliştirici, bağımsız oyun yapımcısı ve sistem mimarı. Yaşayan dijital atölye ve portfolyo." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-color: #fafafa;
+      --surface: #ffffff;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --border-subtle: rgba(17, 24, 39, 0.08);
+    }
+    html.dark {
+      --bg-color: #0a0b0e;
+      --surface: #12141c;
+      --text-primary: #f9fafb;
+      --text-secondary: #9ca3af;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    /* Animated Brand Dot */
+    @keyframes colorCycle {
+      0%   { background-color: #10b981; box-shadow: 0 0 12px rgba(16, 185, 129, 0.55); }
+      20%  { background-color: #3b82f6; box-shadow: 0 0 12px rgba(59, 130, 246, 0.55); }
+      40%  { background-color: #8b5cf6; box-shadow: 0 0 12px rgba(139, 92, 246, 0.55); }
+      60%  { background-color: #f97316; box-shadow: 0 0 12px rgba(249, 115, 22, 0.55); }
+      80%  { background-color: #f43f5e; box-shadow: 0 0 12px rgba(244, 63, 94, 0.55); }
+      100% { background-color: #10b981; box-shadow: 0 0 12px rgba(16, 185, 129, 0.55); }
+    }
+    .brand-dot {
+      animation: colorCycle 11s infinite ease-in-out;
+    }
+
+    /* Ambient Hero Mesh */
+    .hero-mesh {
+      position: absolute;
+      inset: -100px -40px auto -40px;
+      height: 500px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+      filter: blur(90px);
+      background:
+        radial-gradient(circle at 18% 35%, rgba(16, 185, 129, 0.22), transparent 45%),
+        radial-gradient(circle at 48% 22%, rgba(59, 130, 246, 0.20), transparent 45%),
+        radial-gradient(circle at 78% 35%, rgba(139, 92, 246, 0.22), transparent 45%),
+        radial-gradient(circle at 62% 72%, rgba(244, 63, 94, 0.16), transparent 45%);
+    }
+    html.dark .hero-mesh {
+      opacity: 0.28;
+    }
+
+    /* Project Card & Ecosystem Highlight States */
+    .project-card {
+      position: relative;
+      z-index: 10;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease,
+                  opacity 0.3s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-border);
+      box-shadow: 0 20px 44px -18px var(--accent-glow);
+    }
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(380px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), var(--accent-soft), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .project-card:hover::before {
+      opacity: 1;
+    }
+    .project-card.partner-glow {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 1px var(--accent-border), 0 14px 32px -14px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+    .project-card.dimmed {
+      opacity: 0.55;
+    }
+
+    /* Soft-3D Mascot Animations */
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%      { transform: translateY(-6px) rotate(1.2deg); }
+    }
+    @keyframes mascotSpringJump {
+      0%   { transform: translateY(0) scale(1, 1); }
+      20%  { transform: translateY(3px) scale(1.12, 0.86); }
+      50%  { transform: translateY(-22px) scale(0.92, 1.12) rotate(-4deg); }
+      75%  { transform: translateY(-4px) scale(1.06, 0.94) rotate(2deg); }
+      100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+    }
+    .mascot-float {
+      animation: mascotFloat 3.6s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+    .mascot-jump {
+      animation: mascotSpringJump 0.62s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    /* Automatic Blinking */
+    .mascot-eye-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.08s ease;
+    }
+    .mascot-eye-group.is-blinking {
+      transform: scaleY(0.08);
+    }
+
+    /* Radar & Orbit Accents inside SVGs */
+    @keyframes radarPing {
+      0%   { transform: scale(0.75); opacity: 0.85; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+    .svg-radar-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: radarPing 2s ease-out infinite;
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .svg-orbit {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: slowSpin 9s linear infinite;
+    }
+
+    /* Signal Line SVG Animation */
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 48; }
+      to   { stroke-dashoffset: 0; }
+    }
+    .signal-path {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 1.6s linear infinite;
+    }
+
+    /* Modal & Cameo Transitions */
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-panel {
+      animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Guest Cameo Peek from Bottom-Right */
+    .cameo-wrap {
+      transform: translate(115%, 16px);
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .cameo-wrap.is-visible {
+      transform: translate(0, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Speech Bubble Pop */
+    @keyframes bubbleIn {
+      0%   { opacity: 0; transform: translateY(8px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .bubble-anim {
+      animation: bubbleIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Studio Chat Drawer */
+    .chat-drawer {
+      transform: translateY(16px) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .chat-drawer.is-open {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.32); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.52); }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/20 selection:text-sky-600 dark:selection:text-sky-300">
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#fafafa]/80 dark:bg-[#0a0b0e]/80 border-b border-gray-200/70 dark:border-white/10 transition-colors">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-2.5 h-2.5 rounded-full brand-dot inline-block"></span>
+        <span class="font-bold tracking-tight text-base sm:text-lg text-gray-900 dark:text-white group-hover:opacity-80 transition-opacity">
+          Servan Karadag
+        </span>
+      </a>
+
+      <!-- Controls: Language Switcher + Theme Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center p-1 rounded-full bg-gray-200/70 dark:bg-white/5 border border-gray-200/80 dark:border-white/10 text-xs font-mono font-medium" role="group" aria-label="Language Switcher">
+          <button type="button" data-lang="tr" class="lang-btn px-2.5 py-1 rounded-full transition-all">TR</button>
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-full transition-all">EN</button>
+          <button type="button" data-lang="de" class="lang-btn px-2.5 py-1 rounded-full transition-all">DE</button>
+        </div>
+
+        <button id="themeToggle" type="button" aria-label="Toggle theme"
+          class="w-9 h-9 rounded-full flex items-center justify-center bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 hover:scale-105 active:scale-95 transition-all shadow-sm">
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="relative">
+    <div class="hero-mesh" aria-hidden="true"></div>
+
+    <!-- HERO SECTION -->
+    <section class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-10 sm:pb-14">
+      <div class="max-w-3xl">
+        <!-- Status Pill -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-white/5 border border-gray-200/80 dark:border-white/10 text-xs font-mono text-gray-600 dark:text-gray-300 mb-6 shadow-sm">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span id="heroBadge">Bremen, Almanya · Üretmeye & Keşfetmeye Açık</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 id="heroTitle" class="text-4xl sm:text-5xl md:text-[3.45rem] font-extrabold tracking-tight text-gray-900 dark:text-white leading-[1.12] mb-5"></h1>
+
+        <!-- Bio -->
+        <p id="heroBio" class="text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl mb-8"></p>
+
+        <!-- Actions & Socials -->
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#projects" id="heroCta"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-sm font-semibold hover:opacity-90 active:scale-95 transition-all shadow-sm">
+            <span>Projeleri Keşfet</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+
+          <a href="https://github.com/servankaradag" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-sm font-medium text-gray-700 dark:text-gray-200 hover:border-gray-300 dark:hover:border-white/25 transition-all">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <a href="https://x.com/ServanKaradag" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-sm font-medium text-gray-700 dark:text-gray-200 hover:border-gray-300 dark:hover:border-white/25 transition-all">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            <span>X / Twitter</span>
+          </a>
+
+          <button id="contactBtn" type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-sm font-medium text-gray-700 dark:text-gray-200 hover:border-gray-300 dark:hover:border-white/25 transition-all">
+            <svg class="w-4 h-4 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span id="contactBtnLabel">İletişim</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS & LIVING ECOSYSTEM ==================== -->
+    <section id="projects" class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pb-28">
+      <!-- Section Header + Filters -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 id="projectsHeading" class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 dark:text-white"></h2>
+          <p id="projectsSub" class="text-sm text-gray-500 dark:text-gray-400 mt-1"></p>
+        </div>
+        <div id="filterBar" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <!-- LIVE BANTER BAR (2 Connected Characters Exchanging Witty Lines Every 7s) -->
+      <div id="liveBanterBar" class="mb-7 rounded-2xl bg-white/85 dark:bg-[#12141c]/85 backdrop-blur-md border border-gray-200/80 dark:border-white/10 p-3.5 sm:px-5 sm:py-3.5 shadow-sm transition-all">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-gray-400 dark:text-gray-500 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="banterLabel">Canlı Atölye Sinyali</span>
+          </div>
+
+          <div id="banterContent" class="flex-1 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4 text-xs sm:text-sm">
+            <!-- Populated dynamically -->
+          </div>
+
+          <button id="nextBanterBtn" type="button" aria-label="Next dialogue"
+            class="self-end md:self-center px-2.5 py-1 rounded-full text-[11px] font-mono text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white bg-gray-100/80 dark:bg-white/5 hover:bg-gray-200/70 dark:hover:bg-white/10 transition-colors shrink-0">
+            ↻
+          </button>
+        </div>
+      </div>
+
+      <!-- BENTO PROJECT GRID + BEHIND-CARDS SVG SIGNAL LAYER -->
+      <div id="gridContainer" class="relative">
+        <!-- SVG Signal Lines Layer -->
+        <svg id="signalSvg" class="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible" aria-hidden="true"></svg>
+
+        <!-- Project Cards Grid -->
+        <div id="projectGrid" class="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-gray-200/70 dark:border-white/10 py-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-gray-500 dark:text-gray-400">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full brand-dot inline-block"></span>
+        <span id="footerSignoff"></span>
+      </div>
+      <div class="flex items-center gap-3 font-mono text-xs">
+        <span class="px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-white/10 text-gray-700 dark:text-gray-300 border border-gray-200/80 dark:border-white/10">servan.is-a.dev</span>
+        <span>© <span id="yearSpan"></span> Servan Karadag</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAIL MODAL (WITH CAMEO STAGE) ==================== -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalBackdrop" class="absolute inset-0"></div>
+
+    <div id="modalCard" class="modal-panel relative z-10 w-full max-w-2xl max-h-[90vh] flex flex-col rounded-3xl bg-white dark:bg-[#12141c] border border-gray-200/80 dark:border-white/10 shadow-2xl overflow-hidden">
+      <!-- Top Color Bar -->
+      <div id="modalAccentBar" class="h-1.5 w-full shrink-0"></div>
+
+      <!-- Subtle Ambient Header Glow -->
+      <div id="modalGlow" class="absolute top-0 left-0 right-0 h-44 pointer-events-none opacity-15 dark:opacity-20 blur-3xl"></div>
+
+      <!-- Modal Header -->
+      <div class="relative z-10 px-6 sm:px-8 pt-6 pb-4 flex items-start justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3.5">
+          <div id="modalHeaderMascot" class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"></div>
+          <div>
+            <span id="modalCategory" class="text-[11px] font-mono uppercase tracking-wider font-semibold"></span>
+            <h3 id="modalTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-tight"></h3>
+          </div>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Close modal"
+          class="w-9 h-9 rounded-full flex items-center justify-center bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors shrink-0">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="relative z-10 px-6 sm:px-8 pb-5 overflow-y-auto space-y-5 flex-1">
+        <p id="modalDesc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed"></p>
+
+        <!-- Highlights -->
+        <div>
+          <h4 id="modalFeaturesHeading" class="text-xs font-mono uppercase tracking-wider text-gray-400 dark:text-gray-500 font-semibold mb-2.5"></h4>
+          <ul id="modalFeatures" class="space-y-2"></ul>
+        </div>
+
+        <!-- Tech Stack -->
+        <div>
+          <h4 id="modalTechHeading" class="text-xs font-mono uppercase tracking-wider text-gray-400 dark:text-gray-500 font-semibold mb-2.5"></h4>
+          <div id="modalTech" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Links -->
+        <div id="modalLinks" class="flex flex-wrap items-center gap-3 pt-1"></div>
+      </div>
+
+      <!-- INTERACTIVE BOTTOM STAGE (HOST MASCOT + GUEST CAMEO) -->
+      <div id="modalStage" class="relative shrink-0 h-32 sm:h-36 border-t border-gray-200/70 dark:border-white/10 px-5 sm:px-8 flex items-end justify-between overflow-hidden select-none">
+        <!-- Stage hint -->
+        <div id="stageHint" class="absolute top-2 left-5 sm:left-8 text-[10px] font-mono opacity-60 pointer-events-none"></div>
+
+        <!-- Host Mascot + Speech Bubble (Left/Center) -->
+        <div class="relative flex items-end gap-3 pb-3 z-10 max-w-[55%]">
+          <button id="hostMascotBtn" type="button" class="cursor-pointer focus:outline-none group shrink-0" aria-label="Interact with mascot">
+            <div id="hostMascotSlot" class="mascot-float w-16 h-16 sm:w-[74px] sm:h-[74px] transition-transform group-hover:scale-105"></div>
+          </button>
+          <div id="hostBubbleSlot" class="mb-4"></div>
+        </div>
+
+        <!-- Guest Cameo Character Peeking from Bottom-Right -->
+        <div id="cameoWrap" class="cameo-wrap relative flex flex-col items-end pb-2.5 z-20 max-w-[46%]">
+          <div id="cameoBubbleSlot" class="mb-1.5"></div>
+          <button id="cameoBtn" type="button" class="group flex items-center gap-2 cursor-pointer focus:outline-none">
+            <span id="cameoHintPill" class="opacity-0 group-hover:opacity-100 transition-opacity px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold bg-gray-900 dark:bg-white text-white dark:text-gray-900 shadow-sm whitespace-nowrap"></span>
+            <div id="cameoMascotSlot" class="w-12 h-12 sm:w-14 sm:h-14 transition-transform group-hover:scale-110 group-hover:-rotate-3"></div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING "EKİP SOHBETİ" (LIVE STUDIO FEED) ==================== -->
+  <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <!-- High-Contrast Chat Drawer -->
+    <div id="chatDrawer" class="chat-drawer w-[320px] sm:w-[360px] rounded-3xl bg-[#ffffff] dark:bg-[#141824] border border-slate-200 dark:border-slate-700/80 shadow-2xl overflow-hidden flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-4 py-3.5 bg-[#f8fafc] dark:bg-[#1a2030] border-b border-slate-200 dark:border-slate-700/80 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          </span>
+          <span id="chatTitle" class="text-sm font-bold text-[#0f172a] dark:text-[#f8fafc]"></span>
+        </div>
+        <button id="closeChatBtn" type="button" aria-label="Close studio chat"
+          class="w-7 h-7 rounded-full flex items-center justify-center text-[#334155] dark:text-[#cbd5e1] bg-slate-200/70 dark:bg-slate-700/60 hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Messages List -->
+      <div id="chatMessages" class="p-4 space-y-3 max-h-[300px] overflow-y-auto bg-[#ffffff] dark:bg-[#141824] text-xs sm:text-[13px]"></div>
+
+      <!-- Drawer Footer -->
+      <div class="px-4 py-3 border-t border-slate-200 dark:border-slate-700/80 bg-[#f8fafc] dark:bg-[#1a2030] flex items-center justify-between gap-2">
+        <span id="chatFooterHint" class="text-[11px] font-mono text-[#475569] dark:text-[#94a3b8]"></span>
+        <button id="pingStudioBtn" type="button"
+          class="px-3.5 py-1.5 rounded-full bg-[#0f172a] dark:bg-[#f8fafc] text-[#ffffff] dark:text-[#0f172a] text-xs font-semibold hover:opacity-90 active:scale-95 transition-all shrink-0 shadow-sm">
+        </button>
+      </div>
+    </div>
+
+    <!-- High-Contrast Floating Pill Trigger Button -->
+    <button id="chatToggleBtn" type="button"
+      class="group flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#ffffff] dark:bg-[#141824] border border-slate-300 dark:border-slate-600 shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:scale-95 transition-all">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+      </span>
+      <span id="chatPillLabel" class="text-xs sm:text-sm font-semibold text-[#0f172a] dark:text-[#f8fafc]"></span>
+    </button>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-20 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-2xl bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastText"></span>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /* ============================================================
+       1. TRANSLATIONS (TR / EN / DE)
+       ============================================================ */
+    const UI_TEXT = {
+      tr: {
+        badge: "Bremen, Almanya · Üretmeye & Keşfetmeye Açık",
+        heroTitleHtml: `Merhaba, ben Servan.<br /><span class="bg-gradient-to-r from-emerald-500 via-blue-500 to-violet-500 bg-clip-text text-transparent">Rengarenk dijital dünyalar</span> inşa ediyorum.`,
+        heroBio: "Bremen'de yaşayan bir yazılımcı, bağımsız oyun geliştirici ve sistem mimarıyım. Gerçek hayat problemlerini çözen SaaS araçları, otonom medya/veri sistemleri ve ruhu olan oyunlar üretiyorum.",
+        heroCta: "Projeleri Keşfet",
+        contact: "İletişim",
+        projectsHeading: "Yaşayan Dijital Atölye",
+        projectsSub: "Kartların üzerine gelerek projeler arası sinyal bağlarını gör, tıkla ve karakterlerle tanış.",
+        banterLabel: "Canlı Sinyal",
+        explore: "Projeyi Aç",
+        featuresHeading: "Öne Çıkan Özellikler",
+        techHeading: "Teknoloji Yığını",
+        stageHint: "karaktere tıkla ✨",
+        goToProject: "Projeye git →",
+        viewGithub: "GitHub",
+        viewX: "X / Twitter",
+        footerSignoff: "Bremen'de özenle tasarlandı ve kodlandı.",
+        contactCopied: "GitHub & X üzerinden ulaşabilirsin: @servankaradag",
+        chatPill: "7 karakter aktif",
+        chatTitle: "Ekip Sohbeti · Canlı",
+        chatFooterHint: "Bir karaktere tıkla →",
+        pingStudio: "Sohbeti Canlandır",
+        categories: {
+          all: "Tümü",
+          saas: "SaaS & Otomasyon",
+          games: "Oyunlar",
+          ai: "Yapay Zeka & Medya"
+        }
+      },
+      en: {
+        badge: "Bremen, Germany · Building & Exploring",
+        heroTitleHtml: `Hi, I'm Servan.<br />I build <span class="bg-gradient-to-r from-emerald-500 via-blue-500 to-violet-500 bg-clip-text text-transparent">colorful digital worlds</span>.`,
+        heroBio: "I'm a developer, indie game creator, and systems architect based in Bremen. I craft practical SaaS tools, autonomous data/media pipelines, and games with soul.",
+        heroCta: "Explore Projects",
+        contact: "Contact",
+        projectsHeading: "Living Digital Studio",
+        projectsSub: "Hover any card to reveal live signal connections, click to meet the mascots inside.",
+        banterLabel: "Live Banter",
+        explore: "Open Project",
+        featuresHeading: "Key Highlights",
+        techHeading: "Tech Stack",
+        stageHint: "click the mascot ✨",
+        goToProject: "Go to project →",
+        viewGithub: "GitHub",
+        viewX: "X / Twitter",
+        footerSignoff: "Thoughtfully designed and coded in Bremen.",
+        contactCopied: "Reach out anytime via GitHub or X: @servankaradag",
+        chatPill: "7 characters active",
+        chatTitle: "Studio Feed · Live",
+        chatFooterHint: "Click any mascot →",
+        pingStudio: "Ping Studio",
+        categories: {
+          all: "All",
+          saas: "SaaS & Automation",
+          games: "Games",
+          ai: "AI & Media"
+        }
+      },
+      de: {
+        badge: "Bremen, Deutschland · Offen für Neues",
+        heroTitleHtml: `Hallo, ich bin Servan.<br />Ich erschaffe <span class="bg-gradient-to-r from-emerald-500 via-blue-500 to-violet-500 bg-clip-text text-transparent">farbenfrohe digitale Welten</span>.`,
+        heroBio: "Ich bin Softwareentwickler, Indie-Game-Creator und Systemarchitekt in Bremen. Ich baue praxisnahe SaaS-Tools, autonome Daten-/Medien-Pipelines und Spiele mit Seele.",
+        heroCta: "Projekte entdecken",
+        contact: "Kontakt",
+        projectsHeading: "Lebendiges Digital-Studio",
+        projectsSub: "Fahre über eine Karte für Signalverbindungen und klicke, um die Charaktere zu treffen.",
+        banterLabel: "Live-Signal",
+        explore: "Projekt öffnen",
+        featuresHeading: "Highlights",
+        techHeading: "Technologien",
+        stageHint: "klick den Charakter ✨",
+        goToProject: "Zum Projekt →",
+        viewGithub: "GitHub",
+        viewX: "X / Twitter",
+        footerSignoff: "Mit Sorgfalt in Bremen entworfen und programmiert.",
+        contactCopied: "Schreib mir gerne über GitHub oder X: @servankaradag",
+        chatPill: "7 Charaktere aktiv",
+        chatTitle: "Team-Chat · Live",
+        chatFooterHint: "Charakter anklicken →",
+        pingStudio: "Team anpingen",
+        categories: {
+          all: "Alle",
+          saas: "SaaS & Automatisierung",
+          games: "Spiele",
+          ai: "KI & Medien"
+        }
+      }
+    };
+
+    /* ============================================================
+       2. THE 7 PROJECTS + CONNECTIONS + CAMEO SCRIPTS
+       ============================================================ */
+    const PROJECTS = [
+      {
+        id: "wohnsnap",
+        name: "Wohnsnap",
+        category: "saas",
+        color: "#10b981",
+        tech: ["Python", "Telegram Bot", "SQLite", "Real-Time Radar"],
+        links: { github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag" },
+        pitch: {
+          tr: "Almanya kiralık ev ilanları için gerçek zamanlı radar ve anlık Telegram bildirim botu.",
+          en: "Real-time German rental apartment radar & instant Telegram alert bot.",
+          de: "Echtzeit-Wohnungsradar für Deutschland mit sofortigen Telegram-Benachrichtigungen."
+        },
+        desc: {
+          tr: "Wohnsnap, Almanya'daki yoğun kiralık daire piyasasında yeni ilanları saniyeler içinde yakalayan otonom bir radar sistemidir. SQLite tabanlı kalıcı takip ile tekrarları önler ve kriterlere uyan fırsatları anında Telegram'a gönderir.",
+          en: "Wohnsnap is an autonomous apartment-hunting radar built for Germany's fast-moving rental market. Backed by SQLite persistence to eliminate duplicates, it scores matching listings and dispatches instant Telegram alerts.",
+          de: "Wohnsnap ist ein autonomes Wohnungsradar für den schnellen deutschen Mietmarkt. Mit SQLite-Persistenz gegen Duplikate filtert es passende Angebote und sendet sofortige Telegram-Meldungen."
+        },
+        features: {
+          tr: [
+            "Saniyeler içinde yeni ilan tarama ve anlık Telegram bildirimi",
+            "SQLite ile kalıcı ilan hafızası ve akıllı filtreleme",
+            "Bremen ve Almanya geneli düşük gecikmeli 7/24 çalışma"
+          ],
+          en: [
+            "Sub-minute listing detection with instant Telegram push alerts",
+            "SQLite persistence to prevent duplicate notifications",
+            "Low-latency 24/7 operation tailored for Bremen & Germany"
+          ],
+          de: [
+            "Sekundenschnelle Inseratserkennung mit Telegram-Sofortmeldungen",
+            "SQLite-Datenbank zur Vermeidung doppelter Benachrichtigungen",
+            "Ressourcenschonender 24/7-Betrieb für Bremen & Deutschland"
+          ]
+        },
+        quote: {
+          tr: "Bremen'de yeni ilan düştü! Ping! 🏠",
+          en: "Fresh Bremen listing spotted! Ping! 🏠",
+          de: "Neue Wohnung in Bremen gefunden! Ping! 🏠"
+        },
+        cameo: {
+          guestId: "kubi",
+          guestLine: {
+            tr: "Bana uygun mavi bir oda düştü mü?",
+            en: "Any cozy blue rooms popped up for me?",
+            de: "Ist ein blaues Zimmer für mich dabei?"
+          },
+          hostReply: {
+            tr: "Bremen'de yeni ilan geldi, linki attım!",
+            en: "Fresh Bremen listing just dropped—sent the link!",
+            de: "Gerade in Bremen reingekommen, Link ist raus!"
+          }
+        }
+      },
+      {
+        id: "kubi",
+        name: "Kubi Abenteuer",
+        category: "ai",
+        color: "#3b82f6",
+        tech: ["3D Animation", "YouTube", "AI Pipeline", "DE & TR"],
+        links: { github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag" },
+        pitch: {
+          tr: "YouTube'da Almanca ve Türkçe 3D animasyonlu çocuk müzik & komedi evreni.",
+          en: "3D animated children's music & comedy universe on YouTube (DE & TR).",
+          de: "3D-animiertes Kindermusik- und Comedy-Universum auf YouTube (DE & TR)."
+        },
+        desc: {
+          tr: "Kubi Abenteuer, neşeli mavi küp karakter Kubi'nin başrolde olduğu, çocuklar için hazırlanan Almanca ve Türkçe 3D animasyon müzik ve macera serisidir. Tutarlı karakter tasarımı ve yaratıcı görsel üretim hattıyla büyür.",
+          en: "Kubi Abenteuer is a playful 3D animated children's music and comedy universe on YouTube starring Kubi, a cheerful blue cube explorer. Crafted in both German and Turkish with a consistent character pipeline.",
+          de: "Kubi Abenteuer ist ein liebevolles 3D-animiertes Kindermusik- und Comedy-Universum auf YouTube mit dem fröhlichen blauen Würfel Kubi — zweisprachig auf Deutsch und Türkisch."
+        },
+        features: {
+          tr: [
+            "Kubi'nin Maceraları & Kubi Abenteuer çift dilli YouTube serisi",
+            "Tutarlı 3D karakter tasarımı ve akıcı sahne üretimi",
+            "Neşeli, ritmik ve çocuklar için özenle kurgulanmış hikayeler"
+          ],
+          en: [
+            "Bilingual German & Turkish children's songs and comedy shorts",
+            "Consistent 3D character design and streamlined scene pipeline",
+            "Bright, joyful, and child-friendly visual storytelling"
+          ],
+          de: [
+            "Zweisprachige Kinderlieder und Abenteuer auf Deutsch & Türkisch",
+            "Konsistentes 3D-Charakterdesign und strukturierte Szenen-Pipeline",
+            "Fröhliche, kindgerechte und farbenfrohe Bildsprache"
+          ]
+        },
+        quote: {
+          tr: "La la la! Yeni şarkı yolda! 🎵",
+          en: "La la la! New song coming up! 🎵",
+          de: "La la la! Neues Lied unterwegs! 🎵"
+        },
+        cameo: {
+          guestId: "tasadefteri",
+          guestLine: {
+            tr: "Yeni bölümün render'ı %98'de, hazır mısın?",
+            en: "New episode render is at 98%, ready?",
+            de: "Render der neuen Folge bei 98%, bereit?"
+          },
+          hostReply: {
+            tr: "Harika! Şarkıyı hemen söylemeye başlıyorum!",
+            en: "Awesome! Warming up my vocals right now!",
+            de: "Super! Ich wärme schon mal meine Stimme auf!"
+          }
+        }
+      },
+      {
+        id: "trifactor",
+        name: "Tri-Factor Protocol",
+        category: "saas",
+        color: "#8b5cf6",
+        tech: ["Python", "Quant Research", "Crypto & Forex", "Macro News"],
+        links: { github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag" },
+        pitch: {
+          tr: "Kripto, forex ve makro haberler için nicel algoritmik işlem & mikro-yapı ekosistemi.",
+          en: "Quantitative algorithmic trading & market-microstructure ecosystem (Crypto, Forex, Macro).",
+          de: "Quantitatives Trading- & Markt-Mikrostruktur-Ökosystem (Krypto, Forex, Makro)."
+        },
+        desc: {
+          tr: "Tri-Factor Protocol; likidite, piyasa mikro-yapısı ve makro haber sinyallerini birleştiren çok faktörlü bir algoritmik araştırma ve işlem altyapısıdır. Disiplinli risk yönetimi ve backtest odaklı mimariye sahiptir.",
+          en: "Tri-Factor Protocol is a multi-factor quantitative research and algorithmic trading ecosystem combining liquidity, market microstructure, and macro news signals across crypto and forex.",
+          de: "Das Tri-Factor Protocol vereint Liquidität, Markt-Mikrostruktur und Makro-News-Signale zu einem quantitativen Forschungs- und Handelssystem für Krypto und Forex."
+        },
+        features: {
+          tr: [
+            "Üç faktörlü sinyal füzyonu: likidite, yapı ve makro haberler",
+            "Kripto ve Forex pariteleri için modüler backtest motoru",
+            "Otomatik risk/hedge kontrolü ve canlı telemetri"
+          ],
+          en: [
+            "Tri-factor signal fusion: liquidity, structure, and macro news",
+            "Modular backtesting engine for crypto and forex pairs",
+            "Automated risk controls and real-time telemetry"
+          ],
+          de: [
+            "Drei-Faktoren-Signalfusion: Liquidität, Struktur und Makro-News",
+            "Modulare Backtesting-Engine für Krypto und Forex",
+            "Automatisiertes Risikomanagement und Live-Telemetrie"
+          ]
+        },
+        quote: {
+          tr: "Alpha sinyali kilitlendi ⚡",
+          en: "Alpha signal locked in ⚡",
+          de: "Alpha-Signal erfasst ⚡"
+        },
+        cameo: {
+          guestId: "valoria",
+          guestLine: {
+            tr: "İpek Yolu'nda baharat fiyatları tavan yaptı!",
+            en: "Spice prices on the Silk Road just spiked!",
+            de: "Die Gewürzpreise auf der Seidenstraße explodieren!"
+          },
+          hostReply: {
+            tr: "Arbitraj fırsatı mı? Hemen tarıyorum!",
+            en: "Arbitrage opportunity? Scanning the orderbook!",
+            de: "Arbitrage-Chance? Ich scanne sofort die Märkte!"
+          }
+        }
+      },
+      {
+        id: "gumgumok",
+        name: "GumGumok",
+        category: "saas",
+        color: "#f97316",
+        tech: ["SaaS Platform", "Automation", "TypeScript", "Workflows"],
+        links: { github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag" },
+        pitch: {
+          tr: "Modern iş akışları için tasarlanmış hızlı, modüler SaaS otomasyon platformu.",
+          en: "Modern SaaS automation & workflow platform built for effortless flow.",
+          de: "Moderne SaaS-Automatisierungs- und Workflow-Plattform."
+        },
+        desc: {
+          tr: "GumGumok, tekrarlayan dijital süreçleri sadeleştiren ve akıcı bir deneyime dönüştüren modern bir SaaS otomasyon platformudur. Hızlı arayüzü ve temiz mimarisiyle ekiplere zaman kazandırır.",
+          en: "GumGumok is a modern SaaS automation and workflow platform crafted to turn complex digital processes into effortless, snappy routines with clean modular architecture.",
+          de: "GumGumok ist eine moderne SaaS-Automatisierungsplattform, die komplexe digitale Abläufe in schnelle, mühelose Workflows mit sauberer Architektur verwandelt."
+        },
+        features: {
+          tr: [
+            "Sürtünmesiz, hızlı ve sezgisel modern web arayüzü",
+            "Tekrarlayan görevleri bağlayan akıllı otomasyon blokları",
+            "Ölçeklenebilir ve modüler SaaS altyapısı"
+          ],
+          en: [
+            "Frictionless, snappy, and intuitive modern web interface",
+            "Smart automation blocks connecting repetitive tasks",
+            "Scalable and cleanly structured SaaS foundation"
+          ],
+          de: [
+            "Reibungslose, schnelle und intuitive moderne Web-Oberfläche",
+            "Smarte Automatisierungsbausteine für wiederkehrende Aufgaben",
+            "Skalierbare und sauber strukturierte SaaS-Architektur"
+          ]
+        },
+        quote: {
+          tr: "Tüm akışlar otomasyonda, rahat ol! ⚙️",
+          en: "All workflows automated, sit back! ⚙️",
+          de: "Alle Workflows laufen automatisch! ⚙️"
+        },
+        cameo: {
+          guestId: "sortnscape",
+          guestLine: {
+            tr: "Biri şu dağınıklığı toplamama yardım etsin!",
+            en: "Someone help me sort out this mess!",
+            de: "Hilft mir jemand beim Aufräumen?"
+          },
+          hostReply: {
+            tr: "Sistemi otomasyona bağladım, tertemiz!",
+            en: "Hooked it into an automation—spotless!",
+            de: "Schon automatisiert — alles blitzblank!"
+          }
+        }
+      },
+      {
+        id: "valoria",
+        name: "Caravans of Valoria",
+        category: "games",
+        color: "#eab308",
+        tech: ["Godot 4", "GDScript", "28 Lanterns", "Strategy"],
+        links: { github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag" },
+        pitch: {
+          tr: "14. yüzyıl İpek Yolu ve Doğu Akdeniz'de geçen ortaçağ tüccar strateji oyunu.",
+          en: "14th-century Silk Road & Eastern Mediterranean medieval merchant strategy game.",
+          de: "Mittelalterliches Händler-Strategiespiel auf der Seidenstraße des 14. Jahrhunderts."
+        },
+        desc: {
+          tr: "28 Lanterns çatısı altında Godot 4 ile geliştirilen Caravans of Valoria, oyuncuyu 14. yüzyılın ticaret yollarına götürür. Kervan rotalarını yönetin, dinamik pazar ekonomisini okuyun ve şehir devletleriyle diplomasi yürütün.",
+          en: "Built in Godot 4 under 28 Lanterns, Caravans of Valoria places you on the 14th-century Silk Road and Eastern Mediterranean. Manage caravan routes, dynamic markets, and medieval diplomacy.",
+          de: "Entwickelt mit Godot 4 unter 28 Lanterns führt Caravans of Valoria auf die Handelsrouten des 14. Jahrhunderts. Leite Karawanen, dynamische Märkte und Diplomatie."
+        },
+        features: {
+          tr: [
+            "Dinamik arz-talep ekonomisi ve tarihi İpek Yolu rotaları",
+            "Kervan yönetimi, riskli yolculuklar ve politik entrika",
+            "Godot 4 ile geliştirilmiş atmosferik dünya haritası"
+          ],
+          en: [
+            "Dynamic supply-and-demand economy across Silk Road routes",
+            "Caravan management, perilous journeys, and political intrigue",
+            "Atmospheric world map and UI crafted in Godot 4"
+          ],
+          de: [
+            "Dynamische Angebots- und Nachfragewirtschaft entlang der Seidenstraße",
+            "Karawanen-Management, gefährliche Reisen und politische Intrigen",
+            "Atmosphärische Weltkarte entwickelt in Godot 4"
+          ]
+        },
+        quote: {
+          tr: "Fenerler yandı, kervan yola çıktı! 🏮",
+          en: "Lanterns lit, the caravan departs! 🏮",
+          de: "Laternen an, die Karawane zieht los! 🏮"
+        },
+        cameo: {
+          guestId: "trifactor",
+          guestLine: {
+            tr: "Doğu Akdeniz'de baharat arbitrajı görüyorum!",
+            en: "Detecting a spice arbitrage in the Levant!",
+            de: "Ich sehe eine Gewürz-Arbitrage im Mittelmeer!"
+          },
+          hostReply: {
+            tr: "Kervanı hemen o limana yönlendirdim!",
+            en: "Rerouting the caravan to that port now!",
+            de: "Karawane wird sofort umgeleitet!"
+          }
+        }
+      },
+      {
+        id: "tasadefteri",
+        name: "Tasa Defteri Engine",
+        category: "ai",
+        color: "#f43f5e",
+        tech: ["Node.js", "Whisper", "Playwright", "FFmpeg"],
+        links: { github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag" },
+        pitch: {
+          tr: "Whisper ses hizalama ve canlı infografiklerle otonom belgesel video üretim motoru.",
+          en: "Automated documentary video engine with Whisper alignment & living-canvas infographics.",
+          de: "Automatisierte Dokumentar-Video-Engine mit Whisper-Sync & Living-Canvas-Infografiken."
+        },
+        desc: {
+          tr: "Tasa Defteri Engine, ses ve metinden başlayarak kelime bazlı senkronize altyazılar, canlı HTML/Canvas infografikleri ve sinematik kurgu üreten uçtan uca bir belgesel video otomasyon motorudur.",
+          en: "Tasa Defteri Engine is an end-to-end automated documentary video pipeline transforming scripts and audio into word-synced living-canvas infographics and edits via Node.js, Whisper, Playwright, and FFmpeg.",
+          de: "Die Tasa Defteri Engine verwandelt Skripte und Audio mithilfe von Node.js, Whisper, Playwright und FFmpeg automatisch in wortgenaue Living-Canvas-Infografiken und Dokumentarschnitte."
+        },
+        features: {
+          tr: [
+            "Whisper ile kelime düzeyinde zaman damgalı ses hizalama",
+            "Playwright üzerinden canlı animasyonlu Canvas sahne yakalama",
+            "FFmpeg ile otomatik kurgu, miksaj ve yüksek kaliteli render"
+          ],
+          en: [
+            "Word-level audio timestamping and alignment via Whisper",
+            "Headless living-canvas infographic rendering with Playwright",
+            "Automated FFmpeg compositing, mixing, and mastering"
+          ],
+          de: [
+            "Wortgenaue Audio-Synchronisation mit Whisper",
+            "Headless Living-Canvas-Infografik-Rendering mit Playwright",
+            "Automatisches FFmpeg-Compositing und Mastering"
+          ]
+        },
+        quote: {
+          tr: "Motor! Sahne 60fps render ediliyor 🎬",
+          en: "Action! Rendering frame at 60fps 🎬",
+          de: "Klappe! Szene rendert mit 60fps 🎬"
+        },
+        cameo: {
+          guestId: "wohnsnap",
+          guestLine: {
+            tr: "Bremen kira grafiğini infografik yapalım mı?",
+            en: "Want to turn Bremen rent stats into an infographic?",
+            de: "Sollen wir Bremer Mietdaten als Infografik bauen?"
+          },
+          hostReply: {
+            tr: "Veriyi gönder, canlı tuval hemen çizsin!",
+            en: "Send the JSON—living canvas is ready!",
+            de: "Schick die Daten, Living Canvas ist bereit!"
+          }
+        }
+      },
+      {
+        id: "sortnscape",
+        name: "Sort 'n' Scape",
+        category: "games",
+        color: "#06b6d4",
+        tech: ["Mobile Game", "Hybrid-Casual", "Google Play", "itch.io"],
+        links: { github: "https://github.com/servankaradag", x: "https://x.com/ServanKaradag" },
+        pitch: {
+          tr: "Google Play ve itch.io'da yayınlanan hibrit-casual bulmaca ve sanal evcil hayvan oyunu.",
+          en: "Hybrid-casual puzzle & virtual pet game published on Google Play & itch.io.",
+          de: "Hybrid-Casual-Puzzle- & virtuelles Haustierspiel auf Google Play & itch.io."
+        },
+        desc: {
+          tr: "Sort 'n' Scape, rahatlatıcı sıralama bulmacalarını sevimli bir sanal evcil hayvan ve yaşam alanı geliştirme döngüsüyle birleştirir. Hem Google Play hem de itch.io üzerinde oyuncularla buluşan keyifli bir mobil oyundur.",
+          en: "Sort 'n' Scape blends satisfying sorting puzzles with a cozy virtual pet and habitat progression loop. Published on Google Play and itch.io for relaxing, rewarding play sessions.",
+          de: "Sort 'n' Scape verbindet entspannende Sortier-Puzzles mit einem gemütlichen virtuellen Haustier- und Dekorationssystem auf Google Play und itch.io."
+        },
+        features: {
+          tr: [
+            "Rahatlatıcı sıralama bulmacaları ve akıcı seviye tasarımı",
+            "Sevimli sanal evcil hayvan bakımı ve oda özelleştirme",
+            "Google Play ve itch.io'da yayınlanmış eksiksiz oyun"
+          ],
+          en: [
+            "Satisfying sorting puzzle mechanics with smooth progression",
+            "Charming virtual pet care and cozy room customization",
+            "Shipped and live on both Google Play and itch.io"
+          ],
+          de: [
+            "Befriedigende Sortier-Mechaniken mit sanfter Lernkurve",
+            "Liebevolle Haustierpflege und Raumgestaltung",
+            "Veröffentlicht auf Google Play und itch.io"
+          ]
+        },
+        quote: {
+          tr: "Zıp zıp! Tüm taşlar sıralandı! 💎",
+          en: "Boing! All gems neatly sorted! 💎",
+          de: "Hüpf! Alle Edelsteine sortiert! 💎"
+        },
+        cameo: {
+          guestId: "gumgumok",
+          guestLine: {
+            tr: "Sıralama işini otomasyona bağlayalım mı?",
+            en: "Want me to automate that sorting queue?",
+            de: "Soll ich das Sortieren für dich automatisieren?"
+          },
+          hostReply: {
+            tr: "Dur, en eğlenceli kısmını ben yapayım!",
+            en: "Hold on, let me keep the fun part!",
+            de: "Warte, den lustigen Teil behalte ich!"
+          }
+        }
+      }
+    ];
+
+    /* Ecosystem Connections (for Signal Lines) */
+    const CONNECTIONS = [
+      ["wohnsnap", "kubi"],
+      ["valoria", "trifactor"],
+      ["kubi", "tasadefteri"],
+      ["sortnscape", "gumgumok"],
+      ["trifactor", "gumgumok"],
+      ["wohnsnap", "tasadefteri"]
+    ];
+
+    /* Live Banter Dialogues (Cycles every 7 seconds) */
+    const BANTER_PAIRS = [
+      {
+        from: "valoria",
+        to: "trifactor",
+        tr: ["Baharat fiyatları tavan yaptı.", "Arbitraj fırsatı mı? Sinyali yakaladım."],
+        en: ["Spice prices just hit an all-time high.", "Arbitrage opportunity? Signal locked."],
+        de: ["Die Gewürzpreise schießen durch die Decke.", "Arbitrage-Chance? Signal erfasst."]
+      },
+      {
+        from: "kubi",
+        to: "tasadefteri",
+        tr: ["Yeni bölümün kurgusu bitti mi?", "Render %98'de, 2 saniyeye yayındayız."],
+        en: ["Is the new episode edit ready yet?", "Render at 98%—live in 2 seconds."],
+        de: ["Ist der Schnitt der neuen Folge fertig?", "Render bei 98% — in 2 Sekunden live."]
+      },
+      {
+        from: "sortnscape",
+        to: "gumgumok",
+        tr: ["Biri dağınıklığı toplasın!", "Sistemi otomasyona bağladım, rahat ol."],
+        en: ["Someone help sort this chaos!", "Hooked it into a workflow—relax."],
+        de: ["Hilfe, hier muss sortiert werden!", "Schon automatisiert — lehn dich zurück."]
+      },
+      {
+        from: "wohnsnap",
+        to: "kubi",
+        tr: ["Bremen'de balkonu mavi daire düştü!", "Tam bana göre, hemen taşınalım!"],
+        en: ["Blue-balcony flat just popped up in Bremen!", "Made for me—let's move in!"],
+        de: ["Wohnung mit blauem Balkon in Bremen!", "Perfekt für mich — ziehen wir ein!"]
+      },
+      {
+        from: "trifactor",
+        to: "gumgumok",
+        tr: ["Gece 03:00 deploy'u sorunsuz geçti mi?", "Sıfır hata, tüm akışlar yemyeşil."],
+        en: ["Did the 3 AM deploy pass cleanly?", "Zero errors, all pipelines green."],
+        de: ["Lief das 3-Uhr-Deploy sauber durch?", "Null Fehler, alle Pipelines grün."]
+      },
+      {
+        from: "wohnsnap",
+        to: "tasadefteri",
+        tr: ["Bugün 42 yeni ilan yakaladım.", "Harika, bunu hemen infografik yapıyorum."],
+        en: ["Caught 42 fresh listings today.", "Nice—turning that into a living chart."],
+        de: ["Heute 42 neue Inserate abgefangen.", "Super, ich mache eine Infografik daraus."]
+      }
+    ];
+
+    /* Studio Feed Group Chat Scripts */
+    const STUDIO_FEED = [
+      { id: "wohnsnap", tr: "Bremen Mitte'de yeni ilan düştü, Telegram'a 0.4 saniyede ilettim.", en: "New listing in Bremen Mitte—pushed to Telegram in 0.4s.", de: "Neues Inserat in Bremen Mitte — in 0,4s an Telegram gesendet." },
+      { id: "kubi", tr: "Benim yeni şarkının nakaratı herkesin diline dolanacak 🎵", en: "Wait till you hear the chorus of my new song 🎵", de: "Wartet ab, bis ihr den Refrain meines neuen Songs hört 🎵" },
+      { id: "tasadefteri", tr: "Whisper zaman damgaları %100 oturdu, FFmpeg finali alıyor.", en: "Whisper timestamps aligned 100%, FFmpeg mastering now.", de: "Whisper-Zeitstempel sitzen zu 100%, FFmpeg mastert gerade." },
+      { id: "valoria", tr: "Venedik'ten yola çıkan kervan fırtınayı atlattı, baharatlar sağlam.", en: "Caravan out of Venice survived the storm—spices are safe.", de: "Karawane aus Venedig hat den Sturm überstanden — Gewürze sicher." },
+      { id: "trifactor", tr: "Makro haber akışında volatilite artıyor, hedge kalkanı aktif.", en: "Macro volatility rising—hedge shield engaged.", de: "Makro-Volatilität steigt — Hedge-Schutzschild aktiv." },
+      { id: "gumgumok", tr: "Kimsenin manuel iş yapmasına izin vermiyorum, her şey tek tık.", en: "No manual chores on my watch—everything is one-click.", de: "Keine Handarbeit unter meiner Aufsicht — alles mit einem Klick." },
+      { id: "sortnscape", tr: "Renkli taşları dizdim, şimdi biraz kestirme zamanı 💎", en: "Sorted all the colorful gems, time for a cozy nap 💎", de: "Alle bunten Edelsteine sortiert, Zeit für ein Nickerchen 💎" },
+      { id: "kubi", tr: "@Tasa Defteri sahneme biraz daha parlak mavi ekleyebilir miyiz?", en: "@Tasa Defteri can we add extra glossy blue to my scene?", de: "@Tasa Defteri können wir meiner Szene noch mehr Glanzblau geben?" },
+      { id: "wohnsnap", tr: "Gece nöbeti bende, siz uyuyun ben ilanları tararım.", en: "I've got the night shift—sleep tight, I'll watch the radar.", de: "Ich übernehme die Nachtschicht — schlaft gut, das Radar läuft." }
+    ];
+
+    /* ============================================================
+       3. MODERN SOFT-3D SVG MASCOTS (GRADIENTS, SPECULAR, TRACKING EYES)
+       ============================================================ */
+    function getMascotSVG(projectId, uid) {
+      const p = uid || projectId;
+      switch (projectId) {
+        case "wohnsnap":
+          return `
+            <svg viewBox="0 0 80 80" class="w-full h-full overflow-visible" fill="none">
+              <defs>
+                <radialGradient id="wsBody-${p}" cx="35%" cy="28%" r="70%">
+                  <stop offset="0%" stop-color="#34d399"/>
+                  <stop offset="100%" stop-color="#059669"/>
+                </radialGradient>
+                <linearGradient id="wsRoof-${p}" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#6ee7b7"/>
+                  <stop offset="100%" stop-color="#047857"/>
+                </linearGradient>
+                <filter id="wsSh-${p}" x="-20%" y="-20%" width="140%" height="150%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#10b981" flood-opacity="0.28"/>
+                </filter>
+              </defs>
+              <!-- Pulsing Radar Rings -->
+              <circle class="svg-radar-ring" cx="40" cy="12" r="7" stroke="#10b981" stroke-width="2" opacity="0.7"/>
+              <line x1="40" y1="22" x2="40" y2="12" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="40" cy="12" r="3.5" fill="#6ee7b7"/>
+              <!-- Soft-3D House Body -->
+              <g filter="url(#wsSh-${p})">
+                <path d="M16 37L40 19L64 37V61C64 64.3 61.3 67 58 67H22C18.7 67 16 64.3 16 61V37Z" fill="url(#wsBody-${p})"/>
+                <path d="M11 38L40 16L69 38" stroke="url(#wsRoof-${p})" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Glossy Specular -->
+                <ellipse cx="29" cy="36" rx="7" ry="3" transform="rotate(-22 29 36)" fill="#ffffff" opacity="0.28"/>
+              </g>
+              <!-- Expressive Tracking Eyes -->
+              <g class="mascot-eye-group">
+                <circle cx="31" cy="47" r="5.2" fill="#ffffff"/>
+                <circle class="mascot-pupil" data-cx="31" data-cy="47" cx="31" cy="47" r="2.5" fill="#064e3b"/>
+                <circle cx="32.3" cy="45.6" r="1" fill="#ffffff"/>
+                <circle cx="49" cy="47" r="5.2" fill="#ffffff"/>
+                <circle class="mascot-pupil" data-cx="49" data-cy="47" cx="49" cy="47" r="2.5" fill="#064e3b"/>
+                <circle cx="50.3" cy="45.6" r="1" fill="#ffffff"/>
+              </g>
+              <path d="M36 56C38.2 58.2 41.8 58.2 44 56" stroke="#ecfdf5" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>`;
+
+        case "kubi":
+          return `
+            <svg viewBox="0 0 80 80" class="w-full h-full overflow-visible" fill="none">
+              <defs>
+                <radialGradient id="kbFront-${p}" cx="30%" cy="25%" r="75%">
+                  <stop offset="0%" stop-color="#60a5fa"/>
+                  <stop offset="100%" stop-color="#2563eb"/>
+                </radialGradient>
+                <linearGradient id="kbTop-${p}" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#93c5fd"/>
+                  <stop offset="100%" stop-color="#3b82f6"/>
+                </linearGradient>
+                <filter id="kbSh-${p}" x="-20%" y="-20%" width="140%" height="150%">
+                  <feDropShadow dx="0" dy="7" stdDeviation="4.5" flood-color="#3b82f6" flood-opacity="0.32"/>
+                </filter>
+              </defs>
+              <g filter="url(#kbSh-${p})">
+                <!-- 3D Rounded Cube -->
+                <path d="M22 15H54L64 25V57L54 67H22L14 59V23L22 15Z" fill="#1d4ed8"/>
+                <path d="M22 15H54L63 24H31L22 15Z" fill="url(#kbTop-${p})"/>
+                <rect x="14" y="23" width="44" height="44" rx="13" fill="url(#kbFront-${p})"/>
+                <!-- Glossy Specular Highlight -->
+                <ellipse cx="26" cy="31" rx="8" ry="3.5" transform="rotate(-18 26 31)" fill="#ffffff" opacity="0.35"/>
+              </g>
+              <!-- Rosy Cheeks -->
+              <ellipse cx="22" cy="51" rx="4" ry="2.2" fill="#f472b6" opacity="0.65"/>
+              <ellipse cx="50" cy="51" rx="4" ry="2.2" fill="#f472b6" opacity="0.65"/>
+              <!-- Bouncy Tracking Eyes -->
+              <g class="mascot-eye-group">
+                <circle cx="28" cy="43" r="6" fill="#ffffff"/>
+                <circle class="mascot-pupil" data-cx="28" data-cy="43" cx="28" cy="43" r="3" fill="#1e3a8a"/>
+                <circle cx="29.5" cy="41.4" r="1.2" fill="#ffffff"/>
+                <circle cx="44" cy="43" r="6" fill="#ffffff"/>
+                <circle class="mascot-pupil" data-cx="44" data-cy="43" cx="44" cy="43" r="3" fill="#1e3a8a"/>
+                <circle cx="45.5" cy="41.4" r="1.2" fill="#ffffff"/>
+              </g>
+              <path d="M32 53C34.5 56 37.5 56 40 53" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>`;
+
+        case "trifactor":
+          return `
+            <svg viewBox="0 0 80 80" class="w-full h-full overflow-visible" fill="none">
+              <defs>
+                <radialGradient id="tfCore-${p}" cx="35%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#c4b5fd"/>
+                  <stop offset="55%" stop-color="#8b5cf6"/>
+                  <stop offset="100%" stop-color="#5b21b6"/>
+                </radialGradient>
+                <filter id="tfSh-${p}" x="-20%" y="-20%" width="140%" height="150%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#8b5cf6" flood-opacity="0.38"/>
+                </filter>
+              </defs>
+              <!-- Orbiting Data Ring -->
+              <g class="svg-orbit">
+                <ellipse cx="40" cy="40" rx="31" ry="12" transform="rotate(-24 40 40)" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 5" opacity="0.75"/>
+                <circle cx="67" cy="28" r="3" fill="#38bdf8"/>
+              </g>
+              <!-- Holographic Diamond Core -->
+              <g filter="url(#tfSh-${p})">
+                <path d="M40 12L64 40L40 68L16 40L40 12Z" fill="url(#tfCore-${p})"/>
+                <path d="M40 12L52 40L40 68" fill="#ffffff" opacity="0.12"/>
+              </g>
+              <!-- Sharp Tracking Eyes -->
+              <g class="mascot-eye-group">
+                <rect x="26" y="34" width="28" height="12" rx="6" fill="#1e1b4b"/>
+                <circle class="mascot-pupil" data-cx="34" data-cy="40" cx="34" cy="40" r="3.2" fill="#38bdf8"/>
+                <circle class="mascot-pupil" data-cx="46" data-cy="40" cx="46" cy="40" r="3.2" fill="#38bdf8"/>
+              </g>
+            </svg>`;
+
+        case "gumgumok":
+          return `
+            <svg viewBox="0 0 80 80" class="w-full h-full overflow-visible" fill="none">
+              <defs>
+                <radialGradient id="ggBody-${p}" cx="32%" cy="25%" r="72%">
+                  <stop offset="0%" stop-color="#fdba74"/>
+                  <stop offset="50%" stop-color="#f97316"/>
+                  <stop offset="100%" stop-color="#c2410c"/>
+                </radialGradient>
+                <filter id="ggSh-${p}" x="-20%" y="-20%" width="140%" height="150%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#f97316" flood-opacity="0.32"/>
+                </filter>
+              </defs>
+              <!-- Cute Antennae -->
+              <line x1="30" y1="22" x2="25" y2="12" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="25" cy="11" r="3.5" fill="#fb923c"/>
+              <line x1="50" y1="22" x2="55" y2="12" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="55" cy="11" r="3.5" fill="#fb923c"/>
+              <!-- Soft-3D Capsule Bot -->
+              <g filter="url(#ggSh-${p})">
+                <rect x="16" y="20" width="48" height="46" rx="22" fill="url(#ggBody-${p})"/>
+                <ellipse cx="30" cy="28" rx="9" ry="3.5" transform="rotate(-14 30 28)" fill="#ffffff" opacity="0.34"/>
+              </g>
+              <!-- Glowing Visor -->
+              <rect x="23" y="34" width="34" height="16" rx="8" fill="#271207"/>
+              <g class="mascot-eye-group">
+                <circle class="mascot-pupil" data-cx="33" data-cy="42" cx="33" cy="42" r="3.4" fill="#fde047"/>
+                <circle class="mascot-pupil" data-cx="47" data-cy="42" cx="47" cy="42" r="3.4" fill="#fde047"/>
+              </g>
+              <path d="M36 55C38.2 57.2 41.8 57.2 44 55" stroke="#fff7ed" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>`;
+
+        case "valoria":
+          return `
+            <svg viewBox="0 0 80 80" class="w-full h-full overflow-visible" fill="none">
+              <defs>
+                <radialGradient id="vlHood-${p}" cx="35%" cy="25%" r="72%">
+                  <stop offset="0%" stop-color="#fde047"/>
+                  <stop offset="55%" stop-color="#eab308"/>
+                  <stop offset="100%" stop-color="#a16207"/>
+                </radialGradient>
+                <radialGradient id="vlGlow-${p}" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fef08a"/>
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="vlSh-${p}" x="-20%" y="-20%" width="140%" height="150%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#eab308" flood-opacity="0.32"/>
+                </filter>
+              </defs>
+              <!-- Hooded Caravan Spirit -->
+              <g filter="url(#vlSh-${p})">
+                <path d="M40 13C24 13 17 27 17 44C17 57 22 66 28 66H52C58 66 63 57 63 44C63 27 56 13 40 13Z" fill="url(#vlHood-${p})"/>
+                <!-- Inner Shadow Face -->
+                <ellipse cx="40" cy="39" rx="14" ry="13" fill="#422006"/>
+                <ellipse cx="29" cy="24" rx="6" ry="2.8" transform="rotate(-25 29 24)" fill="#ffffff" opacity="0.32"/>
+              </g>
+              <!-- Glowing Eyes -->
+              <g class="mascot-eye-group">
+                <circle class="mascot-pupil" data-cx="34.5" data-cy="39" cx="34.5" cy="39" r="3" fill="#fde047"/>
+                <circle class="mascot-pupil" data-cx="45.5" data-cy="39" cx="45.5" cy="39" r="3" fill="#fde047"/>
+              </g>
+              <!-- Warm Golden Lantern -->
+              <circle cx="62" cy="52" r="12" fill="url(#vlGlow-${p})"/>
+              <rect x="57" y="45" width="10" height="13" rx="3" fill="#fef08a" stroke="#b45309" stroke-width="2"/>
+              <line x1="62" y1="41" x2="62" y2="45" stroke="#b45309" stroke-width="2"/>
+            </svg>`;
+
+        case "tasadefteri":
+          return `
+            <svg viewBox="0 0 80 80" class="w-full h-full overflow-visible" fill="none">
+              <defs>
+                <radialGradient id="tdBody-${p}" cx="30%" cy="25%" r="75%">
+                  <stop offset="0%" stop-color="#fb7185"/>
+                  <stop offset="100%" stop-color="#e11d48"/>
+                </radialGradient>
+                <filter id="tdSh-${p}" x="-20%" y="-20%" width="140%" height="150%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#f43f5e" flood-opacity="0.32"/>
+                </filter>
+              </defs>
+              <!-- Floating Play Icon -->
+              <g transform="translate(54, 10)">
+                <circle cx="9" cy="9" r="9" fill="#fda4af" opacity="0.35"/>
+                <path d="M7 5.5L13 9L7 12.5V5.5Z" fill="#f43f5e"/>
+              </g>
+              <!-- Soft-3D Clapperboard / Notebook -->
+              <g filter="url(#tdSh-${p})">
+                <rect x="14" y="24" width="52" height="42" rx="11" fill="url(#tdBody-${p})"/>
+                <!-- Top Clapper Strip -->
+                <path d="M14 28C14 22.5 18.5 18 24 18H56C61.5 18 66 22.5 66 28V31H14V28Z" fill="#9f1239"/>
+                <path d="M24 18L19 31M36 18L31 31M48 18L43 31M60 18L55 31" stroke="#ffe4e6" stroke-width="2.5" opacity="0.8"/>
+                <ellipse cx="26" cy="37" rx="7" ry="2.5" fill="#ffffff" opacity="0.25"/>
+              </g>
+              <!-- Glowing Eyes -->
+              <g class="mascot-eye-group">
+                <circle cx="31" cy="48" r="5.2" fill="#ffffff"/>
+                <circle class="mascot-pupil" data-cx="31" data-cy="48" cx="31" cy="48" r="2.6" fill="#881337"/>
+                <circle cx="32.2" cy="46.6" r="1" fill="#ffffff"/>
+                <circle cx="49" cy="48" r="5.2" fill="#ffffff"/>
+                <circle class="mascot-pupil" data-cx="49" data-cy="48" cx="49" cy="48" r="2.6" fill="#881337"/>
+                <circle cx="50.2" cy="46.6" r="1" fill="#ffffff"/>
+              </g>
+              <path d="M36 57C38.2 59.2 41.8 59.2 44 57" stroke="#ffe4e6" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>`;
+
+        case "sortnscape":
+        default:
+          return `
+            <svg viewBox="0 0 80 80" class="w-full h-full overflow-visible" fill="none">
+              <defs>
+                <radialGradient id="ssBody-${p}" cx="32%" cy="25%" r="72%">
+                  <stop offset="0%" stop-color="#67e8f9"/>
+                  <stop offset="55%" stop-color="#06b6d4"/>
+                  <stop offset="100%" stop-color="#0e7490"/>
+                </radialGradient>
+                <filter id="ssSh-${p}" x="-20%" y="-20%" width="140%" height="150%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#06b6d4" flood-opacity="0.32"/>
+                </filter>
+              </defs>
+              <!-- Floating Colorful Gems -->
+              <polygon points="16,14 21,19 16,24 11,19" fill="#fbbf24"/>
+              <polygon points="64,16 69,21 64,26 59,21" fill="#f472b6"/>
+              <!-- Cute Ears + Soft-3D Pet Blob -->
+              <g filter="url(#ssSh-${p})">
+                <circle cx="24" cy="24" r="8" fill="#0891b2"/>
+                <circle cx="56" cy="24" r="8" fill="#0891b2"/>
+                <rect x="16" y="23" width="48" height="43" rx="20" fill="url(#ssBody-${p})"/>
+                <ellipse cx="30" cy="31" rx="8" ry="3.2" transform="rotate(-15 30 31)" fill="#ffffff" opacity="0.36"/>
+              </g>
+              <!-- Expressive Tracking Eyes -->
+              <g class="mascot-eye-group">
+                <circle cx="31" cy="44" r="5.5" fill="#ffffff"/>
+                <circle class="mascot-pupil" data-cx="31" data-cy="44" cx="31" cy="44" r="2.7" fill="#164e63"/>
+                <circle cx="32.4" cy="42.5" r="1.1" fill="#ffffff"/>
+                <circle cx="49" cy="44" r="5.5" fill="#ffffff"/>
+                <circle class="mascot-pupil" data-cx="49" data-cy="44" cx="49" cy="44" r="2.7" fill="#164e63"/>
+                <circle cx="50.4" cy="42.5" r="1.1" fill="#ffffff"/>
+              </g>
+              <path d="M36.5 53C38.5 55.2 41.5 55.2 43.5 53" stroke="#ecfeff" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`;
+      }
+    }
+
+    /* ============================================================
+       4. APPLICATION STATE
+       ============================================================ */
+    let currentLang = "tr";
+    let currentFilter = "all";
+    let activeProjectId = null;
+    let hoveredProjectId = null;
+    let banterIndex = 0;
+    let banterTimer = null;
+    let cameoTimer = null;
+    let cameoReplyTimer = null;
+    let chatOpen = false;
+    let chatIndex = 0;
+    let chatTimer = null;
+    let toastTimer = null;
+
+    const htmlEl = document.documentElement;
+    const projectGrid = document.getElementById("projectGrid");
+    const signalSvg = document.getElementById("signalSvg");
+    const filterBar = document.getElementById("filterBar");
+    const projectModal = document.getElementById("projectModal");
+    const chatDrawer = document.getElementById("chatDrawer");
+    const chatMessages = document.getElementById("chatMessages");
+
+    /* ============================================================
+       5. THEME HANDLING (Light / Dark)
+       ============================================================ */
+    function initTheme() {
+      const saved = localStorage.getItem("servan-theme");
+      if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        htmlEl.classList.add("dark");
+      } else {
+        htmlEl.classList.remove("dark");
+      }
+    }
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      htmlEl.classList.toggle("dark");
+      localStorage.setItem("servan-theme", htmlEl.classList.contains("dark") ? "dark" : "light");
+    });
+
+    /* ============================================================
+       6. LANGUAGE SWITCHING
+       ============================================================ */
+    function setLanguage(lang) {
+      currentLang = lang;
+      htmlEl.lang = lang;
+      localStorage.setItem("servan-lang", lang);
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const isActive = btn.dataset.lang === lang;
+        btn.className = isActive
+          ? "lang-btn px-2.5 py-1 rounded-full transition-all bg-white dark:bg-white/15 text-gray-900 dark:text-white shadow-sm font-semibold"
+          : "lang-btn px-2.5 py-1 rounded-full transition-all text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white";
+      });
+
+      const t = UI_TEXT[lang];
+      document.getElementById("heroBadge").textContent = t.badge;
+      document.getElementById("heroTitle").innerHTML = t.heroTitleHtml;
+      document.getElementById("heroBio").textContent = t.heroBio;
+      document.getElementById("heroCta").querySelector("span").textContent = t.heroCta;
+      document.getElementById("contactBtnLabel").textContent = t.contact;
+      document.getElementById("projectsHeading").textContent = t.projectsHeading;
+      document.getElementById("projectsSub").textContent = t.projectsSub;
+      document.getElementById("banterLabel").textContent = t.banterLabel;
+      document.getElementById("footerSignoff").textContent = t.footerSignoff;
+      document.getElementById("modalFeaturesHeading").textContent = t.featuresHeading;
+      document.getElementById("modalTechHeading").textContent = t.techHeading;
+      document.getElementById("stageHint").textContent = t.stageHint;
+      document.getElementById("cameoHintPill").textContent = t.goToProject;
+      document.getElementById("chatPillLabel").textContent = t.chatPill;
+      document.getElementById("chatTitle").textContent = t.chatTitle;
+      document.getElementById("chatFooterHint").textContent = t.chatFooterHint;
+      document.getElementById("pingStudioBtn").textContent = t.pingStudio;
+
+      renderFilters();
+      renderProjects();
+      renderBanter();
+      rebuildChatMessages();
+
+      if (activeProjectId) {
+        const proj = PROJECTS.find((p) => p.id === activeProjectId);
+        if (proj) populateModal(proj, false);
+      }
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    /* ============================================================
+       7. FILTERS & PROJECT BENTO GRID
+       ============================================================ */
+    function renderFilters() {
+      const cats = UI_TEXT[currentLang].categories;
+      const keys = ["all", "saas", "games", "ai"];
+      filterBar.innerHTML = keys
+        .map((key) => {
+          const active = currentFilter === key;
+          const cls = active
+            ? "bg-gray-900 dark:bg-white text-white dark:text-gray-900 border-transparent shadow-sm"
+            : "bg-white dark:bg-white/5 text-gray-600 dark:text-gray-300 border-gray-200/80 dark:border-white/10 hover:border-gray-300 dark:hover:border-white/25";
+          return `<button type="button" data-filter="${key}" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${cls}">${cats[key]}</button>`;
+        })
+        .join("");
+
+      filterBar.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.dataset.filter;
+          renderFilters();
+          renderProjects();
+        });
+      });
+    }
+
+    function getPartners(id) {
+      const partners = new Set();
+      CONNECTIONS.forEach(([a, b]) => {
+        if (a === id) partners.add(b);
+        if (b === id) partners.add(a);
+      });
+      return Array.from(partners);
+    }
+
+    function renderProjects() {
+      const t = UI_TEXT[currentLang];
+      const filtered = currentFilter === "all"
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.category === currentFilter);
+
+      projectGrid.innerHTML = filtered
+        .map((p, idx) => {
+          const techPills = p.tech
+            .slice(0, 3)
+            .map(
+              (item) =>
+                `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-300">${item}</span>`
+            )
+            .join("");
+
+          // Make the first card span 2 columns on desktop when showing all 7 for a balanced Bento grid
+          const bentoSpan = currentFilter === "all" && idx === 0 ? "lg:col-span-2" : "";
+
+          return `
+            <article
+              data-id="${p.id}"
+              style="--accent-border: ${p.color}66; --accent-glow: ${p.color}36; --accent-soft: ${p.color}16;"
+              class="project-card ${bentoSpan} group cursor-pointer rounded-3xl p-6 bg-white/95 dark:bg-[#12141c]/95 backdrop-blur-sm border border-gray-200/80 dark:border-white/10 flex flex-col justify-between gap-5"
+              tabindex="0"
+              role="button"
+              aria-label="${p.name}"
+            >
+              <div>
+                <div class="flex items-start justify-between gap-3 mb-4">
+                  <div class="w-14 h-14 rounded-2xl p-1.5 flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
+                       style="background-color: ${p.color}14;">
+                    ${getMascotSVG(p.id, "card-" + p.id)}
+                  </div>
+                  <span class="text-[11px] font-mono font-medium px-2.5 py-1 rounded-full"
+                        style="background-color: ${p.color}14; color: ${p.color};">
+                    ${t.categories[p.category]}
+                  </span>
+                </div>
+
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-gray-900 dark:text-white mb-2">
+                  ${p.name}
+                </h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                  ${p.pitch[currentLang]}
+                </p>
+              </div>
+
+              <div class="space-y-4">
+                <div class="flex flex-wrap gap-1.5">${techPills}</div>
+                <div class="pt-3 border-t border-gray-100 dark:border-white/5 flex items-center justify-between text-xs font-semibold" style="color: ${p.color};">
+                  <span>${t.explore}</span>
+                  <svg class="w-4 h-4 transform transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                  </svg>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      projectGrid.querySelectorAll(".project-card").forEach((card) => {
+        const id = card.dataset.id;
+        card.addEventListener("click", () => openProjectModal(id));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openProjectModal(id);
+          }
+        });
+        card.addEventListener("mouseenter", () => {
+          hoveredProjectId = id;
+          highlightEcosystem(id);
+        });
+        card.addEventListener("mouseleave", () => {
+          hoveredProjectId = null;
+          clearEcosystemHighlight();
+          drawActiveBanterLine();
+        });
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+        });
+      });
+
+      requestAnimationFrame(() => drawActiveBanterLine());
+    }
+
+    /* ============================================================
+       8. SVG SIGNAL LINES ENGINE
+       ============================================================ */
+    function drawSignalLines(pairs, primaryColor) {
+      const containerRect = document.getElementById("gridContainer").getBoundingClientRect();
+      signalSvg.setAttribute("viewBox", `0 0 ${containerRect.width} ${containerRect.height}`);
+
+      let svgContent = "";
+      pairs.forEach(([idA, idB], idx) => {
+        const elA = projectGrid.querySelector(`[data-id="${idA}"]`);
+        const elB = projectGrid.querySelector(`[data-id="${idB}"]`);
+        if (!elA || !elB) return;
+
+        const rA = elA.getBoundingClientRect();
+        const rB = elB.getBoundingClientRect();
+        const x1 = rA.left - containerRect.left + rA.width / 2;
+        const y1 = rA.top - containerRect.top + rA.height / 2;
+        const x2 = rB.left - containerRect.left + rB.width / 2;
+        const y2 = rB.top - containerRect.top + rB.height / 2;
+
+        const cx = (x1 + x2) / 2;
+        const cy = (y1 + y2) / 2 - 42;
+        const pathD = `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`;
+        const projA = PROJECTS.find((p) => p.id === idA);
+        const color = primaryColor || (projA ? projA.color : "#3b82f6");
+        const pathId = `sigPath-${idx}-${idA}-${idB}`;
+
+        svgContent += `
+          <path id="${pathId}" d="${pathD}" fill="none" stroke="${color}" stroke-width="2.2" stroke-opacity="0.5" class="signal-path"/>
+          <circle r="4" fill="${color}">
+            <animateMotion dur="2.1s" repeatCount="indefinite" path="${pathD}" />
+          </circle>
+        `;
+      });
+
+      signalSvg.innerHTML = svgContent;
+    }
+
+    function highlightEcosystem(id) {
+      const partners = getPartners(id);
+      const proj = PROJECTS.find((p) => p.id === id);
+
+      projectGrid.querySelectorAll(".project-card").forEach((card) => {
+        const cid = card.dataset.id;
+        card.classList.remove("partner-glow", "dimmed");
+        if (cid === id) return;
+        if (partners.includes(cid)) {
+          card.classList.add("partner-glow");
+        } else {
+          card.classList.add("dimmed");
+        }
+      });
+
+      const pairs = partners.map((pid) => [id, pid]);
+      drawSignalLines(pairs, proj ? proj.color : null);
+    }
+
+    function clearEcosystemHighlight() {
+      projectGrid.querySelectorAll(".project-card").forEach((card) => {
+        card.classList.remove("partner-glow", "dimmed");
+      });
+    }
+
+    /* ============================================================
+       9. LIVE BANTER BAR (CYCLES EVERY 7s)
+       ============================================================ */
+    function drawActiveBanterLine() {
+      if (hoveredProjectId) return;
+      const item = BANTER_PAIRS[banterIndex % BANTER_PAIRS.length];
+      const projFrom = PROJECTS.find((p) => p.id === item.from);
+      drawSignalLines([[item.from, item.to]], projFrom ? projFrom.color : "#3b82f6");
+    }
+
+    function renderBanter() {
+      const item = BANTER_PAIRS[banterIndex % BANTER_PAIRS.length];
+      const pFrom = PROJECTS.find((p) => p.id === item.from);
+      const pTo = PROJECTS.find((p) => p.id === item.to);
+      if (!pFrom || !pTo) return;
+
+      const [line1, line2] = item[currentLang];
+      const banterContent = document.getElementById("banterContent");
+
+      banterContent.innerHTML = `
+        <button type="button" data-open="${pFrom.id}" class="flex items-center gap-2 text-left group hover:opacity-85 transition-opacity">
+          <span class="w-7 h-7 rounded-xl p-0.5 shrink-0" style="background-color: ${pFrom.color}18;">${getMascotSVG(pFrom.id, "bn1-" + pFrom.id)}</span>
+          <span>
+            <strong class="font-semibold" style="color: ${pFrom.color};">${pFrom.name}:</strong>
+            <span class="text-gray-700 dark:text-gray-200">"${line1}"</span>
+          </span>
+        </button>
+        <span class="hidden sm:inline text-gray-300 dark:text-gray-600 font-mono">→</span>
+        <button type="button" data-open="${pTo.id}" class="flex items-center gap-2 text-left group hover:opacity-85 transition-opacity">
+          <span class="w-7 h-7 rounded-xl p-0.5 shrink-0" style="background-color: ${pTo.color}18;">${getMascotSVG(pTo.id, "bn2-" + pTo.id)}</span>
+          <span>
+            <strong class="font-semibold" style="color: ${pTo.color};">${pTo.name}:</strong>
+            <span class="text-gray-700 dark:text-gray-200">"${line2}"</span>
+          </span>
+        </button>
+      `;
+
+      banterContent.querySelectorAll("[data-open]").forEach((btn) => {
+        btn.addEventListener("click", () => openProjectModal(btn.dataset.open));
+      });
+
+      drawActiveBanterLine();
+    }
+
+    function startBanterLoop() {
+      clearInterval(banterTimer);
+      banterTimer = setInterval(() => {
+        banterIndex = (banterIndex + 1) % BANTER_PAIRS.length;
+        renderBanter();
+      }, 7000);
+    }
+
+    document.getElementById("nextBanterBtn").addEventListener("click", () => {
+      banterIndex = (banterIndex + 1) % BANTER_PAIRS.length;
+      renderBanter();
+      startBanterLoop();
+    });
+
+    /* ============================================================
+       10. PROJECT MODAL + INTERACTIVE HOST + GUEST CAMEO
+       ============================================================ */
+    function openProjectModal(projectId) {
+      const proj = PROJECTS.find((p) => p.id === projectId);
+      if (!proj) return;
+      activeProjectId = projectId;
+      populateModal(proj, true);
+
+      projectModal.classList.remove("hidden");
+      projectModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function populateModal(proj, resetStage) {
+      const t = UI_TEXT[currentLang];
+      document.getElementById("modalAccentBar").style.backgroundColor = proj.color;
+      document.getElementById("modalGlow").style.background = `radial-gradient(circle at 30% 0%, ${proj.color}, transparent 70%)`;
+
+      const headerMascot = document.getElementById("modalHeaderMascot");
+      headerMascot.style.backgroundColor = `${proj.color}18`;
+      headerMascot.innerHTML = `<div class="w-9 h-9">${getMascotSVG(proj.id, "mh-" + proj.id)}</div>`;
+
+      const catEl = document.getElementById("modalCategory");
+      catEl.textContent = t.categories[proj.category];
+      catEl.style.color = proj.color;
+
+      document.getElementById("modalTitle").textContent = proj.name;
+      document.getElementById("modalDesc").textContent = proj.desc[currentLang];
+
+      document.getElementById("modalFeatures").innerHTML = proj.features[currentLang]
+        .map(
+          (f) => `
+            <li class="flex items-start gap-2.5 text-sm text-gray-700 dark:text-gray-300">
+              <span class="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style="background-color: ${proj.color};"></span>
+              <span>${f}</span>
+            </li>
+          `
+        )
+        .join("");
+
+      document.getElementById("modalTech").innerHTML = proj.tech
+        .map(
+          (item) =>
+            `<span class="px-3 py-1 rounded-full text-xs font-mono bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-200 border border-gray-200/70 dark:border-white/10">${item}</span>`
+        )
+        .join("");
+
+      document.getElementById("modalLinks").innerHTML = `
+        <a href="${proj.links.github}" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white transition-transform hover:scale-[1.02] active:scale-95 shadow-sm"
+           style="background-color: ${proj.color};">
+          <span>${t.viewGithub}</span>
+        </a>
+        <a href="${proj.links.x}" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-white/15 transition-colors">
+          <span>${t.viewX}</span>
+        </a>
+      `;
+
+      // Stage Background
+      const stage = document.getElementById("modalStage");
+      stage.style.background = `linear-gradient(180deg, ${proj.color}08 0%, ${proj.color}16 100%)`;
+
+      if (resetStage) {
+        clearTimeout(cameoTimer);
+        clearTimeout(cameoReplyTimer);
+
+        // Host Mascot
+        document.getElementById("hostMascotSlot").innerHTML = getMascotSVG(proj.id, "stage-host-" + proj.id);
+        document.getElementById("hostBubbleSlot").innerHTML = "";
+
+        // Hide Guest Cameo initially
+        const cameoWrap = document.getElementById("cameoWrap");
+        cameoWrap.classList.remove("is-visible");
+        document.getElementById("cameoBubbleSlot").innerHTML = "";
+
+        // Schedule Guest Cameo at 3.5s
+        const guest = PROJECTS.find((p) => p.id === proj.cameo.guestId);
+        if (guest) {
+          document.getElementById("cameoMascotSlot").innerHTML = getMascotSVG(guest.id, "stage-guest-" + guest.id);
+          document.getElementById("cameoHintPill").textContent = t.goToProject;
+          document.getElementById("cameoBtn").onclick = () => openProjectModal(guest.id);
+
+          cameoTimer = setTimeout(() => {
+            if (activeProjectId !== proj.id) return;
+            cameoWrap.classList.add("is-visible");
+            document.getElementById("cameoBubbleSlot").innerHTML = `
+              <div class="bubble-anim px-3 py-1.5 rounded-2xl rounded-br-sm text-[11px] sm:text-xs font-medium text-white shadow-md" style="background-color: ${guest.color};">
+                <span class="opacity-80 font-mono text-[10px] mr-1">${guest.name}:</span>${proj.cameo.guestLine[currentLang]}
+              </div>
+            `;
+
+            // Host replies 1.2s later
+            cameoReplyTimer = setTimeout(() => {
+              if (activeProjectId !== proj.id) return;
+              showHostBubble(proj, proj.cameo.hostReply[currentLang]);
+            }, 1200);
+          }, 3500);
+        }
+      }
+    }
+
+    function showHostBubble(proj, text) {
+      document.getElementById("hostBubbleSlot").innerHTML = `
+        <div class="bubble-anim px-3.5 py-2 rounded-2xl rounded-bl-sm text-[11px] sm:text-xs font-semibold text-white shadow-md" style="background-color: ${proj.color};">
+          ${text}
+        </div>
+      `;
+    }
+
+    document.getElementById("hostMascotBtn").addEventListener("click", () => {
+      const proj = PROJECTS.find((p) => p.id === activeProjectId);
+      if (!proj) return;
+      const slot = document.getElementById("hostMascotSlot");
+      slot.classList.remove("mascot-jump");
+      void slot.offsetWidth;
+      slot.classList.add("mascot-jump");
+      setTimeout(() => slot.classList.remove("mascot-jump"), 650);
+      showHostBubble(proj, proj.quote[currentLang]);
+    });
+
+    function closeProjectModal() {
+      clearTimeout(cameoTimer);
+      clearTimeout(cameoReplyTimer);
+      projectModal.classList.add("hidden");
+      projectModal.classList.remove("flex");
+      document.body.style.overflow = "";
+      activeProjectId = null;
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeProjectModal);
+    document.getElementById("modalBackdrop").addEventListener("click", closeProjectModal);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && activeProjectId) closeProjectModal();
+    });
+
+    /* ============================================================
+       11. LIVE STUDIO FEED ("EKİP SOHBETİ") DRAWER
+       ============================================================ */
+    let shownChatCount = 3;
+
+    function rebuildChatMessages() {
+      chatMessages.innerHTML = "";
+      for (let i = 0; i < shownChatCount; i++) {
+        appendChatMessage(STUDIO_FEED[i % STUDIO_FEED.length], false);
+      }
+    }
+
+    function appendChatMessage(entry, animate = true) {
+      const proj = PROJECTS.find((p) => p.id === entry.id);
+      if (!proj) return;
+
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      const row = document.createElement("div");
+      row.className = `flex items-start gap-2.5 ${animate ? "bubble-anim" : ""}`;
+      row.innerHTML = `
+        <button type="button" data-open="${proj.id}" class="w-8 h-8 rounded-xl p-0.5 shrink-0 hover:scale-110 transition-transform" style="background-color: ${proj.color}1f;" aria-label="${proj.name}">
+          ${getMascotSVG(proj.id, "ch-" + Math.random().toString(36).slice(2, 7))}
+        </button>
+        <div class="flex-1 bg-[#f1f5f9] dark:bg-[#1e293b] border border-slate-200/80 dark:border-slate-700/60 rounded-2xl rounded-tl-sm px-3 py-2">
+          <div class="flex items-center justify-between gap-2 mb-0.5">
+            <button type="button" data-open="${proj.id}" class="font-bold text-[11px] hover:underline text-left" style="color: ${proj.color};">${proj.name}</button>
+            <span class="text-[10px] font-mono text-[#64748b] dark:text-[#94a3b8]">${timeStr}</span>
+          </div>
+          <p class="text-[#0f172a] dark:text-[#f8fafc] leading-snug">${entry[currentLang]}</p>
+        </div>
+      `;
+
+      row.querySelectorAll("[data-open]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          toggleChat(false);
+          openProjectModal(btn.dataset.open);
+        });
+      });
+
+      chatMessages.appendChild(row);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function pushNextStudioMessage() {
+      const entry = STUDIO_FEED[shownChatCount % STUDIO_FEED.length];
+      shownChatCount++;
+      appendChatMessage(entry, true);
+    }
+
+    function toggleChat(forceState) {
+      chatOpen = typeof forceState === "boolean" ? forceState : !chatOpen;
+      chatDrawer.classList.toggle("is-open", chatOpen);
+
+      if (chatOpen) {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        clearInterval(chatTimer);
+        chatTimer = setInterval(() => {
+          if (chatOpen) pushNextStudioMessage();
+        }, 9000);
+      } else {
+        clearInterval(chatTimer);
+      }
+    }
+
+    document.getElementById("chatToggleBtn").addEventListener("click", () => toggleChat());
+    document.getElementById("closeChatBtn").addEventListener("click", () => toggleChat(false));
+    document.getElementById("pingStudioBtn").addEventListener("click", () => {
+      pushNextStudioMessage();
+    });
+
+    /* ============================================================
+       12. TOAST & CONTACT ACTION
+       ============================================================ */
+    function showToast(message) {
+      const toastEl = document.getElementById("toast");
+      document.getElementById("toastText").textContent = message;
+      toastEl.classList.remove("opacity-0", "translate-y-3");
+      toastEl.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("opacity-100", "translate-y-0");
+        toastEl.classList.add("opacity-0", "translate-y-3");
+      }, 3200);
+    }
+
+    document.getElementById("contactBtn").addEventListener("click", () => {
+      try {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = "@servankaradag";
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+      } catch (err) {
+        // Fallback silently if copy is blocked
+      }
+      showToast(UI_TEXT[currentLang].contactCopied);
+    });
+
+    /* ============================================================
+       13. MASCOT EYE TRACKING & NATURAL BLINKING
+       ============================================================ */
+    let eyeTrackRaf = null;
+    window.addEventListener("mousemove", (e) => {
+      if (eyeTrackRaf) return;
+      eyeTrackRaf = requestAnimationFrame(() => {
+        const pupils = document.querySelectorAll(".mascot-pupil");
+        pupils.forEach((pupil) => {
+          const svg = pupil.ownerSVGElement;
+          if (!svg) return;
+          const rect = svg.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return;
+
+          const baseCx = parseFloat(pupil.dataset.cx);
+          const baseCy = parseFloat(pupil.dataset.cy);
+          const eyeScreenX = rect.left + (baseCx / 80) * rect.width;
+          const eyeScreenY = rect.top + (baseCy / 80) * rect.height;
+
+          const dx = e.clientX - eyeScreenX;
+          const dy = e.clientY - eyeScreenY;
+          const angle = Math.atan2(dy, dx);
+          const maxOffset = 2.0;
+          const dist = Math.min(maxOffset, Math.hypot(dx, dy) / 60);
+
+          pupil.setAttribute("cx", (baseCx + Math.cos(angle) * dist).toFixed(2));
+          pupil.setAttribute("cy", (baseCy + Math.sin(angle) * dist).toFixed(2));
+        });
+        eyeTrackRaf = null;
+      });
+    });
+
+    function scheduleBlink() {
+      const delay = 2200 + Math.random() * 3200;
+      setTimeout(() => {
+        const eyeGroups = document.querySelectorAll(".mascot-eye-group");
+        if (eyeGroups.length > 0) {
+          const target = eyeGroups[Math.floor(Math.random() * eyeGroups.length)];
+          target.classList.add("is-blinking");
+          setTimeout(() => target.classList.remove("is-blinking"), 130);
+        }
+        scheduleBlink();
+      }, delay);
+    }
+
+    /* ============================================================
+       14. RESIZE HANDLER & INITIALIZATION
+       ============================================================ */
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (hoveredProjectId) {
+          highlightEcosystem(hoveredProjectId);
+        } else {
+          drawActiveBanterLine();
+        }
+      }, 120);
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("yearSpan").textContent = new Date().getFullYear();
+      initTheme();
+      const savedLang = localStorage.getItem("servan-lang");
+      setLanguage(savedLang && UI_TEXT[savedLang] ? savedLang : "tr");
+      startBanterLoop();
+      scheduleBlink();
+    });
+  </script>
+</body>
+</html>
