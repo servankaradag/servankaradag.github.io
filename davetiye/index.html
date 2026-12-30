@@ -545,15 +545,6 @@
       overflow: hidden;
     }
 
-    /* Gecenin Akışı Zaman Çizelgesi */
-    .timeline-line {
-      background: linear-gradient(180deg, transparent 0%, var(--gold-mid) 12%, var(--gold-light) 50%, var(--gold-mid) 88%, transparent 100%);
-    }
-    .timeline-dot {
-      background: radial-gradient(circle, var(--gold-light) 0%, var(--gold-mid) 70%, var(--gold-dark) 100%);
-      box-shadow: 0 0 0 4px var(--bg-secondary), 0 0 14px rgba(214, 178, 94, 0.55);
-    }
-
     /* LCV & Link Üretici Form Alanları */
     .luxury-input {
       background: var(--card-inner);
@@ -919,23 +910,6 @@
         </p>
       </section>
 
-      <!-- ====== 2B. GECENİN AKIŞI (PROGRAM ZAMAN ÇİZELGESİ) ====== -->
-      <section class="reveal-item luxury-card rounded-[2rem] px-6 sm:px-10 py-9 sm:py-11">
-        <div class="text-center mb-8">
-          <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.26em] mb-1" style="color: var(--gold-mid);">
-            Nişan Programı
-          </p>
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold" style="color: var(--text-main);">
-            Gecenin Akışı
-          </h2>
-        </div>
-
-        <div class="relative max-w-xl mx-auto">
-          <div class="timeline-line absolute left-5 sm:left-6 top-2 bottom-2 w-px" aria-hidden="true"></div>
-          <ol id="scheduleTimeline" class="space-y-4 sm:space-y-5"></ol>
-        </div>
-      </section>
-
       <!-- ====== 3. MEKAN & ADRES ====== -->
       <section class="reveal-item luxury-card rounded-[2rem] px-6 sm:px-10 py-9 sm:py-11 text-center">
         <div class="w-12 h-12 rounded-2xl luxury-subcard mx-auto flex items-center justify-center text-2xl mb-4">
@@ -1147,12 +1121,6 @@
       musicYoutubeId: "6vNHHKmhZo0",
       musicItunesTrackId: "1594074721",
       musicFallbackAudioUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/4b/5e/f04b5eec-d6ce-24f4-c341-66a9545b2947/mzaf_13399566956804463981.plus.aac.p.m4a",
-      schedule: [
-        { time: "19:00", icon: "🥂", title: "Karşılama & Hoş Geldiniz", desc: "Ailemiz ve sevdiklerimizle bir araya geliş" },
-        { time: "20:00", icon: "💍", title: "Nişan & Yüzük Merasimi", desc: "Kurdele kesimi ve mutluluğumuza ilk imza" },
-        { time: "20:45", icon: "🎂", title: "Pasta & Hatıra Kareleri", desc: "Tatlı anlar ve birlikte fotoğraf çekimi" },
-        { time: "21:30", icon: "🎶", title: "Müzik & Kutlama", desc: "Gecenin ritmiyle doyasıya eğlence" }
-      ],
       kubiQuotes: [
         "Maya & Kubi: Aslı ve Servan için hazırız! 💍",
         "Kubi: Smokinim ve papyonum yakışmış mı? 🤵",
@@ -2251,58 +2219,8 @@
     }
 
     /* ============================================================
-       6. ZARF AÇILIŞI, KİŞİSELLEŞTİRME, PROGRAM & EV SAHİBİ PANELİ
+       6. ZARF AÇILIŞI, KİŞİSELLEŞTİRME & EV SAHİBİ PANELİ
        ============================================================ */
-    function renderScheduleTimeline() {
-      const list = document.getElementById("scheduleTimeline");
-      if (!list || !Array.isArray(INVITE.schedule)) return;
-      list.innerHTML = "";
-      INVITE.schedule.forEach((item) => {
-        const li = document.createElement("li");
-        li.className = "relative pl-12 sm:pl-14";
-
-        const dot = document.createElement("span");
-        dot.className = "timeline-dot absolute left-5 sm:left-6 -translate-x-1/2 top-5 w-3 h-3 rounded-full";
-        dot.setAttribute("aria-hidden", "true");
-
-        const card = document.createElement("div");
-        card.className = "luxury-subcard rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 flex items-start gap-3.5";
-
-        const iconBox = document.createElement("div");
-        iconBox.className = "w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center text-lg";
-        iconBox.style.background = "var(--pill-bg)";
-        iconBox.style.border = "1px solid var(--gold-border-soft)";
-        iconBox.textContent = item.icon;
-
-        const body = document.createElement("div");
-        body.className = "min-w-0";
-
-        const timeBadge = document.createElement("span");
-        timeBadge.className = "inline-block text-[11px] font-semibold tracking-[0.2em] uppercase";
-        timeBadge.style.color = "var(--gold-mid)";
-        timeBadge.textContent = item.time;
-
-        const title = document.createElement("h3");
-        title.className = "font-serif text-lg sm:text-xl font-semibold leading-snug mt-0.5";
-        title.style.color = "var(--text-main)";
-        title.textContent = item.title;
-
-        const desc = document.createElement("p");
-        desc.className = "text-xs sm:text-[13px] mt-0.5 leading-relaxed";
-        desc.style.color = "var(--text-muted)";
-        desc.textContent = item.desc;
-
-        body.appendChild(timeBadge);
-        body.appendChild(title);
-        body.appendChild(desc);
-        card.appendChild(iconBox);
-        card.appendChild(body);
-        li.appendChild(dot);
-        li.appendChild(card);
-        list.appendChild(li);
-      });
-    }
-
     function formatGuestSalutation(name) {
       if (!name) return "";
       return /^(sevgili|say[ıi]n|can[ıi]m|de[ğg]erli)\b/i.test(name) ? name : `Sevgili ${name}`;
@@ -3693,7 +3611,6 @@
     window.onload = function () {
       // Kişiselleştirilmiş davetli ismi (?misafir=...) & gizli link üretici (?hazirla=1)
       applyGuestPersonalization();
-      renderScheduleTimeline();
 
       // Maya & Kubi çiftini yerleştir
       document.getElementById("introKubiSlot").innerHTML = getMayaKubiCoupleSVG("intro");
