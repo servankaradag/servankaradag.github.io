@@ -337,6 +337,46 @@
       74%  { transform: translateY(-5px) scale(1.04, 0.96); }
       100% { transform: translateY(0) scale(1, 1); }
     }
+    @keyframes mayaTwirl {
+      0%   { transform: translateY(0) rotate(0deg) scale(1); }
+      20%  { transform: translateY(4px) rotate(-5deg) scale(1.05, 0.94); }
+      48%  { transform: translateY(-18px) rotate(7deg) scale(0.98, 1.07); }
+      74%  { transform: translateY(-4px) rotate(-4deg) scale(1.03, 0.98); }
+      100% { transform: translateY(0) rotate(0deg) scale(1); }
+    }
+    @keyframes kubiPop {
+      0%   { transform: translateY(0) rotate(0deg) scale(1); }
+      20%  { transform: translateY(4px) rotate(5deg) scale(1.06, 0.93); }
+      48%  { transform: translateY(-19px) rotate(-6deg) scale(0.97, 1.08); }
+      74%  { transform: translateY(-4px) rotate(4deg) scale(1.03, 0.97); }
+      100% { transform: translateY(0) rotate(0deg) scale(1); }
+    }
+    @keyframes kubiDance {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      16%      { transform: translateY(-10px) rotate(-5deg); }
+      34%      { transform: translateY(2px) rotate(4deg); }
+      52%      { transform: translateY(-12px) rotate(5deg); }
+      70%      { transform: translateY(2px) rotate(-4deg); }
+      86%      { transform: translateY(-6px) rotate(2deg); }
+    }
+    @keyframes mayaLeanIn {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      45%      { transform: translateX(7px) translateY(-5px) rotate(6deg); }
+    }
+    @keyframes kubiLeanIn {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      45%      { transform: translateX(-7px) translateY(-5px) rotate(-6deg); }
+    }
+    @keyframes armWave {
+      0%, 100% { transform: rotate(0deg); }
+      22%      { transform: rotate(-18deg); }
+      48%      { transform: rotate(14deg); }
+      72%      { transform: rotate(-14deg); }
+    }
+    @keyframes ringPop {
+      0%, 100% { transform: translate(130px, 24px) scale(1); filter: drop-shadow(0 0 0 rgba(254, 240, 138, 0)); }
+      42%      { transform: translate(130px, 18px) scale(1.38) rotate(10deg); filter: drop-shadow(0 0 12px rgba(254, 240, 138, 0.95)); }
+    }
     @keyframes heartFloat {
       0%, 100% { transform: translateY(0px) scale(1); }
       50%      { transform: translateY(-5px) scale(1.12); }
@@ -379,6 +419,43 @@
     }
     .kubi-jump {
       animation: kubiJump 0.68s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .kubi-dance {
+      animation: kubiDance 0.85s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .maya-twirl {
+      animation: mayaTwirl 0.72s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .kubi-pop {
+      animation: kubiPop 0.72s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .maya-lean {
+      animation: mayaLeanIn 0.78s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .kubi-lean {
+      animation: kubiLeanIn 0.78s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .kubi-arm-wave {
+      transform-box: fill-box;
+      transform-origin: left bottom;
+    }
+    .kubi-arm-wave.is-waving {
+      animation: armWave 0.62s ease-in-out;
+    }
+    .ring-pop-anim {
+      animation: ringPop 0.78s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .blush-cheek {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .is-excited .blush-cheek {
+      opacity: 0.9 !important;
+      transform: scale(1.24);
+    }
+    .is-excited .kubi-eye-group {
+      transform: scale(1.06);
     }
     .kubi-eye-group {
       transform-box: fill-box;
@@ -814,8 +891,8 @@
             <div id="heroKubiSlot" class="w-64 h-44 sm:w-80 sm:h-52 transition-transform group-hover:scale-[1.03]"></div>
           </button>
 
-          <p class="text-[10px] sm:text-[11px] tracking-wider uppercase mt-1 opacity-65" style="color: var(--text-soft);">
-            Maya &amp; Kubi'ye dokun ve kutlamayı başlat ✨
+          <p class="text-[10px] sm:text-[11px] tracking-wider uppercase mt-1 opacity-70" style="color: var(--text-soft);">
+            Maya'ya, Kubi'ye veya yüzüğe dokun — sürprizleri keşfet ✨
           </p>
         </div>
 
@@ -1122,13 +1199,45 @@
       musicItunesTrackId: "1594074721",
       musicFallbackAudioUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/4b/5e/f04b5eec-d6ce-24f4-c341-66a9545b2947/mzaf_13399566956804463981.plus.aac.p.m4a",
       kubiQuotes: [
-        "Maya & Kubi: Aslı ve Servan için hazırız! 💍",
-        "Kubi: Smokinim ve papyonum yakışmış mı? 🤵",
-        "Maya: Duvak ve sarı çiçeğimle çok heyecanlıyım! 🌸",
-        "Maya & Kubi: 25 Ocak 2027'de Antalya'dayız! ✨",
-        "Kubi: Buket Davet Evi'nde hepinizi bekliyoruz! 💐",
-        "Maya: Davetiyemizi indirip paylaşabilirsiniz! 📸",
-        "Maya & Kubi: Bir ömür boyu mutluluklar! 💜💙"
+        "Maya & Kubi: Aslı ve Servan için hazırız! 💍"
+      ],
+      mayaQuotes: [
+        "Maya: Duvağım ve sarı papatyamla bugün çok heyecanlıyım! 🌸",
+        "Maya: Buketimi yakalamaya hazır mısınız? 💐✨",
+        "Maya: Aslı bugün o kadar güzel olacak ki gözlerimizi alamayacağız! 💜",
+        "Maya: İncilerimi taktım, geri sayımı saniye saniye takip ediyorum! ⏳",
+        "Maya: 25 Ocak 2027'de Antalya'da kalplerimiz birlikte atacak! 💖",
+        "Maya: Fotoğraf köşesinde en güzel pozumuzu birlikte verelim! 📸",
+        "Maya: Aşağıdan davetiyemizi HD PNG indirip hatıra saklayabilirsiniz! 🖼️",
+        "Maya: Kubi smokiniyle çok yakışıklı oldu ama çaktırmayın! 🤭💜",
+        "Maya: Şampanya elbisem ve tacımla nişan gecesine hazırım! 👑"
+      ],
+      kubiOnlyQuotes: [
+        "Kubi: Smokinim ve altın papyonum yakışmış mı? 🤵✨",
+        "Kubi: “Baş Harfi Ben” çalarken yerimde duramıyorum! 🎶",
+        "Kubi: Servan'ın heyecanını görmeniz lazım, kalbi pır pır! 💙",
+        "Kubi: Buket Davet Evi'nde hepinizi kırmızı gülümle karşılayacağım! 🌹",
+        "Kubi: Pasta kesiminde en önde duracağım, kimseye bırakmam! 🎂",
+        "Kubi: “Konfeti Yağdır” tuşuna basıp havai fişekleri gördünüz mü? 🎆",
+        "Kubi: El sallamaktan kolum yoruldu ama mutluluktan duramıyorum! 👋💙",
+        "Kubi: LCV bölümünden geliyorum demeyi unutmayın, yerinizi hazırlayalım! 💌",
+        "Kubi: Kepez / Antalya'da harika bir akşam bizi bekliyor! 🌙"
+      ],
+      coupleQuotes: [
+        "Maya & Kubi: Aslı ve Servan'a bir ömür boyu mutluluklar! 💍💜💙",
+        "Maya & Kubi: Tektaşımız parlıyor, büyük güne az kaldı! 💎✨",
+        "Maya & Kubi: El ele, gönül gönüle yeni bir hikayenin başlangıcı! 💕",
+        "Maya & Kubi: 25 Ocak 2027 Pazartesi, takvimlere altın harflerle yazıldı! 📅",
+        "Maya & Kubi: Sevgi paylaştıkça çoğalır, iyi ki varsınız! 🥂",
+        "Maya & Kubi: Aslı & Servan için pırlanta gibi parlayan bir gelecek! ✨",
+        "Maya & Kubi: Kalplerimiz aynı ritimde atıyor! 💓",
+        "Maya & Kubi: Gece Şıklığı mı İnci Fildişi mi? Sağ üstten temayı da deneyin! 🌙🤍"
+      ],
+      comboQuotes: [
+        "💍 Sürpriz! Aslı & Servan için tektaş havai fişeği! ✨",
+        "🎆 Çifte Kutlama! Maya & Kubi gala dansına başladı! 💃🕺",
+        "💎 Altın Yağmuru! Bir ömür boyu hep böyle parlayın Aslı & Servan! ✨",
+        "💖 Sevgi Patlaması! 25 Ocak 2027'de Antalya'da görüşürüz! 🎉"
       ]
     };
 
@@ -1140,6 +1249,10 @@
     let soundEnabled = true;
     let audioCtx = null;
     let quoteIndex = 0;
+    let mayaQuoteIdx = 0;
+    let kubiOnlyQuoteIdx = 0;
+    let coupleQuoteIdx = 0;
+    let comboQuoteIdx = 0;
     let kubiTapCount = 0;
     let introOpened = false;
     let toastTimer = null;
@@ -1296,8 +1409,8 @@
             </g>
 
             <!-- Maya Pembe Allıklar -->
-            <ellipse cx="42" cy="84" rx="7" ry="4" fill="#fb7185" opacity="0.52"/>
-            <ellipse cx="100" cy="84" rx="7" ry="4" fill="#fb7185" opacity="0.52"/>
+            <ellipse class="blush-cheek" cx="42" cy="84" rx="7" ry="4" fill="#fb7185" opacity="0.52"/>
+            <ellipse class="blush-cheek" cx="100" cy="84" rx="7" ry="4" fill="#fb7185" opacity="0.52"/>
 
             <!-- Maya Neşeli Açık Gülüş (Diş + Dil) -->
             <path d="M60 85 Q71 84 82 85 C82 96, 76 99, 71 99 C66 99, 60 96, 60 85 Z" fill="#6b1d35"/>
@@ -1332,8 +1445,10 @@
             <ellipse cx="204" cy="144" rx="9.5" ry="5" fill="#0f172a" stroke="#475569" stroke-width="1"/>
 
             <!-- Kubi'nin Sağ Kolu (Neşeyle El Sallıyor) -->
-            <path d="M229 92 C241 88, 248 77, 243 70 C239 66, 232 71, 228 80" fill="#389ee6" stroke="#1d6bc0" stroke-width="1"/>
-            <circle cx="242" cy="70" r="5" fill="#4fb4f5"/>
+            <g class="kubi-arm-wave">
+              <path d="M229 92 C241 88, 248 77, 243 70 C239 66, 232 71, 228 80" fill="#389ee6" stroke="#1d6bc0" stroke-width="1"/>
+              <circle cx="242" cy="70" r="5" fill="#4fb4f5"/>
+            </g>
 
             <!-- Kubi Pofuduk Yuvarlak Mavi Kare Gövde -->
             <g filter="url(#softSh-${p})">
@@ -1370,8 +1485,8 @@
             </g>
 
             <!-- Kubi Pembe Allıklar -->
-            <ellipse cx="160" cy="84" rx="7" ry="4" fill="#fb7185" opacity="0.52"/>
-            <ellipse cx="218" cy="84" rx="7" ry="4" fill="#fb7185" opacity="0.52"/>
+            <ellipse class="blush-cheek" cx="160" cy="84" rx="7" ry="4" fill="#fb7185" opacity="0.52"/>
+            <ellipse class="blush-cheek" cx="218" cy="84" rx="7" ry="4" fill="#fb7185" opacity="0.52"/>
 
             <!-- Kubi Neşeli Açık Gülüş (Diş + Dil) -->
             <path d="M178 85 Q189 84 200 85 C200 96, 194 99, 189 99 C184 99, 178 96, 178 85 Z" fill="#5e1b33"/>
@@ -1419,7 +1534,7 @@
           </g>
 
           <!-- İkisinin Üstünde Parıldayan Tektaş Nişan Yüzüğü -->
-          <g class="center-ring-bob" style="animation-delay: 0.4s;" transform="translate(130, 24)">
+          <g class="center-ring-bob hero-ring-group" style="animation-delay: 0.4s;" transform="translate(130, 24)">
             <circle cx="0" cy="6" r="10" stroke="url(#goldGrad-${p})" stroke-width="3.6" fill="none"/>
             <polygon points="0,-11 7,-4 0,0 -7,-4" fill="#e0f2fe" stroke="#93c5fd" stroke-width="1"/>
             <polygon points="0,-11 3.2,-4 0,0 -3.2,-4" fill="#ffffff" opacity="0.88"/>
@@ -1477,8 +1592,18 @@
     }
 
     function playKubiSound() {
-      // Tatlı neşeli çift nota
+      // Kubi için neşeli pop-chime
       playChimeNotes([587.33, 880, 1046.5], 0.08, 0.45);
+    }
+
+    function playMayaSound() {
+      // Maya için zarif, yüksek melodili çan
+      playChimeNotes([659.25, 830.61, 987.77, 1318.5], 0.075, 0.5);
+    }
+
+    function playRingSound() {
+      // Tektaş yüzük için pırlanta arpeji
+      playChimeNotes([783.99, 987.77, 1174.66, 1567.98], 0.065, 0.6);
     }
 
     function playCelebrationSound() {
@@ -1865,6 +1990,47 @@
       }
       for (let i = 0; i < bgCount; i++) {
         bgBursts.push(createConfettiPiece(originX, originY, { scale: 1.25 }));
+      }
+    }
+
+    function spawnThemedBurst(originX, originY, palette, shapes, count = 42) {
+      for (let i = 0; i < count; i++) {
+        const piece = createConfettiPiece(originX, originY, { scale: i % 4 === 0 ? 1.2 : 1 });
+        piece.color = palette[Math.floor(Math.random() * palette.length)];
+        piece.shape = shapes[Math.floor(Math.random() * shapes.length)];
+        if (i < Math.ceil(count * 0.72)) {
+          fgConfetti.push(piece);
+        } else {
+          bgBursts.push(piece);
+        }
+      }
+    }
+
+    function spawnHeartFountain(originX, originY, count = 20) {
+      const heartColors = ["#fb7185", "#f472b6", "#c3a7ea", "#f9ebc2", "#fda4af", "#60a5fa"];
+      for (let i = 0; i < count; i++) {
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.15;
+        const speed = Math.random() * 5.2 + 2.8;
+        fgConfetti.push({
+          x: originX + (Math.random() - 0.5) * 34,
+          y: originY + (Math.random() - 0.5) * 12,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          size: Math.random() * 5.5 + 5.5,
+          color: heartColors[Math.floor(Math.random() * heartColors.length)],
+          rot: (Math.random() - 0.5) * 0.4,
+          vrot: (Math.random() - 0.5) * 0.05,
+          tilt: 0,
+          vtilt: 0.05,
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.08 + Math.random() * 0.04,
+          swayAmp: 0.7 + Math.random() * 0.5,
+          gravity: 0.055,
+          drag: 0.99,
+          life: 1,
+          decay: 0.0085 + Math.random() * 0.005,
+          shape: "heart"
+        });
       }
     }
 
@@ -3470,40 +3636,149 @@
     document.getElementById("openInviteBtn").addEventListener("click", () => openInvitation(false));
     document.getElementById("skipIntroDownload").addEventListener("click", () => openInvitation(true));
 
-    // Hero Kubi Etkileşimi (+ 3. Dokunuş Tektaş Havai Fişek Sürprizi)
-    document.getElementById("heroKubiBtn").addEventListener("click", () => {
+    // Hero Maya & Kubi Etkileşimi (Bölgeye Duyarlı Karakter Tepkileri + Zengin Replikler + 5. Dokunuş Kombo)
+    document.getElementById("heroKubiBtn").addEventListener("click", (e) => {
       kubiTapCount++;
       const slot = document.getElementById("heroKubiSlot");
-      slot.classList.remove("kubi-jump");
-      void slot.offsetWidth;
-      slot.classList.add("kubi-jump");
-      setTimeout(() => slot.classList.remove("kubi-jump"), 700);
-
       const speech = document.getElementById("kubiSpeech");
-      speech.classList.remove("bubble-anim");
-      void speech.offsetWidth;
+      const mayaEl = slot.querySelector(".char-maya-bob");
+      const kubiEl = slot.querySelector(".char-kubi-bob");
+      const armEl = slot.querySelector(".kubi-arm-wave");
+      const ringEl = slot.querySelector(".hero-ring-group");
 
       const rect = slot.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const mayaX = rect.left + rect.width * 0.28;
+      const kubiX = rect.left + rect.width * 0.72;
       const ringY = rect.top + rect.height * 0.16;
 
-      if (kubiTapCount % 3 === 0) {
+      // Dokunulan bölgeyi belirle (klavye aktivasyonunda sırayla gez)
+      let zone = "couple";
+      if (e && typeof e.clientX === "number" && (e.clientX !== 0 || e.clientY !== 0)) {
+        const relX = (e.clientX - rect.left) / rect.width;
+        const relY = (e.clientY - rect.top) / rect.height;
+        if (relY < 0.30 || (relX >= 0.40 && relX <= 0.60)) {
+          zone = "couple";
+        } else if (relX < 0.40) {
+          zone = "maya";
+        } else {
+          zone = "kubi";
+        }
+      } else {
+        zone = ["maya", "kubi", "couple"][(kubiTapCount - 1) % 3];
+      }
+
+      // Önceki geçici animasyon sınıflarını temizle
+      slot.classList.remove("kubi-jump", "kubi-dance", "is-excited");
+      if (mayaEl) mayaEl.classList.remove("maya-twirl", "maya-lean");
+      if (kubiEl) kubiEl.classList.remove("kubi-pop", "kubi-lean");
+      if (armEl) armEl.classList.remove("is-waving");
+      if (ringEl) ringEl.classList.remove("ring-pop-anim");
+      speech.classList.remove("bubble-anim");
+      void slot.offsetWidth;
+
+      // Kısa süreli mutlu yüz ifadesi (parlayan allıklar + canlı gözler)
+      slot.classList.add("is-excited");
+      setTimeout(() => slot.classList.remove("is-excited"), 820);
+
+      const guest = activeGuestName;
+
+      // Her 5. dokunuşta Özel Gala Kombo Sürprizi
+      if (kubiTapCount % 5 === 0) {
         triggerHaptic([20, 40, 25, 40, 35]);
-        speech.textContent = "💍 Sürpriz! Aslı & Servan için tektaş havai fişeği! ✨";
+        slot.classList.add("kubi-dance");
+        if (ringEl) ringEl.classList.add("ring-pop-anim");
+        setTimeout(() => {
+          slot.classList.remove("kubi-dance");
+          if (ringEl) ringEl.classList.remove("ring-pop-anim");
+        }, 880);
+
+        const comboMsg = INVITE.comboQuotes[comboQuoteIdx % INVITE.comboQuotes.length];
+        comboQuoteIdx++;
+        speech.textContent = comboMsg;
         speech.style.background = "linear-gradient(135deg, #d9b561, #b88e33)";
         speech.style.color = "#161209";
-        detonateFirework(centerX, ringY, ["#fef08a", "#d6b25e", "#e0f2fe", "#ffffff"], 58);
-        spawnBurst(centerX, rect.top + rect.height * 0.45, 52, "both");
+
+        detonateFirework(centerX, ringY, ["#fef08a", "#d6b25e", "#e0f2fe", "#ffffff"], 62);
+        spawnHeartFountain(centerX, rect.top + rect.height * 0.44, 24);
+        launchFirework(cw * 0.22, cw * 0.28, ch * 0.26, ["#e4d6fa", "#fb7185", "#f9ebc2"]);
+        setTimeout(() => {
+          launchFirework(cw * 0.78, cw * 0.72, ch * 0.26, ["#76d2ff", "#d6b25e", "#ffffff"]);
+        }, 220);
         playCelebrationSound();
-      } else {
+      } else if (zone === "maya") {
+        // MAYA (Sol): Lila/Pembe buket çiçek-kalp yağmuru + tatlı dönüş
         triggerHaptic(16);
-        quoteIndex = (quoteIndex + 1) % INVITE.kubiQuotes.length;
-        speech.textContent = INVITE.kubiQuotes[quoteIndex];
+        if (mayaEl) {
+          mayaEl.classList.add("maya-twirl");
+          setTimeout(() => mayaEl.classList.remove("maya-twirl"), 760);
+        } else {
+          slot.classList.add("kubi-jump");
+          setTimeout(() => slot.classList.remove("kubi-jump"), 700);
+        }
+
+        const pool = guest
+          ? [...INVITE.mayaQuotes, `Maya: ${guest}, dans pistinde sizin için de yer ayırdık! 💃`]
+          : INVITE.mayaQuotes;
+        speech.textContent = pool[mayaQuoteIdx % pool.length];
+        mayaQuoteIdx++;
+        speech.style.background = "linear-gradient(135deg, rgba(180,149,226,0.96), rgba(244,114,182,0.92))";
+        speech.style.color = "#fff";
+
+        spawnThemedBurst(mayaX, centerY, ["#e4d6fa", "#c3a7ea", "#fb7185", "#fef08a", "#f9ebc2"], ["heart", "star", "rect"], 44);
+        if (mayaQuoteIdx % 2 === 0) spawnHeartFountain(mayaX, rect.top + rect.height * 0.35, 14);
+        playMayaSound();
+      } else if (zone === "kubi") {
+        // KUBİ (Sağ): Smokin zıplaması + el sallama + mavi-altın yıldız & şeritler
+        triggerHaptic(16);
+        if (kubiEl) {
+          kubiEl.classList.add("kubi-pop");
+          setTimeout(() => kubiEl.classList.remove("kubi-pop"), 760);
+        } else {
+          slot.classList.add("kubi-jump");
+          setTimeout(() => slot.classList.remove("kubi-jump"), 700);
+        }
+        if (armEl) {
+          armEl.classList.add("is-waving");
+          setTimeout(() => armEl.classList.remove("is-waving"), 650);
+        }
+
+        const pool = guest
+          ? [...INVITE.kubiOnlyQuotes, `Kubi: ${guest}, sizi aramızda görmek şimdiden çok heyecanlı! 🥂`]
+          : INVITE.kubiOnlyQuotes;
+        speech.textContent = pool[kubiOnlyQuoteIdx % pool.length];
+        kubiOnlyQuoteIdx++;
+        speech.style.background = "linear-gradient(135deg, rgba(56,158,230,0.96), rgba(37,99,235,0.94))";
+        speech.style.color = "#fff";
+
+        spawnThemedBurst(kubiX, centerY, ["#76d2ff", "#60a5fa", "#d6b25e", "#fef08a", "#ffffff"], ["star", "ribbon", "rect"], 44);
+        playKubiSound();
+      } else {
+        // ORTA (Kalp / Tektaş Yüzük): Sevgi eğilmesi + yüzük parlaması + kalp çeşmesi
+        triggerHaptic([14, 30, 20]);
+        if (mayaEl) mayaEl.classList.add("maya-lean");
+        if (kubiEl) kubiEl.classList.add("kubi-lean");
+        if (ringEl) ringEl.classList.add("ring-pop-anim");
+        setTimeout(() => {
+          if (mayaEl) mayaEl.classList.remove("maya-lean");
+          if (kubiEl) kubiEl.classList.remove("kubi-lean");
+          if (ringEl) ringEl.classList.remove("ring-pop-anim");
+        }, 820);
+
+        const pool = guest
+          ? [...INVITE.coupleQuotes, `Maya & Kubi: ${formatGuestSalutation(guest)}, mutluluğumuza ortak olduğunuz için teşekkürler! 💍`]
+          : INVITE.coupleQuotes;
+        speech.textContent = pool[coupleQuoteIdx % pool.length];
+        coupleQuoteIdx++;
         speech.style.background = "linear-gradient(135deg, rgba(168,139,219,0.95), rgba(56,158,230,0.95))";
         speech.style.color = "#fff";
-        spawnBurst(centerX, rect.top + rect.height / 2, 42, "both");
-        playKubiSound();
+
+        detonateFirework(centerX, ringY, ["#fef08a", "#e0f2fe", "#d6b25e", "#ffffff"], 44);
+        spawnHeartFountain(centerX, rect.top + rect.height * 0.45, 20);
+        playRingSound();
       }
+
       speech.classList.add("bubble-anim");
     });
 
