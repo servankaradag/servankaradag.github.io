@@ -1,0 +1,139 @@
+name: 2027 Zinciri Akşam Hatırlatıcısı
+
+on:
+  schedule:
+    # Europe/Berlin (Bremen) 21:00 için yaz (UTC+2 -> 19:00) ve kış (UTC+1 -> 20:00) saatleri
+    - cron: '0 19 * * *'
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kontrol Et ve Telegram Hatırlatması Gönder
+        env:
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+          GIST_ID: ${{ secrets.GIST_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          node << 'EOF'
+          const APP_URL = "https://servankaradag.github.io/2027";
+          const GIST_FILE = "servan-2027-zincir.json";
+
+          async function main() {
+            const { GIST_TOKEN, GIST_ID, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, EVENT_NAME } = process.env;
+
+            // Secret'lar henüz tanımlanmamışsa hata vermeden temiz çık
+            const missingSecrets = [];
+            if (!GIST_TOKEN) missingSecrets.push("GIST_TOKEN");
+            if (!GIST_ID) missingSecrets.push("GIST_ID");
+            if (!TELEGRAM_BOT_TOKEN) missingSecrets.push("TELEGRAM_BOT_TOKEN");
+            if (!TELEGRAM_CHAT_ID) missingSecrets.push("TELEGRAM_CHAT_ID");
+
+            if (missingSecrets.length > 0) {
+              console.log(`Bilgi: Eksik repository secret(ları): ${missingSecrets.join(", ")}. Hatırlatıcı atlandı.`);
+              process.exit(0);
+            }
+
+            // Cron tetiklemesinde Europe/Berlin (Bremen) saatinin tam 21 olduğunu doğrula
+            const now = new Date();
+            const berlinHour = new Intl.DateTimeFormat("en-GB", {
+              timeZone: "Europe/Berlin",
+              hour: "2-digit",
+              hour12: false
+            }).format(now);
+
+            if (EVENT_NAME === "schedule" && berlinHour !== "21") {
+              console.log(`Europe/Berlin saati şu an ${berlinHour}:xx (hedef 21:xx). Yaz/kış saati koruması nedeniyle çıkılıyor.`);
+              process.exit(0);
+            }
+
+            // Bugünün Europe/Berlin tarihini YYYY-MM-DD olarak hesapla
+            const todayKey = new Intl.DateTimeFormat("en-CA", {
+              timeZone: "Europe/Berlin",
+              year: "numeric",
+              month: "2-digit",
+              day: "2-digit"
+            }).format(now);
+
+            const todayDisplay = new Intl.DateTimeFormat("tr-TR", {
+              timeZone: "Europe/Berlin",
+              day: "numeric",
+              month: "long",
+              year: "numeric"
+            }).format(now);
+
+            // Gizli Gist'ten güncel durumu oku
+            const gistRes = await fetch(`https://api.github.com/gists/${encodeURIComponent(GIST_ID)}`, {
+              headers: {
+                "Authorization": `Bearer ${GIST_TOKEN}`,
+                "Accept": "application/vnd.github+json",
+                "User-Agent": "servan-2027-zincir-reminder"
+              }
+            });
+
+            if (!gistRes.ok) {
+              throw new Error(`Gist okunamadı: HTTP ${gistRes.status}`);
+            }
+
+            const gistData = await gistRes.json();
+            const fileObj = gistData.files && gistData.files[GIST_FILE];
+            if (!fileObj || !fileObj.content) {
+              console.log(`Bilgi: Gist içinde ${GIST_FILE} henüz bulunamadı. Çıkılıyor.`);
+              process.exit(0);
+            }
+
+            const state = JSON.parse(fileObj.content);
+            const goals = Array.isArray(state.goals) ? state.goals : [];
+            const dayLogs = (state.logs && state.logs[todayKey]) || {};
+            const isActive = (st) => st === "full" || st === "spark" || st === "shield";
+
+            const missingGoals = goals.filter((g) => !isActive(dayLogs[g.id]));
+            const doneCount = goals.length - missingGoals.length;
+
+            let messageText = "";
+            if (missingGoals.length > 0) {
+              const listLines = missingGoals.map((g) => `• ${g.emoji || "🎯"} ${g.name}`).join("\n");
+              messageText =
+                `🔥 Kubi'den Akşam Yoklaması (${todayDisplay})\n\n` +
+                `Servan, gün bitmeden şu halkalar seni bekliyor (${doneCount}/${goals.length} tamamlandı):\n` +
+                `${listLines}\n\n` +
+                `⚡ Sadece 5 dakikalık bir kıvılcım bile zinciri canlı tutar!\n` +
+                `👉 ${APP_URL}`;
+            } else {
+              messageText =
+                `🏆 Kubi Alkışlıyor! (${todayDisplay})\n\n` +
+                `Bugünün tüm ${goals.length}/${goals.length} hedefini tamamladın, zincir sapasağlam! 🔥\n` +
+                `Yarın aynı enerjiyle devam — iyi akşamlar! ✨\n` +
+                `👉 ${APP_URL}`;
+            }
+
+            const tgRes = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                chat_id: TELEGRAM_CHAT_ID,
+                text: messageText,
+                disable_web_page_preview: false
+              })
+            });
+
+            if (!tgRes.ok) {
+              const errBody = await tgRes.text();
+              throw new Error(`Telegram gönderilemedi: HTTP ${tgRes.status} — ${errBody}`);
+            }
+
+            console.log(`Telegram mesajı gönderildi (${todayKey}, eksik hedef: ${missingGoals.length}).`);
+          }
+
+          main().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          EOF

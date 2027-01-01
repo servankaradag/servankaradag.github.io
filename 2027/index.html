@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Servan · 2027 Zinciri Kırma</title>
   <meta name="description" content="Servan 2027 Zinciri Kırma — Almanca C1, Führerschein, Elektrik ve Kubi YouTube hedefleri için Kubi RPG koçlu kişisel takip sistemi." />
+
+  <!-- PWA & Mobil Uygulama Meta Etiketleri -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="theme-color" content="#090c14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="2027 Zincir" />
 
   <!-- Uygulama İkonu (SVG Favicon) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='50%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E" />
@@ -162,17 +172,19 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <!-- Sol: Başlık & Kayıt Durumu -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 via-blue-500 to-violet-500 flex items-center justify-center text-white text-sm shadow-sm shrink-0">🔥</span>
+        <button id="brandLogoBtn" type="button" title="Servan · 2027 Zinciri (3× hızlı tık: Bulut/Ayarlar)" aria-label="Servan 2027 Zinciri logosu"
+          class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 via-blue-500 to-violet-500 flex items-center justify-center text-white text-sm shadow-sm shrink-0 active:scale-95 transition-transform cursor-pointer">🔥</button>
         <div class="truncate">
           <h1 class="font-extrabold tracking-tight text-sm sm:text-base text-slate-900 dark:text-white leading-tight truncate">
             Servan · 2027 Zinciri
           </h1>
-          <div class="flex items-center gap-1.5">
-            <span id="saveStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
-            <p id="saveStatusText" class="text-[10px] sm:text-[11px] font-mono text-slate-500 dark:text-slate-400 leading-tight truncate">
+          <button id="saveStatusBtn" type="button" title="Senkron durumunu kontrol et veya tekrar dene"
+            class="flex items-center gap-1.5 text-left group focus:outline-none">
+            <span id="saveStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block shrink-0"></span>
+            <span id="saveStatusText" class="text-[10px] sm:text-[11px] font-mono text-slate-500 dark:text-slate-400 leading-tight truncate">
               Yerel + IDB Güvende
-            </p>
-          </div>
+            </span>
+          </button>
         </div>
       </div>
 
@@ -364,6 +376,11 @@
             <span id="weeklyFocusVal" class="text-lg font-extrabold text-violet-500">0 ⏱️</span>
           </div>
         </div>
+
+        <button id="openMonthlyCardBtn" type="button"
+          class="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-sky-500/15 via-violet-500/15 to-emerald-500/15 hover:from-sky-500/25 hover:to-emerald-500/25 border border-sky-500/25 text-slate-800 dark:text-slate-100 text-xs font-bold transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+          <span>📸 Aylık Kart İndir (HD PNG)</span>
+        </button>
       </div>
 
       <!-- Gerçek Hayat Ödül Kasası -->
@@ -694,65 +711,152 @@
         <button id="closeBackupModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center">✕</button>
       </div>
 
-      <!-- Yerel Koruma Bilgisi -->
-      <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/25 p-3.5 text-xs text-emerald-700 dark:text-emerald-300 leading-relaxed">
-        <strong>🛡️ Çift Katmanlı Yerel Koruma Aktif:</strong> Verilerin aynı anda hem <code>localStorage</code> hem de silinmeye karşı çok daha dayanıklı <code>IndexedDB</code> veritabanına kaydediliyor.
-      </div>
-
-      <!-- Ücretsiz GitHub Gist Otomatik Bulut Senkronizasyonu -->
-      <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <h4 class="text-sm font-extrabold text-slate-900 dark:text-white">GitHub Gist Bulut Kaydı (Önerilen)</h4>
-          <span id="cloudBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-slate-300">Bağlı Değil</span>
+      <!-- Opsiyonel 4 Haneli Gizlilik PIN Kapısı -->
+      <div id="backupPinGate" class="hidden space-y-4 py-3 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-2xl mx-auto">🔒</div>
+        <div>
+          <h4 class="text-base font-extrabold text-slate-900 dark:text-white">Bulut &amp; Ayarlar Kilitli</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Devam etmek için 4 haneli gizlilik PIN kodunu gir.</p>
         </div>
-        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-          Tarayıcı geçmişini silsen veya telefon değiştirsen bile verilerin asla kaybolmaz! GitHub'da sadece <strong>gist</strong> yetkili bir Token oluşturup aşağıya yapıştır; her tıklaman gizli Gist'ine otomatik yedeklensin.
-        </p>
-
-        <div class="space-y-2.5">
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">GitHub Personal Access Token (sadece <code>gist</code> yetkisi)</label>
-            <input id="ghTokenInput" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
-              class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0f131f] border border-slate-200 dark:border-white/10 text-xs font-mono text-slate-900 dark:text-white" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Gist ID (İlk bağlantıda boş bırak, otomatik oluşur)</label>
-            <input id="ghGistIdInput" type="text" placeholder="Otomatik oluşturulacak veya mevcut Gist ID'ni gir"
-              class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0f131f] border border-slate-200 dark:border-white/10 text-xs font-mono text-slate-900 dark:text-white" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-          <button id="cloudSaveBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors">
-            ☁️ Buluta Bağlan &amp; Kaydet
-          </button>
-          <button id="cloudPullBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/15 text-slate-800 dark:text-white text-xs font-bold transition-colors">
-            ⬇️ Buluttan Geri Çek
+        <div class="max-w-[220px] mx-auto space-y-2.5">
+          <input id="pinUnlockInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••"
+            class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-[#0f131f] border border-slate-200 dark:border-white/10 text-center text-xl font-mono tracking-[0.5em] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+          <p id="pinUnlockError" class="hidden text-xs font-semibold text-rose-500">Hatalı PIN, tekrar dene.</p>
+          <button id="pinUnlockBtn" type="button"
+            class="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold hover:opacity-90 transition-opacity">
+            🔓 Kilidi Aç
           </button>
         </div>
-        <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
-          <span id="cloudLastSyncText">Son senkron: —</span>
-          <a href="https://github.com/settings/tokens/new?scopes=gist&description=Servan-2027-Zincir" target="_blank" rel="noopener noreferrer" class="text-sky-500 hover:underline">
-            Token Oluştur ↗
-          </a>
+      </div>
+
+      <!-- Modal Ana İçeriği (PIN açıkken kilit açılınca görünür) -->
+      <div id="backupModalBody" class="space-y-5">
+        <!-- Yerel Koruma Bilgisi -->
+        <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/25 p-3.5 text-xs text-emerald-700 dark:text-emerald-300 leading-relaxed">
+          <strong>🛡️ Çift Katmanlı Yerel Koruma Aktif:</strong> Verilerin aynı anda hem <code>localStorage</code> hem de silinmeye karşı çok daha dayanıklı <code>IndexedDB</code> veritabanına kaydediliyor.
+        </div>
+
+        <!-- Ücretsiz GitHub Gist Otomatik Bulut Senkronizasyonu -->
+        <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-extrabold text-slate-900 dark:text-white">GitHub Secret Gist Bulut Kaydı</h4>
+            <span id="cloudBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-slate-300">Bağlı Değil</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+            Token ve Gist ID yalnızca bu tarayıcının <code>localStorage</code> alanında saklanır; oluşturulan Gist daima gizlidir (<code>public: false</code>). Çoklu cihazda gün/hedef bazlı akıllı birleştirme yapılır.
+          </p>
+
+          <div class="space-y-2.5">
+            <div>
+              <label for="ghTokenInput" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">GitHub Personal Access Token (sadece <code>gist</code> yetkisi)</label>
+              <input id="ghTokenInput" type="password" autocomplete="off" placeholder="GitHub Token'ını buraya yapıştır"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0f131f] border border-slate-200 dark:border-white/10 text-xs font-mono text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label for="ghGistIdInput" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Gist ID (İlk bağlantıda boş bırak, gizli Gist otomatik oluşur)</label>
+              <input id="ghGistIdInput" type="text" autocomplete="off" placeholder="Otomatik oluşturulacak veya mevcut Gist ID'ni gir"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0f131f] border border-slate-200 dark:border-white/10 text-xs font-mono text-slate-900 dark:text-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+            <button id="cloudSaveBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors">
+              ☁️ Buluta Bağlan &amp; Kaydet
+            </button>
+            <button id="cloudPullBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/15 text-slate-800 dark:text-white text-xs font-bold transition-colors">
+              ⬇️ Buluttan Akıllı Birleştir
+            </button>
+            <button id="cloudTestBtn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-bold transition-colors">
+              🔍 Bağlantıyı Test Et
+            </button>
+            <button id="cloudDisconnectBtn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-rose-600 dark:text-rose-400 text-xs font-bold transition-colors">
+              🔌 Bağlantıyı Kes (Token'ı Temizle)
+            </button>
+          </div>
+
+          <!-- Bağlantı Test Sonuç Kutusu -->
+          <div id="cloudTestResult" class="hidden rounded-xl p-3 text-[11px] font-mono leading-relaxed border"></div>
+
+          <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
+            <span id="cloudLastSyncText">Son senkron: —</span>
+            <a href="https://github.com/settings/tokens/new?scopes=gist&description=Servan-2027-Zincir" target="_blank" rel="noopener noreferrer" class="text-sky-500 hover:underline">
+              Token Oluştur ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Opsiyonel 4 Haneli Gizlilik PIN Kilidi -->
+        <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">🔒 Gizlilik PIN Kilidi (Opsiyonel)</h4>
+            <span id="pinStatusBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-slate-300">Kapalı</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+            Bulut/ayarlar modalını 4 haneli PIN ile koruyabilirsin. Yalnızca SHA-256 özeti yerel <code>localStorage</code>'da saklanır.
+          </p>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="pinSetupInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="4 haneli PIN"
+              class="w-32 px-3 py-2 rounded-xl bg-white dark:bg-[#0f131f] border border-slate-200 dark:border-white/10 text-xs font-mono text-center tracking-[0.25em] text-slate-900 dark:text-white" />
+            <button id="pinEnableBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold hover:opacity-90">
+              PIN'i Kaydet
+            </button>
+            <button id="pinDisableBtn" type="button" class="hidden px-3.5 py-2 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-500/25">
+              Kilidi Kapat
+            </button>
+          </div>
+        </div>
+
+        <!-- Klasik Dosya Yedekleme -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button id="exportJsonBtn" type="button" class="px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 flex items-center justify-center gap-2">
+            <span>⬇️ Yedeği İndir (.json)</span>
+          </button>
+          <label class="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-white/10 text-slate-800 dark:text-white text-xs font-semibold hover:bg-slate-200 dark:hover:bg-white/15 flex items-center justify-center gap-2 cursor-pointer">
+            <span>⬆️ Yedek Yükle</span>
+            <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
+          </label>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 dark:border-white/10 flex items-center justify-between">
+          <span class="text-[11px] text-slate-400">Baştan başlamak istersen:</span>
+          <button id="askResetBtn" type="button" class="text-xs font-semibold text-rose-500 hover:underline">
+            Verileri Sıfırla
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AYLIK BAŞARI ÖZETİ KARTI (HD PNG) MODALI ==================== -->
+  <div id="monthlyCardModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div id="monthlyCardBackdrop" class="absolute inset-0"></div>
+    <div class="pop-anim relative z-10 w-full max-w-lg rounded-3xl bg-white dark:bg-[#131826] border border-slate-200 dark:border-white/10 p-5 sm:p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">📸 Aylık Başarı Özeti Kartı</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">1080×1350 HD PNG · Mevcut tema &amp; Kubi RPG seviyenle otomatik çizilir</p>
+        </div>
+        <button id="closeMonthlyCardBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0">✕</button>
+      </div>
+
+      <div class="flex items-center justify-between gap-3">
+        <label for="monthlyCardMonthSelect" class="text-xs font-bold text-slate-600 dark:text-slate-300 shrink-0">Ay Seç:</label>
+        <select id="monthlyCardMonthSelect"
+          class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#1a2030] border border-slate-200 dark:border-white/10 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500/40">
+        </select>
+      </div>
+
+      <div class="flex justify-center">
+        <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-xl p-1 bg-slate-100 dark:bg-black/30">
+          <canvas id="monthlyCardCanvas" width="1080" height="1350" class="block rounded-xl max-w-full h-auto" style="max-height: 440px; width: auto;"></canvas>
         </div>
       </div>
 
-      <!-- Klasik Dosya Yedekleme -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <button id="exportJsonBtn" type="button" class="px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 flex items-center justify-center gap-2">
-          <span>⬇️ Yedeği İndir (.json)</span>
-        </button>
-        <label class="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-white/10 text-slate-800 dark:text-white text-xs font-semibold hover:bg-slate-200 dark:hover:bg-white/15 flex items-center justify-center gap-2 cursor-pointer">
-          <span>⬆️ Yedek Yükle</span>
-          <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
-        </label>
-      </div>
-
-      <div class="pt-3 border-t border-slate-100 dark:border-white/10 flex items-center justify-between">
-        <span class="text-[11px] text-slate-400">Baştan başlamak istersen:</span>
-        <button id="askResetBtn" type="button" class="text-xs font-semibold text-rose-500 hover:underline">
-          Verileri Sıfırla
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="cancelMonthlyCardBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold">Kapat</button>
+        <button id="downloadMonthlyPngBtn" type="button"
+          class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 via-sky-500 to-violet-500 text-white text-xs sm:text-sm font-bold hover:opacity-95 active:scale-95 transition-all shadow-md">
+          ⬇️ PNG Olarak İndir
         </button>
       </div>
     </div>
@@ -771,6 +875,14 @@
     </div>
   </div>
 
+  <!-- ==================== KUBİ ÜSTÜ KONUŞMA BALONU (Üst Katman) ==================== -->
+  <div id="kubiSpeechBubble" role="status" aria-live="polite"
+    class="fixed pointer-events-none opacity-0 scale-95 translate-y-2 transition-all duration-200 z-[48] max-w-[270px] sm:max-w-[310px] px-3.5 py-2 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[11px] sm:text-xs font-bold leading-snug shadow-2xl border border-sky-400/40 dark:border-slate-200 text-center"
+    style="left: -9999px; top: -9999px;">
+    <span id="kubiSpeechBubbleText"></span>
+    <span id="kubiSpeechBubbleTail" aria-hidden="true" class="absolute -bottom-1.5 w-3 h-3 rotate-45 bg-slate-900 dark:bg-white border-r border-b border-sky-400/40 dark:border-slate-200" style="left: 50%; margin-left: -6px;"></span>
+  </div>
+
   <!-- ==================== TOAST BİLDİRİMİ ==================== -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
     <div class="px-4 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-2xl flex items-center gap-2 whitespace-nowrap">
@@ -786,10 +898,30 @@
        ============================================================ */
     const STORAGE_KEY = "servan-2027-chain-v1";
     const CLOUD_CONFIG_KEY = "servan-2027-cloud-cfg-v1";
+    const PENDING_SYNC_KEY = "servan-2027-pending-sync-v1";
+    const PIN_HASH_KEY = "servan-2027-pin-hash-v1";
     const IDB_NAME = "Servan2027ChainDB";
     const IDB_STORE = "stateStore";
     const TARGET_YEAR = 2027;
     const ENGAGEMENT_DAY = "2027-01-25"; // Özel gün işareti 💍
+    const KUBI_VIDEO_STAGES = ["Fikir", "Senaryo", "Sahne", "Kurgu", "Yayında"];
+
+    const DEFAULT_TRACKERS = {
+      "almanca-c1": { minutes: 0, words: 0 },
+      "fuhrerschein": { questions: 0, lessons: 0 },
+      "elektrik": {
+        topics: [
+          { id: "el-1", title: "Ohm Yasası & Temel Devreler", done: false },
+          { id: "el-2", title: "VDE 5 Sicherheitsregeln", done: false },
+          { id: "el-3", title: "Şema & Pano Okuma", done: false }
+        ]
+      },
+      "youtube-kubi": {
+        activeTitle: "Kubi 2027 İlk Bölüm",
+        stage: 0,
+        publishedCount: 0
+      }
+    };
 
     const DEFAULT_GOALS = [
       {
@@ -943,7 +1075,11 @@
     let state = {
       goals: [],
       logs: {},
+      logMeta: {},
       notes: {},
+      noteMeta: {},
+      trackers: {},
+      trackerMeta: {},
       rewards: [],
       manifesto: DEFAULT_MANIFESTO,
       focusSessions: 0,
@@ -956,6 +1092,12 @@
       gistId: "",
       lastSync: ""
     };
+
+    let syncState = "local"; // "local" | "synced" | "syncing" | "pending" | "offline" | "error"
+    let pendingSync = false;
+    let lastSyncError = "";
+    const expandedTrackers = new Set();
+    let brandTapTimestamps = [];
 
     let selectedDate = getTodayKey();
     let heatmapFilter = "all";
@@ -977,17 +1119,189 @@
       return JSON.parse(JSON.stringify(obj));
     }
 
+    function normalizeTrackers(rawTrackers) {
+      const rt = rawTrackers && typeof rawTrackers === "object" ? rawTrackers : {};
+      const c1 = rt["almanca-c1"] && typeof rt["almanca-c1"] === "object" ? rt["almanca-c1"] : {};
+      const fh = rt["fuhrerschein"] && typeof rt["fuhrerschein"] === "object" ? rt["fuhrerschein"] : {};
+      const el = rt["elektrik"] && typeof rt["elektrik"] === "object" ? rt["elektrik"] : {};
+      const yt = rt["youtube-kubi"] && typeof rt["youtube-kubi"] === "object" ? rt["youtube-kubi"] : {};
+
+      const topics = Array.isArray(el.topics)
+        ? el.topics
+            .filter((t) => t && typeof t.title === "string" && t.title.trim())
+            .map((t, i) => ({
+              id: typeof t.id === "string" && t.id ? t.id : `el-${i + 1}`,
+              title: t.title.trim().slice(0, 80),
+              done: Boolean(t.done)
+            }))
+        : cloneObj(DEFAULT_TRACKERS["elektrik"].topics);
+
+      return {
+        "almanca-c1": {
+          minutes: Math.max(0, Number(c1.minutes) || 0),
+          words: Math.max(0, Number(c1.words) || 0)
+        },
+        "fuhrerschein": {
+          questions: Math.max(0, Number(fh.questions) || 0),
+          lessons: Math.max(0, Number(fh.lessons) || 0)
+        },
+        "elektrik": { topics },
+        "youtube-kubi": {
+          activeTitle: typeof yt.activeTitle === "string" ? yt.activeTitle.slice(0, 80) : DEFAULT_TRACKERS["youtube-kubi"].activeTitle,
+          stage: Math.min(KUBI_VIDEO_STAGES.length - 1, Math.max(0, Number(yt.stage) || 0)),
+          publishedCount: Math.max(0, Number(yt.publishedCount) || 0)
+        }
+      };
+    }
+
     function normalizeState(raw) {
       return {
         goals: Array.isArray(raw?.goals) && raw.goals.length > 0 ? raw.goals : cloneObj(DEFAULT_GOALS),
         logs: raw?.logs && typeof raw.logs === "object" ? raw.logs : {},
+        logMeta: raw?.logMeta && typeof raw.logMeta === "object" ? raw.logMeta : {},
         notes: raw?.notes && typeof raw.notes === "object" ? raw.notes : {},
+        noteMeta: raw?.noteMeta && typeof raw.noteMeta === "object" ? raw.noteMeta : {},
+        trackers: normalizeTrackers(raw?.trackers),
+        trackerMeta: raw?.trackerMeta && typeof raw.trackerMeta === "object" ? raw.trackerMeta : {},
         rewards: Array.isArray(raw?.rewards) && raw.rewards.length > 0 ? raw.rewards : cloneObj(DEFAULT_REWARDS),
         manifesto: typeof raw?.manifesto === "string" && raw.manifesto.trim() ? raw.manifesto : DEFAULT_MANIFESTO,
         focusSessions: typeof raw?.focusSessions === "number" ? raw.focusSessions : 0,
         sound: typeof raw?.sound === "boolean" ? raw.sound : true,
         updatedAt: typeof raw?.updatedAt === "number" ? raw.updatedAt : Date.now()
       };
+    }
+
+    function mergeStates(localRaw, remoteRaw) {
+      const local = normalizeState(localRaw);
+      const remote = normalizeState(remoteRaw);
+      const remoteNewer = (remote.updatedAt || 0) >= (local.updatedAt || 0);
+
+      // 1. Hedefler (daha yeni tarafın sırası & tanımları; diğer tarafta sonradan eklenen custom hedefler korunur)
+      const primaryGoals = remoteNewer ? remote.goals : local.goals;
+      const secondaryGoals = remoteNewer ? local.goals : remote.goals;
+      const mergedGoals = cloneObj(primaryGoals);
+      const seenGoalIds = new Set(mergedGoals.map((g) => g.id));
+      const baseTs = Math.min(local.updatedAt || 0, remote.updatedAt || 0);
+      for (const g of secondaryGoals) {
+        if (!seenGoalIds.has(g.id)) {
+          // Eğer custom hedef olarak yeni eklendiyse (goal- prefix veya diğer tarafta hiç yoksa ve logs'ta kaydı varsa) koru
+          const hasLog = Object.values(local.logs).some((d) => d && d[g.id]) || Object.values(remote.logs).some((d) => d && d[g.id]);
+          if (hasLog && baseTs > 0) {
+            mergedGoals.push(cloneObj(g));
+            seenGoalIds.add(g.id);
+          }
+        }
+      }
+
+      // 2. Gün / Hedef bazlı akıllı log birleştirme (logMeta zaman damgalarıyla çakışma + silme koruması)
+      const mergedLogs = {};
+      const mergedLogMeta = {};
+      const allPairKeys = new Set([
+        ...Object.keys(local.logMeta || {}),
+        ...Object.keys(remote.logMeta || {})
+      ]);
+      const collectLogKeys = (logsObj) => {
+        for (const [dk, dayMap] of Object.entries(logsObj || {})) {
+          if (!dayMap || typeof dayMap !== "object") continue;
+          for (const gid of Object.keys(dayMap)) {
+            allPairKeys.add(`${dk}:${gid}`);
+          }
+        }
+      };
+      collectLogKeys(local.logs);
+      collectLogKeys(remote.logs);
+
+      for (const pairKey of allPairKeys) {
+        const sepIdx = pairKey.indexOf(":");
+        if (sepIdx <= 0) continue;
+        const dk = pairKey.slice(0, sepIdx);
+        const gid = pairKey.slice(sepIdx + 1);
+        const lVal = local.logs[dk]?.[gid];
+        const rVal = remote.logs[dk]?.[gid];
+        const lMeta = Number(local.logMeta?.[pairKey]) || 0;
+        const rMeta = Number(remote.logMeta?.[pairKey]) || 0;
+        const lEffTs = lMeta || (lVal ? (local.updatedAt || 1) : 0);
+        const rEffTs = rMeta || (rVal ? (remote.updatedAt || 1) : 0);
+
+        let chosenVal;
+        let chosenMeta;
+        if (lEffTs > rEffTs) {
+          chosenVal = lVal;
+          chosenMeta = lMeta || lEffTs;
+        } else if (rEffTs > lEffTs) {
+          chosenVal = rVal;
+          chosenMeta = rMeta || rEffTs;
+        } else {
+          chosenVal = remoteNewer ? rVal : lVal;
+          chosenMeta = Math.max(lMeta, rMeta);
+        }
+
+        if (chosenVal) {
+          if (!mergedLogs[dk]) mergedLogs[dk] = {};
+          mergedLogs[dk][gid] = chosenVal;
+        }
+        if (chosenMeta > 0) {
+          mergedLogMeta[pairKey] = chosenMeta;
+        }
+      }
+
+      // 3. Günlük Zafer Notları (noteMeta ile gün bazlı birleştirme)
+      const mergedNotes = {};
+      const mergedNoteMeta = {};
+      const allNoteDays = new Set([
+        ...Object.keys(local.notes || {}),
+        ...Object.keys(remote.notes || {}),
+        ...Object.keys(local.noteMeta || {}),
+        ...Object.keys(remote.noteMeta || {})
+      ]);
+      for (const dk of allNoteDays) {
+        const lTxt = local.notes?.[dk];
+        const rTxt = remote.notes?.[dk];
+        const lMeta = Number(local.noteMeta?.[dk]) || 0;
+        const rMeta = Number(remote.noteMeta?.[dk]) || 0;
+        const lTs = lMeta || (lTxt ? (local.updatedAt || 1) : 0);
+        const rTs = rMeta || (rTxt ? (remote.updatedAt || 1) : 0);
+        const pickLocal = lTs > rTs || (lTs === rTs && !remoteNewer);
+        const chosenTxt = pickLocal ? lTxt : rTxt;
+        if (chosenTxt && String(chosenTxt).trim()) mergedNotes[dk] = chosenTxt;
+        const maxMeta = Math.max(lMeta, rMeta);
+        if (maxMeta > 0) mergedNoteMeta[dk] = maxMeta;
+      }
+
+      // 4. Mini İlerleme Sayaçları (hedef bazlı trackerMeta ile birleştirme)
+      const mergedTrackers = {};
+      const mergedTrackerMeta = {};
+      for (const tk of Object.keys(DEFAULT_TRACKERS)) {
+        const lMeta = Number(local.trackerMeta?.[tk]) || 0;
+        const rMeta = Number(remote.trackerMeta?.[tk]) || 0;
+        const pickRemote = rMeta > lMeta || (rMeta === lMeta && remoteNewer);
+        mergedTrackers[tk] = cloneObj(pickRemote ? remote.trackers[tk] : local.trackers[tk]);
+        const maxTs = Math.max(lMeta, rMeta);
+        if (maxTs > 0) mergedTrackerMeta[tk] = maxTs;
+      }
+
+      // 5. Ödüller (claimed durumu korunur)
+      const primaryRewards = remoteNewer ? remote.rewards : local.rewards;
+      const otherRewardMap = new Map((remoteNewer ? local.rewards : remote.rewards).map((r) => [r.id, r]));
+      const mergedRewards = primaryRewards.map((r) => {
+        const other = otherRewardMap.get(r.id);
+        return { ...cloneObj(r), claimed: Boolean(r.claimed || other?.claimed) };
+      });
+
+      return normalizeState({
+        goals: mergedGoals,
+        logs: mergedLogs,
+        logMeta: mergedLogMeta,
+        notes: mergedNotes,
+        noteMeta: mergedNoteMeta,
+        trackers: mergedTrackers,
+        trackerMeta: mergedTrackerMeta,
+        rewards: mergedRewards,
+        manifesto: remoteNewer ? remote.manifesto : local.manifesto,
+        focusSessions: Math.max(local.focusSessions || 0, remote.focusSessions || 0),
+        sound: remoteNewer ? remote.sound : local.sound,
+        updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0, Date.now())
+      });
     }
 
     // IndexedDB Yardımcıları
@@ -1034,6 +1348,14 @@
       }
     }
 
+    function setPendingSync(flag) {
+      pendingSync = Boolean(flag);
+      try {
+        if (pendingSync) localStorage.setItem(PENDING_SYNC_KEY, "1");
+        else localStorage.removeItem(PENDING_SYNC_KEY);
+      } catch (e) {}
+    }
+
     function loadCloudConfig() {
       try {
         const raw = localStorage.getItem(CLOUD_CONFIG_KEY);
@@ -1043,43 +1365,89 @@
           cloudConfig.gistId = parsed.gistId || "";
           cloudConfig.lastSync = parsed.lastSync || "";
         }
+        pendingSync = localStorage.getItem(PENDING_SYNC_KEY) === "1";
       } catch (e) {}
+
+      if (cloudConfig.token && cloudConfig.gistId) {
+        if (!navigator.onLine) syncState = "offline";
+        else if (pendingSync) syncState = "pending";
+        else syncState = "synced";
+      } else {
+        syncState = "local";
+      }
       updateCloudStatusUI();
     }
 
     function saveCloudConfig() {
       try {
-        localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cloudConfig));
+        if (cloudConfig.token || cloudConfig.gistId) {
+          localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cloudConfig));
+        } else {
+          localStorage.removeItem(CLOUD_CONFIG_KEY);
+        }
       } catch (e) {}
       updateCloudStatusUI();
     }
 
-    function updateCloudStatusUI(syncing = false) {
+    function updateCloudStatusUI() {
       const dot = document.getElementById("saveStatusDot");
       const text = document.getElementById("saveStatusText");
+      const btn = document.getElementById("saveStatusBtn");
       const badge = document.getElementById("cloudBadge");
       const lastEl = document.getElementById("cloudLastSyncText");
+      const hasCloud = Boolean(cloudConfig.token && cloudConfig.gistId);
 
-      if (syncing) {
-        dot.className = "w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse inline-block";
-        text.textContent = "Buluta kaydediliyor...";
-        return;
-      }
+      if (hasCloud) {
+        if (syncState === "syncing") {
+          dot.className = "w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse inline-block shrink-0";
+          text.textContent = "Buluta kaydediliyor...";
+          text.className = "text-[10px] sm:text-[11px] font-mono text-amber-600 dark:text-amber-300 leading-tight truncate";
+        } else if (syncState === "offline" || !navigator.onLine) {
+          dot.className = "w-1.5 h-1.5 rounded-full bg-orange-500 inline-block shrink-0";
+          text.textContent = pendingSync ? "Çevrimdışı · Senkron bekliyor" : "Çevrimdışı · Yerel + IDB";
+          text.className = "text-[10px] sm:text-[11px] font-mono text-orange-600 dark:text-orange-400 leading-tight truncate";
+        } else if (syncState === "error") {
+          dot.className = "w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse inline-block shrink-0";
+          text.textContent = "⚠️ Bulut hatası · Tekrar dene ↻";
+          text.className = "text-[10px] sm:text-[11px] font-mono text-rose-600 dark:text-rose-400 font-semibold leading-tight truncate underline underline-offset-2";
+        } else if (syncState === "pending" || pendingSync) {
+          dot.className = "w-1.5 h-1.5 rounded-full bg-amber-500 inline-block shrink-0";
+          text.textContent = "Senkron bekliyor · Gönder ↻";
+          text.className = "text-[10px] sm:text-[11px] font-mono text-amber-600 dark:text-amber-300 leading-tight truncate";
+        } else {
+          dot.className = "w-1.5 h-1.5 rounded-full bg-sky-400 inline-block shrink-0";
+          text.textContent = "☁️ Bulut + IDB Güvende";
+          text.className = "text-[10px] sm:text-[11px] font-mono text-slate-500 dark:text-slate-400 leading-tight truncate";
+        }
 
-      if (cloudConfig.token && cloudConfig.gistId) {
-        dot.className = "w-1.5 h-1.5 rounded-full bg-sky-400 inline-block";
-        text.textContent = "☁️ Bulut + IDB Güvende";
         if (badge) {
-          badge.textContent = "Bulut Aktif ✓";
-          badge.className = "text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold";
+          if (syncState === "error") {
+            badge.textContent = "Senkron Hatası ⚠️";
+            badge.className = "text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 font-bold";
+          } else if (syncState === "offline" || !navigator.onLine) {
+            badge.textContent = "Çevrimdışı";
+            badge.className = "text-[10px] font-mono px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-600 dark:text-orange-400 font-bold";
+          } else if (syncState === "pending" || pendingSync) {
+            badge.textContent = "Bekleyen Kayıt";
+            badge.className = "text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300 font-bold";
+          } else {
+            badge.textContent = "Bulut Aktif ✓";
+            badge.className = "text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold";
+          }
         }
       } else {
-        dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block";
+        dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block shrink-0";
         text.textContent = "Yerel + IDB Güvende";
+        text.className = "text-[10px] sm:text-[11px] font-mono text-slate-500 dark:text-slate-400 leading-tight truncate";
         if (badge) {
           badge.textContent = "Bağlı Değil";
           badge.className = "text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-slate-300";
         }
+      }
+      if (btn) {
+        btn.title = lastSyncError
+          ? `Son hata: ${lastSyncError} — Tekrar denemek için tıkla`
+          : "Senkron durumunu kontrol et veya tekrar dene";
       }
       if (lastEl) lastEl.textContent = `Son senkron: ${cloudConfig.lastSync || "—"}`;
     }
@@ -1120,9 +1488,33 @@
       saveToIDB(state);
 
       if (cloudConfig.token && cloudConfig.gistId) {
+        setPendingSync(true);
         clearTimeout(cloudSyncDebounce);
-        cloudSyncDebounce = setTimeout(() => pushStateToGist(true), 1500);
+        cloudSyncDebounce = null;
+        if (!navigator.onLine) {
+          syncState = "offline";
+          updateCloudStatusUI();
+          return;
+        }
+        syncState = "pending";
+        updateCloudStatusUI();
+        cloudSyncDebounce = setTimeout(() => {
+          cloudSyncDebounce = null;
+          pushStateToGist(true);
+        }, 1500);
       }
+    }
+
+    function buildGistPayload(compact = false) {
+      return {
+        description: "Servan 2027 Zinciri Kırma — Otomatik Bulut Yedeği",
+        public: false,
+        files: {
+          "servan-2027-zincir.json": {
+            content: compact ? JSON.stringify(state) : JSON.stringify(state, null, 2)
+          }
+        }
+      };
     }
 
     async function pushStateToGist(silent = false) {
@@ -1130,18 +1522,18 @@
         if (!silent) showToast("Önce GitHub Token girmen gerekiyor.", "⚠️");
         return false;
       }
-      updateCloudStatusUI(true);
-      try {
-        const payload = {
-          description: "Servan 2027 Zinciri Kırma — Otomatik Bulut Yedeği",
-          public: false,
-          files: {
-            "servan-2027-zincir.json": {
-              content: JSON.stringify(state, null, 2)
-            }
-          }
-        };
+      if (!navigator.onLine) {
+        setPendingSync(true);
+        syncState = "offline";
+        updateCloudStatusUI();
+        if (!silent) showToast("İnternet yok — değişiklikler yerelde güvende, bağlanınca otomatik gönderilecek.", "📡");
+        return false;
+      }
 
+      syncState = "syncing";
+      updateCloudStatusUI();
+      try {
+        const payload = buildGistPayload(false);
         const isUpdate = Boolean(cloudConfig.gistId);
         const url = isUpdate
           ? `https://api.github.com/gists/${encodeURIComponent(cloudConfig.gistId)}`
@@ -1149,6 +1541,7 @@
 
         const res = await fetch(url, {
           method: isUpdate ? "PATCH" : "POST",
+          cache: "no-store",
           headers: {
             "Authorization": `Bearer ${cloudConfig.token}`,
             "Accept": "application/vnd.github+json",
@@ -1162,27 +1555,101 @@
         cloudConfig.gistId = json.id;
         const now = new Date();
         cloudConfig.lastSync = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        setPendingSync(false);
+        lastSyncError = "";
+        syncState = "synced";
         saveCloudConfig();
 
         const gistInput = document.getElementById("ghGistIdInput");
         if (gistInput) gistInput.value = cloudConfig.gistId;
-        if (!silent) showToast("Buluta bağlandı ve yedeklendi! ☁️", "✅");
+        if (!silent) showToast("Gizli Gist'e bağlandı ve yedeklendi! ☁️", "✅");
         return true;
       } catch (err) {
-        updateCloudStatusUI(false);
-        if (!silent) showToast("Bulut hatası: Token yetkisini (gist) veya Gist ID'yi kontrol et.", "⚠️");
+        setPendingSync(true);
+        lastSyncError = err?.message || "Ağ hatası";
+        syncState = navigator.onLine ? "error" : "offline";
+        updateCloudStatusUI();
+        if (!silent) showToast(`Bulut hatası (${lastSyncError}): Token yetkisini (gist) veya Gist ID'yi kontrol et.`, "⚠️");
         return false;
       }
     }
+
+    // Sekme kapanırken veya mobil uygulama arka plana düşerken bekleyen kaydı keepalive ile anında gönder
+    function flushPendingCloudSyncKeepalive() {
+      if (!cloudConfig.token || !cloudConfig.gistId || !navigator.onLine) return;
+      if (!cloudSyncDebounce && !pendingSync) return;
+
+      if (cloudSyncDebounce) {
+        clearTimeout(cloudSyncDebounce);
+        cloudSyncDebounce = null;
+      }
+      try {
+        const bodyStr = JSON.stringify(buildGistPayload(true));
+        fetch(`https://api.github.com/gists/${encodeURIComponent(cloudConfig.gistId)}`, {
+          method: "PATCH",
+          keepalive: true,
+          cache: "no-store",
+          headers: {
+            "Authorization": `Bearer ${cloudConfig.token}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: bodyStr
+        }).then((res) => {
+          if (res && res.ok) {
+            setPendingSync(false);
+            syncState = "synced";
+            const now = new Date();
+            cloudConfig.lastSync = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+            saveCloudConfig();
+          }
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        flushPendingCloudSyncKeepalive();
+      }
+    });
+    window.addEventListener("pagehide", flushPendingCloudSyncKeepalive);
+
+    window.addEventListener("online", () => {
+      if (cloudConfig.token && cloudConfig.gistId) {
+        if (pendingSync) {
+          pushStateToGist(true).then((ok) => {
+            if (ok) showToast("İnternet geri geldi, bekleyen kayıt buluta gönderildi! ☁️", "✅");
+          });
+        } else {
+          syncState = "synced";
+          updateCloudStatusUI();
+        }
+      }
+    });
+
+    window.addEventListener("offline", () => {
+      if (cloudConfig.token && cloudConfig.gistId) {
+        syncState = "offline";
+        updateCloudStatusUI();
+      }
+    });
 
     async function pullStateFromGist(silent = false) {
       if (!cloudConfig.token || !cloudConfig.gistId) {
         if (!silent) showToast("Buluttan çekmek için Token ve Gist ID gerekli.", "⚠️");
         return false;
       }
-      updateCloudStatusUI(true);
+      if (!navigator.onLine) {
+        syncState = "offline";
+        updateCloudStatusUI();
+        if (!silent) showToast("Çevrimdışısın — internet bağlanınca tekrar dene.", "📡");
+        return false;
+      }
+      syncState = "syncing";
+      updateCloudStatusUI();
       try {
         const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cloudConfig.gistId)}`, {
+          cache: "no-store",
           headers: {
             "Authorization": `Bearer ${cloudConfig.token}`,
             "Accept": "application/vnd.github+json"
@@ -1194,22 +1661,204 @@
         if (!fileObj || !fileObj.content) throw new Error("Dosya bulunamadı");
 
         const remoteData = normalizeState(JSON.parse(fileObj.content));
-        if (!silent || (remoteData.updatedAt || 0) > (state.updatedAt || 0)) {
-          state = remoteData;
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-          saveToIDB(state);
-          renderAll(false);
-        }
+        const remoteSnapshot = JSON.stringify({
+          logs: remoteData.logs,
+          notes: remoteData.notes,
+          trackers: remoteData.trackers,
+          focusSessions: remoteData.focusSessions,
+          goals: remoteData.goals
+        });
+
+        const merged = mergeStates(state, remoteData);
+        const mergedSnapshot = JSON.stringify({
+          logs: merged.logs,
+          notes: merged.notes,
+          trackers: merged.trackers,
+          focusSessions: merged.focusSessions,
+          goals: merged.goals
+        });
+
+        state = merged;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        saveToIDB(state);
+        renderAll(false);
+
         const now = new Date();
         cloudConfig.lastSync = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-        saveCloudConfig();
-        if (!silent) showToast("Buluttaki tüm 2027 verilerin geri yüklendi! 🎉", "☁️");
+        lastSyncError = "";
+
+        // Eğer yerel cihazda bulutta olmayan yeni değişiklikler varsa birleşmiş veriyi buluta da yaz
+        if (mergedSnapshot !== remoteSnapshot || pendingSync) {
+          saveCloudConfig();
+          await pushStateToGist(true);
+        } else {
+          setPendingSync(false);
+          syncState = "synced";
+          saveCloudConfig();
+        }
+
+        if (!silent) showToast("Bulut ve yerel veriler akıllıca birleştirildi! 🎉", "☁️");
         return true;
       } catch (err) {
-        updateCloudStatusUI(false);
-        if (!silent) showToast("Buluttan veri çekilemedi. Token/Gist ID kontrol et.", "⚠️");
+        lastSyncError = err?.message || "Çekme hatası";
+        syncState = navigator.onLine ? "error" : "offline";
+        updateCloudStatusUI();
+        if (!silent) showToast(`Buluttan veri çekilemedi (${lastSyncError}). Token/Gist ID kontrol et.`, "⚠️");
         return false;
       }
+    }
+
+    async function testCloudConnection() {
+      const token = document.getElementById("ghTokenInput").value.trim();
+      const gistId = document.getElementById("ghGistIdInput").value.trim();
+      const box = document.getElementById("cloudTestResult");
+      if (!box) return;
+
+      const showResult = (ok, lines) => {
+        box.classList.remove("hidden");
+        box.className = ok
+          ? "rounded-xl p-3 text-[11px] font-mono leading-relaxed border bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300"
+          : "rounded-xl p-3 text-[11px] font-mono leading-relaxed border bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-300";
+        box.innerHTML = lines.map((l) => `<div>${escapeHtml(l)}</div>`).join("");
+      };
+
+      if (!token) {
+        showResult(false, ["⚠️ Önce GitHub Personal Access Token gir."]);
+        return;
+      }
+      if (!navigator.onLine) {
+        showResult(false, ["📡 Çevrimdışı görünüyorsun. İnternet bağlantını kontrol et."]);
+        return;
+      }
+
+      showResult(true, ["🔍 Bağlantı test ediliyor..."]);
+      const t0 = performance.now();
+      try {
+        if (gistId) {
+          const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+            cache: "no-store",
+            headers: {
+              "Authorization": `Bearer ${token}`,
+              "Accept": "application/vnd.github+json"
+            }
+          });
+          const ms = Math.round(performance.now() - t0);
+          const scopes = res.headers.get("x-oauth-scopes") || "(fine-grained / gizli)";
+          if (!res.ok) {
+            showResult(false, [
+              `✗ Gist erişimi başarısız (HTTP ${res.status}, ${ms} ms)`,
+              `Yetki başlığı: ${scopes}`,
+              "Token'ın 'gist' yetkisine sahip olduğunu ve Gist ID'nin doğru olduğunu kontrol et."
+            ]);
+            return;
+          }
+          const json = await res.json();
+          const fileObj = json.files?.["servan-2027-zincir.json"];
+          const fileBytes = fileObj ? (fileObj.size || new Blob([fileObj.content || ""]).size) : 0;
+          const visibilityLabel = json.public ? "⚠️ AÇIK Gist (Gizli önerilir!)" : "Gizli (Secret Gist) ✓";
+          showResult(true, [
+            `✓ Bağlantı başarılı · Yanıt süresi: ${ms} ms`,
+            `Gist görünürlüğü: ${visibilityLabel}`,
+            `Dosya: ${fileObj ? `servan-2027-zincir.json (${(fileBytes / 1024).toFixed(2)} KB)` : "Henüz oluşturulmamış (Kaydet ile oluşur)"}`,
+            `Token yetkisi: ${scopes}`
+          ]);
+        } else {
+          const res = await fetch("https://api.github.com/user", {
+            cache: "no-store",
+            headers: {
+              "Authorization": `Bearer ${token}`,
+              "Accept": "application/vnd.github+json"
+            }
+          });
+          const ms = Math.round(performance.now() - t0);
+          const scopes = res.headers.get("x-oauth-scopes") || "(fine-grained / gizli)";
+          if (!res.ok) {
+            showResult(false, [
+              `✗ Token doğrulanamadı (HTTP ${res.status}, ${ms} ms)`,
+              "GitHub Token'ını kontrol et."
+            ]);
+            return;
+          }
+          const user = await res.json();
+          showResult(true, [
+            `✓ Token geçerli · Hesap: @${user.login || "github"} (${ms} ms)`,
+            `Token yetkisi: ${scopes}`,
+            "Gist ID boş — 'Buluta Bağlan & Kaydet' dediğinde gizli Gist otomatik oluşacak."
+          ]);
+        }
+      } catch (err) {
+        showResult(false, [`✗ Ağ hatası: ${err?.message || "Bağlanılamadı"}`]);
+      }
+    }
+
+    // --- 4 Haneli Gizlilik PIN (SHA-256) ---
+    async function sha256Hex(str) {
+      if (window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === "function") {
+        const buf = new TextEncoder().encode(str);
+        const hashBuf = await window.crypto.subtle.digest("SHA-256", buf);
+        return Array.from(new Uint8Array(hashBuf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+      // Güvenli olmayan origin (ör. http localhost) için saf JS SHA-256 yedeği
+      const K = [
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ];
+      const bytes = Array.from(new TextEncoder().encode(str));
+      const bitLen = bytes.length * 8;
+      bytes.push(0x80);
+      while ((bytes.length % 64) !== 56) bytes.push(0);
+      for (let i = 7; i >= 0; i--) bytes.push((bitLen / Math.pow(2, i * 8)) & 0xff);
+      let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+      const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+      for (let i = 0; i < bytes.length; i += 64) {
+        const W = new Array(64);
+        for (let t = 0; t < 16; t++) {
+          W[t] = (bytes[i + t * 4] << 24) | (bytes[i + t * 4 + 1] << 16) | (bytes[i + t * 4 + 2] << 8) | bytes[i + t * 4 + 3];
+        }
+        for (let t = 16; t < 64; t++) {
+          const s0 = rotr(7, W[t - 15]) ^ rotr(18, W[t - 15]) ^ (W[t - 15] >>> 3);
+          const s1 = rotr(17, W[t - 2]) ^ rotr(19, W[t - 2]) ^ (W[t - 2] >>> 10);
+          W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+        }
+        let [a, b, c, d, e, f, g, h] = H;
+        for (let t = 0; t < 64; t++) {
+          const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+          const ch = (e & f) ^ (~e & g);
+          const temp1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+          const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const temp2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + temp1) >>> 0;
+          d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+        }
+        H = [(H[0]+a)>>>0,(H[1]+b)>>>0,(H[2]+c)>>>0,(H[3]+d)>>>0,(H[4]+e)>>>0,(H[5]+f)>>>0,(H[6]+g)>>>0,(H[7]+h)>>>0];
+      }
+      return H.map((x) => x.toString(16).padStart(8, "0")).join("");
+    }
+
+    function getStoredPinHash() {
+      try { return localStorage.getItem(PIN_HASH_KEY) || ""; } catch (e) { return ""; }
+    }
+
+    function updatePinUI() {
+      const hasPin = Boolean(getStoredPinHash());
+      const badge = document.getElementById("pinStatusBadge");
+      const disableBtn = document.getElementById("pinDisableBtn");
+      const enableBtn = document.getElementById("pinEnableBtn");
+      if (badge) {
+        badge.textContent = hasPin ? "PIN Aktif 🔒" : "Kapalı";
+        badge.className = hasPin
+          ? "text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300 font-bold"
+          : "text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-slate-300";
+      }
+      if (disableBtn) disableBtn.classList.toggle("hidden", !hasPin);
+      if (enableBtn) enableBtn.textContent = hasPin ? "PIN'i Güncelle" : "PIN'i Kaydet";
     }
 
     /* ============================================================
@@ -1575,14 +2224,25 @@
 
     function getNeglectedGoal() {
       const todayKey = getTodayKey();
+      const dayOfYear = getDayOfYear(todayKey);
+      // Yılın ilk gününde kimse 2+ gündür ihmal edilmiş olamaz
+      if (dayOfYear < 2) return null;
+
       let worst = null;
-      const totalAny = Object.keys(state.logs).length;
+      const loggedDaysCount = Object.keys(state.logs).filter((dk) => {
+        const dayMap = state.logs[dk];
+        return dayMap && state.goals.some((g) => isStatusActive(dayMap[g.id]));
+      }).length;
+      const maxBack = Math.min(30, dayOfYear);
 
       for (const g of state.goals) {
         let gap = 0;
         let foundEver = false;
-        for (let back = 0; back < 30; back++) {
+        let prevDk = null;
+        for (let back = 0; back < maxBack; back++) {
           const dk = addDays(todayKey, -back);
+          if (dk === prevDk) break;
+          prevDk = dk;
           if (isStatusActive(state.logs[dk]?.[g.id])) {
             gap = back;
             foundEver = true;
@@ -1591,8 +2251,9 @@
         }
         if (foundEver && gap >= 2) {
           if (!worst || gap > worst.gap) worst = { goal: g, gap };
-        } else if (!foundEver && totalAny >= 2) {
-          if (!worst || totalAny > worst.gap) worst = { goal: g, gap: totalAny };
+        } else if (!foundEver && loggedDaysCount >= 2) {
+          const effectiveGap = Math.min(loggedDaysCount, dayOfYear);
+          if (!worst || effectiveGap > worst.gap) worst = { goal: g, gap: effectiveGap };
         }
       }
       return worst;
@@ -1600,13 +2261,18 @@
 
     function getWeeklyReport() {
       const todayKey = getTodayKey();
-      let possible = state.goals.length * 7;
+      const uniqueDateSet = new Set();
+      for (let i = 0; i < 7; i++) {
+        uniqueDateSet.add(addDays(todayKey, -i));
+      }
+      const uniqueDays = Array.from(uniqueDateSet);
+      const dayCount = uniqueDays.length;
+      const possible = state.goals.length * dayCount;
       let done = 0;
       let weekXp = 0;
       const goalCounts = {};
 
-      for (let i = 0; i < 7; i++) {
-        const dk = addDays(todayKey, -i);
+      for (const dk of uniqueDays) {
         const dayObj = state.logs[dk] || {};
         let dayDone = 0;
         for (const g of state.goals) {
@@ -1632,14 +2298,15 @@
         if (c > topCount) { topCount = c; topGoal = g; }
       }
 
+      const periodPrefix = dayCount < 7 ? `Son ${dayCount} gün: ` : "";
       let grade = "Başlangıç";
-      let msg = "İlk haftan başladı! Her gün küçük bir kıvılcım bile haftalık karneni hızla yükseltir.";
-      if (rate >= 85) { grade = "S+ Efsane"; msg = "İnanılmaz bir disiplin! Bu tempoyla 2027'de durdurulamazsın."; }
-      else if (rate >= 65) { grade = "A Harika"; msg = "Çok sağlam bir hafta geçiriyorsun, zincir güçlü akıyor!"; }
-      else if (rate >= 40) { grade = "B İyi Gidiyor"; msg = "Ritim oturuyor! Eksik kalan günleri 5 dk kıvılcımla kurtarabilirsin."; }
-      else if (done > 0) { grade = "C Isınma"; msg = "Motor çalıştı! Bugün en sevdiğin hedeften başlayıp ivme kazan."; }
+      let msg = `${periodPrefix}İlk haftan başladı! Her gün küçük bir kıvılcım bile haftalık karneni hızla yükseltir.`;
+      if (rate >= 85) { grade = "S+ Efsane"; msg = `${periodPrefix}İnanılmaz bir disiplin! Bu tempoyla 2027'de durdurulamazsın.`; }
+      else if (rate >= 65) { grade = "A Harika"; msg = `${periodPrefix}Çok sağlam gidiyorsun, zincir güçlü akıyor!`; }
+      else if (rate >= 40) { grade = "B İyi Gidiyor"; msg = `${periodPrefix}Ritim oturuyor! Eksik kalan günleri 5 dk kıvılcımla kurtarabilirsin.`; }
+      else if (done > 0) { grade = "C Isınma"; msg = `${periodPrefix}Motor çalıştı! Bugün en sevdiğin hedeften başlayıp ivme kazan.`; }
 
-      return { rate, weekXp, topGoal, topCount, grade, msg };
+      return { rate, weekXp, topGoal, topCount, dayCount, grade, msg };
     }
 
     function computeBadges() {
@@ -1750,13 +2417,15 @@
         }
       }
 
-      // Son 7 Gün Hızlı Şeridi
+      // Son 7 Gün Hızlı Şeridi (2027 sınırları içinde her zaman 7 benzersiz gün)
       const strip = document.getElementById("recentDaysStrip");
-      const quickDays = [];
-      for (let i = -3; i <= 3; i++) {
-        quickDays.push(addDays(selectedDate, i));
+      const selDayNum = getDayOfYear(selectedDate);
+      const startDayOffset = Math.max(1, Math.min(365 - 6, selDayNum - 3));
+      const uniqueDays = [];
+      for (let dNum = startDayOffset; dNum < startDayOffset + 7; dNum++) {
+        const dt = new Date(TARGET_YEAR, 0, dNum, 12, 0, 0);
+        uniqueDays.push(toDateKey(dt));
       }
-      const uniqueDays = Array.from(new Set(quickDays));
       strip.innerHTML = uniqueDays.map((dk) => {
         const d = parseDateKey(dk);
         const isSel = dk === selectedDate;
@@ -1784,6 +2453,145 @@
       });
     }
 
+    function getTrackerSummaryText(goalId) {
+      const tr = state.trackers || {};
+      if (goalId === "almanca-c1") {
+        const d = tr["almanca-c1"] || { minutes: 0, words: 0 };
+        return `${(d.minutes / 60).toFixed(1)} sa · ${d.words} kelime`;
+      }
+      if (goalId === "fuhrerschein") {
+        const d = tr["fuhrerschein"] || { questions: 0, lessons: 0 };
+        return `${d.questions} soru · ${d.lessons} ders`;
+      }
+      if (goalId === "elektrik") {
+        const topics = tr["elektrik"]?.topics || [];
+        const done = topics.filter((t) => t.done).length;
+        return `${done}/${topics.length} konu`;
+      }
+      if (goalId === "youtube-kubi") {
+        const d = tr["youtube-kubi"] || { stage: 0, publishedCount: 0 };
+        return `${KUBI_VIDEO_STAGES[d.stage] || "Fikir"} · ${d.publishedCount} video`;
+      }
+      return "";
+    }
+
+    function renderGoalTrackerPanel(goalId) {
+      const tr = state.trackers || {};
+      if (goalId === "almanca-c1") {
+        const d = tr["almanca-c1"] || { minutes: 0, words: 0 };
+        const hours = (d.minutes / 60).toFixed(1);
+        return `
+          <div class="mt-2 pt-3 border-t border-slate-100 dark:border-white/10 space-y-2.5">
+            <div class="grid grid-cols-2 gap-2 text-center">
+              <div class="rounded-xl bg-slate-50 dark:bg-white/[0.04] px-3 py-2">
+                <span class="block text-[10px] font-mono uppercase text-slate-400">Toplam Süre</span>
+                <span class="text-sm font-extrabold text-emerald-500">${hours} saat <span class="text-[10px] font-mono text-slate-400">(${d.minutes} dk)</span></span>
+              </div>
+              <div class="rounded-xl bg-slate-50 dark:bg-white/[0.04] px-3 py-2">
+                <span class="block text-[10px] font-mono uppercase text-slate-400">Kelime</span>
+                <span class="text-sm font-extrabold text-emerald-500">${d.words} kelime</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-tr-action="c1-min" data-tr-val="15" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold active:scale-95 transition-all">+15 dk</button>
+              <button type="button" data-tr-action="c1-min" data-tr-val="30" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold active:scale-95 transition-all">+30 dk</button>
+              <button type="button" data-tr-action="c1-word" data-tr-val="10" class="px-2.5 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 text-[11px] font-bold active:scale-95 transition-all">+10 kelime</button>
+              <button type="button" data-tr-action="c1-min" data-tr-val="-15" title="15 dk geri al" class="ml-auto px-2 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-500 text-[10px] font-mono hover:text-rose-500">-15dk</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (goalId === "fuhrerschein") {
+        const d = tr["fuhrerschein"] || { questions: 0, lessons: 0 };
+        return `
+          <div class="mt-2 pt-3 border-t border-slate-100 dark:border-white/10 space-y-2.5">
+            <div class="grid grid-cols-2 gap-2 text-center">
+              <div class="rounded-xl bg-slate-50 dark:bg-white/[0.04] px-3 py-2">
+                <span class="block text-[10px] font-mono uppercase text-slate-400">Teori Sorusu</span>
+                <span class="text-sm font-extrabold text-sky-500">${d.questions} soru</span>
+              </div>
+              <div class="rounded-xl bg-slate-50 dark:bg-white/[0.04] px-3 py-2">
+                <span class="block text-[10px] font-mono uppercase text-slate-400">Sürüş Dersi</span>
+                <span class="text-sm font-extrabold text-sky-500">${d.lessons} ders</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-tr-action="fh-q" data-tr-val="20" class="px-2.5 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 text-[11px] font-bold active:scale-95 transition-all">+20 soru</button>
+              <button type="button" data-tr-action="fh-q" data-tr-val="50" class="px-2.5 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 text-[11px] font-bold active:scale-95 transition-all">+50 soru</button>
+              <button type="button" data-tr-action="fh-lesson" data-tr-val="1" class="px-2.5 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold active:scale-95 transition-all">+1 ders 🚗</button>
+              <button type="button" data-tr-action="fh-q" data-tr-val="-20" title="20 soru geri al" class="ml-auto px-2 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-500 text-[10px] font-mono hover:text-rose-500">-20</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (goalId === "elektrik") {
+        const topics = tr["elektrik"]?.topics || [];
+        return `
+          <div class="mt-2 pt-3 border-t border-slate-100 dark:border-white/10 space-y-2.5">
+            <div class="space-y-1.5 max-h-40 overflow-y-auto pr-0.5">
+              ${topics.length ? topics.map((t) => `
+                <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-50 dark:bg-white/[0.04] px-2.5 py-1.5">
+                  <button type="button" data-el-toggle="${escapeHtml(t.id)}" class="flex items-center gap-2 min-w-0 flex-1 text-left">
+                    <span class="w-4 h-4 rounded-md flex items-center justify-center text-[10px] shrink-0 border ${t.done ? "bg-amber-500 border-amber-500 text-slate-950 font-bold" : "border-slate-300 dark:border-white/20 text-transparent"}">✓</span>
+                    <span class="text-xs truncate ${t.done ? "line-through text-slate-400" : "text-slate-700 dark:text-slate-200 font-medium"}">${escapeHtml(t.title)}</span>
+                  </button>
+                  <button type="button" data-el-del="${escapeHtml(t.id)}" aria-label="Konuyu sil" class="text-[11px] text-slate-400 hover:text-rose-500 px-1 shrink-0">✕</button>
+                </div>
+              `).join("") : `<p class="text-[11px] text-slate-400 italic">Henüz konu yok, aşağıdan ilk modülünü ekle.</p>`}
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input id="elektrikTopicInput" type="text" maxlength="80" placeholder="Yeni konu/modül ekle..."
+                class="flex-1 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/40" />
+              <button type="button" data-el-add="1" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold hover:opacity-90 active:scale-95 transition-all shrink-0">+ Ekle</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (goalId === "youtube-kubi") {
+        const d = tr["youtube-kubi"] || { activeTitle: "", stage: 0, publishedCount: 0 };
+        return `
+          <div class="mt-2 pt-3 border-t border-slate-100 dark:border-white/10 space-y-2.5">
+            <div class="flex items-center gap-2">
+              <input id="kubiVideoTitleInput" type="text" maxlength="80" value="${escapeHtml(d.activeTitle || "")}" placeholder="Aktif video başlığı..."
+                class="flex-1 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-500/40" />
+              <span class="px-2.5 py-1.5 rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-300 text-[11px] font-mono font-bold shrink-0">
+                🎬 ${d.publishedCount} video
+              </span>
+            </div>
+            <div class="grid grid-cols-5 gap-1">
+              ${KUBI_VIDEO_STAGES.map((label, idx) => {
+                const active = idx === d.stage;
+                const passed = idx < d.stage;
+                return `
+                  <button type="button" data-yt-stage="${idx}"
+                    class="py-1.5 px-1 rounded-lg text-[10px] font-bold transition-all text-center truncate ${
+                      active
+                        ? "bg-violet-600 text-white shadow-sm"
+                        : passed
+                          ? "bg-violet-500/20 text-violet-700 dark:text-violet-300"
+                          : "bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-white/10"
+                    }">
+                    ${label}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-mono text-slate-400">Aşama: ${d.stage + 1}/5 (${KUBI_VIDEO_STAGES[d.stage]})</span>
+              <button type="button" data-yt-publish="1"
+                class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-[11px] font-bold hover:opacity-95 active:scale-95 transition-all">
+                🎉 Videoyu Tamamla (+1)
+              </button>
+            </div>
+          </div>
+        `;
+      }
+      return "";
+    }
+
     function renderGoals() {
       const grid = document.getElementById("goalsGrid");
       const dayLogs = state.logs[selectedDate] || {};
@@ -1794,6 +2602,9 @@
         const isFull = status === "full";
         const isSpark = status === "spark";
         const isShield = status === "shield";
+        const hasTracker = Object.prototype.hasOwnProperty.call(DEFAULT_TRACKERS, g.id);
+        const isExpanded = hasTracker && expandedTrackers.has(g.id);
+        const trackerSummary = hasTracker ? getTrackerSummaryText(g.id) : "";
 
         return `
           <article class="rounded-3xl bg-white/95 dark:bg-[#111520]/95 border transition-all p-5 flex flex-col justify-between gap-4 shadow-sm"
@@ -1839,7 +2650,7 @@
 
               <!-- Alt Hızlı Aksiyonlar -->
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <div class="flex items-center gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
                   <button type="button" data-check-spark="${g.id}" title="Minimum hedef: ${escapeHtml(g.sparkDesc)}"
                     class="px-3 py-1.5 rounded-xl text-[11px] font-semibold border transition-all active:scale-95 ${isSpark ? "bg-amber-500 text-white border-amber-500" : "bg-slate-50 dark:bg-white/5 text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-white/10 hover:border-amber-400"}">
                     ⚡ Kıvılcım
@@ -1852,11 +2663,23 @@
                     class="px-3 py-1.5 rounded-xl text-[11px] font-semibold border bg-slate-50 dark:bg-white/5 text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-white/10 hover:border-violet-400 transition-all active:scale-95">
                     ⏱️ Odak
                   </button>
+                  ${hasTracker ? `
+                    <button type="button" data-toggle-tracker="${g.id}" aria-expanded="${isExpanded}"
+                      class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition-all active:scale-95 ${
+                        isExpanded
+                          ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-transparent"
+                          : "bg-slate-50 dark:bg-white/5 text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-white/10 hover:border-slate-400"
+                      }">
+                      📊 ${escapeHtml(trackerSummary)} ${isExpanded ? "▴" : "▾"}
+                    </button>
+                  ` : ""}
                 </div>
                 <span class="text-[11px] font-mono text-slate-400 dark:text-slate-500">
                   Rekor: ${best} · Top: ${totalDone}
                 </span>
               </div>
+
+              ${isExpanded ? renderGoalTrackerPanel(g.id) : ""}
             </div>
           </article>
         `;
@@ -1877,6 +2700,124 @@
       grid.querySelectorAll("[data-edit-goal]").forEach((btn) => {
         btn.addEventListener("click", () => openGoalModal(btn.dataset.editGoal));
       });
+      grid.querySelectorAll("[data-toggle-tracker]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const gid = btn.dataset.toggleTracker;
+          if (expandedTrackers.has(gid)) expandedTrackers.delete(gid);
+          else expandedTrackers.add(gid);
+          renderGoals();
+        });
+      });
+
+      // Mini İlerleme Sayaç Olayları
+      const touchTracker = (key) => {
+        if (!state.trackerMeta) state.trackerMeta = {};
+        state.trackerMeta[key] = Date.now();
+        saveState();
+      };
+
+      grid.querySelectorAll("[data-tr-action]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const act = btn.dataset.trAction;
+          const val = Number(btn.dataset.trVal) || 0;
+          if (act === "c1-min") {
+            state.trackers["almanca-c1"].minutes = Math.max(0, (state.trackers["almanca-c1"].minutes || 0) + val);
+            touchTracker("almanca-c1");
+            if (val > 0) playSparkSound();
+            showToast(`🇩🇪 Almanca C1: ${val > 0 ? `+${val}` : val} dk kaydedildi!`, "⏱️");
+          } else if (act === "c1-word") {
+            state.trackers["almanca-c1"].words = Math.max(0, (state.trackers["almanca-c1"].words || 0) + val);
+            touchTracker("almanca-c1");
+            playSparkSound();
+            showToast(`🇩🇪 +${val} yeni kelime eklendi!`, "📚");
+          } else if (act === "fh-q") {
+            state.trackers["fuhrerschein"].questions = Math.max(0, (state.trackers["fuhrerschein"].questions || 0) + val);
+            touchTracker("fuhrerschein");
+            if (val > 0) playSparkSound();
+            showToast(`🚗 Führerschein: ${val > 0 ? `+${val}` : val} teori sorusu!`, "✅");
+          } else if (act === "fh-lesson") {
+            state.trackers["fuhrerschein"].lessons = Math.max(0, (state.trackers["fuhrerschein"].lessons || 0) + val);
+            touchTracker("fuhrerschein");
+            playCheckSound();
+            showToast(`🚗 +${val} sürüş dersi eklendi!`, "🛞");
+          }
+          renderGoals();
+        });
+      });
+
+      grid.querySelectorAll("[data-el-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tid = btn.dataset.elToggle;
+          const topic = (state.trackers["elektrik"].topics || []).find((t) => t.id === tid);
+          if (!topic) return;
+          topic.done = !topic.done;
+          touchTracker("elektrik");
+          if (topic.done) playSparkSound();
+          renderGoals();
+        });
+      });
+
+      grid.querySelectorAll("[data-el-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tid = btn.dataset.elDel;
+          state.trackers["elektrik"].topics = (state.trackers["elektrik"].topics || []).filter((t) => t.id !== tid);
+          touchTracker("elektrik");
+          renderGoals();
+          showToast("Elektrik konusu silindi.", "🗑️");
+        });
+      });
+
+      const addElektrikTopic = () => {
+        const inp = document.getElementById("elektrikTopicInput");
+        if (!inp) return;
+        const txt = inp.value.trim().slice(0, 80);
+        if (!txt) return;
+        state.trackers["elektrik"].topics.push({ id: "el-" + Date.now().toString(36), title: txt, done: false });
+        touchTracker("elektrik");
+        playSparkSound();
+        renderGoals();
+        showToast(`⚡ "${txt}" listeye eklendi!`, "✅");
+      };
+      grid.querySelectorAll("[data-el-add]").forEach((btn) => btn.addEventListener("click", addElektrikTopic));
+      const elInput = document.getElementById("elektrikTopicInput");
+      if (elInput) {
+        elInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); addElektrikTopic(); }
+        });
+      }
+
+      const ytTitleInput = document.getElementById("kubiVideoTitleInput");
+      if (ytTitleInput) {
+        ytTitleInput.addEventListener("change", (e) => {
+          state.trackers["youtube-kubi"].activeTitle = e.target.value.trim().slice(0, 80);
+          touchTracker("youtube-kubi");
+          showToast("Video başlığı güncellendi 🎬", "✅");
+        });
+      }
+
+      grid.querySelectorAll("[data-yt-stage]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const stIdx = Number(btn.dataset.ytStage) || 0;
+          state.trackers["youtube-kubi"].stage = stIdx;
+          touchTracker("youtube-kubi");
+          playSparkSound();
+          renderGoals();
+          showToast(`🎬 Kubi üretim bandı: ${KUBI_VIDEO_STAGES[stIdx]}`, "✨");
+        });
+      });
+
+      grid.querySelectorAll("[data-yt-publish]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const yt = state.trackers["youtube-kubi"];
+          yt.publishedCount = (yt.publishedCount || 0) + 1;
+          yt.stage = 0;
+          touchTracker("youtube-kubi");
+          spawnConfetti(cw / 2, ch * 0.45, "#8b5cf6", 56);
+          playMegaWinSound();
+          renderGoals();
+          showToast(`🎬 Tebrikler! ${yt.publishedCount}. Kubi videosu tamamlandı! 🎉`, "🏆");
+        });
+      });
     }
 
     function setGoalStatus(goalId, nextStatus, triggerEl) {
@@ -1884,11 +2825,14 @@
       if (!goal) return;
 
       if (!state.logs[selectedDate]) state.logs[selectedDate] = {};
+      if (!state.logMeta) state.logMeta = {};
       const current = state.logs[selectedDate][goalId];
+      const metaKey = `${selectedDate}:${goalId}`;
 
       if (current === nextStatus) {
         delete state.logs[selectedDate][goalId];
         if (Object.keys(state.logs[selectedDate]).length === 0) delete state.logs[selectedDate];
+        state.logMeta[metaKey] = Date.now();
         saveState();
         renderAll(false);
         showToast(`${goal.emoji} ${goal.name} işareti kaldırıldı.`, "↩️");
@@ -1896,6 +2840,7 @@
       }
 
       state.logs[selectedDate][goalId] = nextStatus;
+      state.logMeta[metaKey] = Date.now();
       saveState();
 
       // Kubi Zıplat
@@ -1953,7 +2898,7 @@
       document.getElementById("weeklyRateVal").textContent = `%${rep.rate}`;
       document.getElementById("weeklyXpVal").textContent = `+${rep.weekXp} XP`;
       document.getElementById("weeklyTopGoalVal").textContent = rep.topGoal
-        ? `${rep.topGoal.emoji} ${rep.topGoal.name} (${rep.topCount}/7)`
+        ? `${rep.topGoal.emoji} ${rep.topGoal.name} (${rep.topCount}/${rep.dayCount})`
         : "Henüz yok";
       document.getElementById("weeklyFocusVal").textContent = `${state.focusSessions || 0} ⏱️`;
 
@@ -2206,6 +3151,8 @@
 
     document.getElementById("saveNoteBtn").addEventListener("click", () => {
       const val = document.getElementById("journalInput").value.trim();
+      if (!state.noteMeta) state.noteMeta = {};
+      state.noteMeta[selectedDate] = Date.now();
       if (val) {
         state.notes[selectedDate] = val;
         showToast("Zafer notun kaydedildi! ✍️", "✅");
@@ -2510,13 +3457,34 @@
       showToast(`${emoji} Yeni ödül kasaya eklendi!`, "🏆");
     });
 
-    // --- Bulut & Yedekleme Modalı ---
+    // --- Bulut & Yedekleme Modalı (PIN Korumalı + Bağlantı Testi + Kes) ---
     function openBackupModal() {
       document.getElementById("ghTokenInput").value = cloudConfig.token;
       document.getElementById("ghGistIdInput").value = cloudConfig.gistId;
-      updateCloudStatusUI(false);
+      const testBox = document.getElementById("cloudTestResult");
+      if (testBox) testBox.classList.add("hidden");
+      updateCloudStatusUI();
+      updatePinUI();
+
+      const hasPin = Boolean(getStoredPinHash());
+      const gate = document.getElementById("backupPinGate");
+      const body = document.getElementById("backupModalBody");
+      const pinErr = document.getElementById("pinUnlockError");
+      const pinInput = document.getElementById("pinUnlockInput");
+      if (pinErr) pinErr.classList.add("hidden");
+      if (pinInput) pinInput.value = "";
+
+      if (hasPin) {
+        gate.classList.remove("hidden");
+        body.classList.add("hidden");
+      } else {
+        gate.classList.add("hidden");
+        body.classList.remove("hidden");
+      }
+
       backupModal.classList.remove("hidden");
       backupModal.classList.add("flex");
+      if (hasPin && pinInput) setTimeout(() => pinInput.focus(), 80);
     }
     function closeBackupModal() {
       backupModal.classList.add("hidden");
@@ -2525,6 +3493,84 @@
     document.getElementById("openBackupBtn").addEventListener("click", openBackupModal);
     document.getElementById("closeBackupModalBtn").addEventListener("click", closeBackupModal);
     document.getElementById("backupModalBackdrop").addEventListener("click", closeBackupModal);
+
+    // Üst bar durum tıklaması: hata/bekleyen kayıtta tekrar dene, yoksa bulut modalını aç
+    document.getElementById("saveStatusBtn").addEventListener("click", () => {
+      if (cloudConfig.token && cloudConfig.gistId && (syncState === "error" || syncState === "pending" || pendingSync)) {
+        if (!navigator.onLine) {
+          showToast("İnternet yok — bağlanınca otomatik gönderilecek.", "📡");
+        } else {
+          pushStateToGist(false);
+        }
+      } else {
+        openBackupModal();
+      }
+    });
+
+    // 🔥 logosuna 3× hızlı tıklama -> Bulut/Ayarlar modalı
+    document.getElementById("brandLogoBtn").addEventListener("click", () => {
+      const now = Date.now();
+      brandTapTimestamps = brandTapTimestamps.filter((t) => now - t < 1200);
+      brandTapTimestamps.push(now);
+      if (brandTapTimestamps.length >= 3) {
+        brandTapTimestamps = [];
+        openBackupModal();
+      }
+    });
+
+    // PIN Kilit Açma & Ayarlama
+    async function attemptPinUnlock() {
+      const inp = document.getElementById("pinUnlockInput");
+      const errEl = document.getElementById("pinUnlockError");
+      const val = (inp.value || "").trim();
+      if (!/^\d{4}$/.test(val)) {
+        errEl.textContent = "4 haneli rakam gir.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      const hashed = await sha256Hex(val);
+      if (hashed === getStoredPinHash()) {
+        errEl.classList.add("hidden");
+        document.getElementById("backupPinGate").classList.add("hidden");
+        document.getElementById("backupModalBody").classList.remove("hidden");
+        showToast("Kilit açıldı 🔓", "✅");
+      } else {
+        errEl.textContent = "Hatalı PIN, tekrar dene.";
+        errEl.classList.remove("hidden");
+        inp.value = "";
+        inp.focus();
+      }
+    }
+    document.getElementById("pinUnlockBtn").addEventListener("click", attemptPinUnlock);
+    document.getElementById("pinUnlockInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); attemptPinUnlock(); }
+    });
+
+    document.getElementById("pinEnableBtn").addEventListener("click", async () => {
+      const inp = document.getElementById("pinSetupInput");
+      const val = (inp.value || "").trim();
+      if (!/^\d{4}$/.test(val)) {
+        showToast("PIN tam 4 rakamdan oluşmalıdır.", "⚠️");
+        return;
+      }
+      const hashed = await sha256Hex(val);
+      try { localStorage.setItem(PIN_HASH_KEY, hashed); } catch (e) {}
+      inp.value = "";
+      updatePinUI();
+      showToast("4 haneli gizlilik PIN'i kaydedildi! 🔒", "✅");
+    });
+
+    document.getElementById("pinDisableBtn").addEventListener("click", () => {
+      openConfirmModal(
+        "Gizlilik PIN kilidini kapat?",
+        "Bulut ve ayarlar modalı artık PIN sormadan açılacak.",
+        () => {
+          try { localStorage.removeItem(PIN_HASH_KEY); } catch (e) {}
+          updatePinUI();
+          showToast("PIN kilidi kapatıldı.", "🔓");
+        }
+      );
+    });
 
     document.getElementById("cloudSaveBtn").addEventListener("click", async () => {
       cloudConfig.token = document.getElementById("ghTokenInput").value.trim();
@@ -2538,6 +3584,444 @@
       cloudConfig.gistId = document.getElementById("ghGistIdInput").value.trim();
       saveCloudConfig();
       await pullStateFromGist(false);
+    });
+
+    document.getElementById("cloudTestBtn").addEventListener("click", testCloudConnection);
+
+    document.getElementById("cloudDisconnectBtn").addEventListener("click", () => {
+      openConfirmModal(
+        "Bulut bağlantısını kes?",
+        "GitHub Token ve Gist ID bu tarayıcıdan temizlenecek. Yerel verilerin korunmaya devam eder.",
+        () => {
+          clearTimeout(cloudSyncDebounce);
+          cloudSyncDebounce = null;
+          cloudConfig.token = "";
+          cloudConfig.gistId = "";
+          cloudConfig.lastSync = "";
+          lastSyncError = "";
+          setPendingSync(false);
+          syncState = "local";
+          saveCloudConfig();
+          document.getElementById("ghTokenInput").value = "";
+          document.getElementById("ghGistIdInput").value = "";
+          const testBox = document.getElementById("cloudTestResult");
+          if (testBox) testBox.classList.add("hidden");
+          showToast("Bulut bağlantısı kesildi, token temizlendi. 🔌", "✅");
+        }
+      );
+    });
+
+    // --- Aylık Başarı Özeti Kartı (1080x1350 HD PNG) ---
+    const monthlyCardModal = document.getElementById("monthlyCardModal");
+
+    function getMonthlyReport(monthIndex) {
+      const daysInMonth = new Date(TARGET_YEAR, monthIndex + 1, 0).getDate();
+      const todayKey = getTodayKey();
+      const todayDate = parseDateKey(todayKey);
+      const isCurrentMonth = todayDate.getMonth() === monthIndex;
+      const elapsedDays = isCurrentMonth ? todayDate.getDate() : daysInMonth;
+
+      let activeDays = 0;
+      let totalDoneSlots = 0;
+      let monthXp = 0;
+      const goalCounts = {};
+      const dayRatios = [];
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dk = `${TARGET_YEAR}-${String(monthIndex + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const dayObj = state.logs[dk] || {};
+        let dayDone = 0;
+        for (const g of state.goals) {
+          const st = dayObj[g.id];
+          if (st === "full") { dayDone++; monthXp += 25; goalCounts[g.id] = (goalCounts[g.id] || 0) + 1; }
+          else if (st === "spark") { dayDone++; monthXp += 10; goalCounts[g.id] = (goalCounts[g.id] || 0) + 1; }
+          else if (st === "shield") { dayDone++; monthXp += 5; }
+        }
+        if (dayDone > 0) activeDays++;
+        if (state.goals.length > 0 && dayDone === state.goals.length) monthXp += 50;
+        if (day <= elapsedDays) totalDoneSlots += dayDone;
+        dayRatios.push(state.goals.length > 0 ? dayDone / state.goals.length : 0);
+      }
+
+      const denom = Math.max(1, state.goals.length * elapsedDays);
+      const consistency = Math.min(100, Math.round((totalDoneSlots / denom) * 100));
+
+      let topGoal = null;
+      let topCount = 0;
+      for (const g of state.goals) {
+        const c = goalCounts[g.id] || 0;
+        if (c > topCount) { topCount = c; topGoal = g; }
+      }
+
+      return {
+        monthName: MONTH_NAMES_TR[monthIndex],
+        daysInMonth,
+        elapsedDays,
+        activeDays,
+        consistency,
+        monthXp,
+        topGoal,
+        topCount,
+        dayRatios
+      };
+    }
+
+    function drawRoundRectCanvas(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    function drawKubiRpgOnCanvas(ctx, cx, cy, scale, level) {
+      const hasShades = level >= 3;
+      const hasCape = level >= 5;
+      const hasCrown = level >= 8;
+      const hasMaya = level >= 10;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+
+      // Yumuşak arka parıltı
+      const glow = ctx.createRadialGradient(0, 0, 12, 0, 0, 96);
+      glow.addColorStop(0, "rgba(56, 189, 248, 0.34)");
+      glow.addColorStop(0.6, "rgba(139, 92, 246, 0.14)");
+      glow.addColorStop(1, "transparent");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(0, 0, 96, 0, Math.PI * 2);
+      ctx.fill();
+
+      const drawKubiBody = (ox) => {
+        ctx.save();
+        ctx.translate(ox, 0);
+        if (hasCape) {
+          ctx.fillStyle = "#e11d48";
+          ctx.strokeStyle = "#fbbf24";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-34, -8);
+          ctx.lineTo(-50, 42);
+          ctx.quadraticCurveTo(0, 54, 50, 42);
+          ctx.lineTo(34, -8);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+        // Bacaklar
+        ctx.fillStyle = "#237ad0";
+        drawRoundRectCanvas(ctx, -18, 34, 11, 16, 5); ctx.fill();
+        drawRoundRectCanvas(ctx, 7, 34, 11, 16, 5); ctx.fill();
+        // Gövde
+        const grad = ctx.createRadialGradient(-14, -18, 8, 0, 0, 58);
+        grad.addColorStop(0, "#7cd4ff");
+        grad.addColorStop(0.55, "#389ee6");
+        grad.addColorStop(1, "#1d6bc0");
+        ctx.fillStyle = grad;
+        ctx.strokeStyle = "rgba(166,226,255,0.75)";
+        ctx.lineWidth = 2;
+        drawRoundRectCanvas(ctx, -39, -38, 78, 76, 24);
+        ctx.fill();
+        ctx.stroke();
+        // Taç veya alın bandı
+        if (hasCrown) {
+          ctx.fillStyle = "#f59e0b";
+          ctx.strokeStyle = "#fef9c3";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(-21, -36); ctx.lineTo(-16, -52); ctx.lineTo(-6, -43);
+          ctx.lineTo(0, -56); ctx.lineTo(6, -43); ctx.lineTo(16, -52); ctx.lineTo(21, -36);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else {
+          ctx.fillStyle = "rgba(245, 158, 11, 0.92)";
+          ctx.beginPath();
+          ctx.moveTo(-38, -22); ctx.quadraticCurveTo(0, -29, 38, -22);
+          ctx.lineTo(38, -15); ctx.quadraticCurveTo(0, -22, -38, -15);
+          ctx.closePath(); ctx.fill();
+        }
+        // Gözler
+        for (const ex of [-15, 15]) {
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.ellipse(ex, -2, 11, 12, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath(); ctx.arc(ex, -1.5, 8.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.arc(ex - 3, -5, 3, 0, Math.PI * 2); ctx.fill();
+        }
+        if (hasShades) {
+          ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+          ctx.strokeStyle = "#fbbf24";
+          ctx.lineWidth = 2;
+          drawRoundRectCanvas(ctx, -30, -12, 26, 16, 6); ctx.fill(); ctx.stroke();
+          drawRoundRectCanvas(ctx, 4, -12, 26, 16, 6); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(-4, -5); ctx.lineTo(4, -5); ctx.stroke();
+        }
+        // Allık & Gülüş
+        ctx.fillStyle = "rgba(251, 113, 133, 0.52)";
+        ctx.beginPath(); ctx.ellipse(-28, 12, 6, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(28, 12, 6, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#5e1b33";
+        ctx.beginPath();
+        ctx.moveTo(-11, 13); ctx.lineTo(11, 13);
+        ctx.quadraticCurveTo(11, 26, 0, 26); ctx.quadraticCurveTo(-11, 26, -11, 13);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(-9, 13, 18, 3);
+        ctx.restore();
+      };
+
+      if (hasMaya) {
+        // Maya (Sv. 10+)
+        ctx.save();
+        ctx.translate(-46, 4);
+        ctx.scale(0.84, 0.84);
+        const mGrad = ctx.createRadialGradient(-12, -16, 8, 0, 0, 56);
+        mGrad.addColorStop(0, "#e4d6fa");
+        mGrad.addColorStop(0.55, "#c3a7ea");
+        mGrad.addColorStop(1, "#9674cb");
+        ctx.fillStyle = mGrad;
+        ctx.strokeStyle = "#ece2fc";
+        ctx.lineWidth = 2;
+        drawRoundRectCanvas(ctx, -38, -36, 76, 74, 24);
+        ctx.fill(); ctx.stroke();
+        for (const ex of [-14, 14]) {
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.ellipse(ex, -2, 10, 11, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#13162b";
+          ctx.beginPath(); ctx.arc(ex, -1.5, 7.6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.arc(ex - 2.6, -4.6, 2.6, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = "#fb7185";
+        ctx.beginPath(); ctx.arc(28, -30, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        drawKubiBody(44);
+      } else {
+        drawKubiBody(0);
+      }
+      ctx.restore();
+    }
+
+    function renderMonthlySummaryCanvas(canvas, monthIndex) {
+      const W = 1080;
+      const H = 1350;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      const isDark = document.documentElement.classList.contains("dark");
+      const rep = getMonthlyReport(monthIndex);
+      const { xp: totalXp, level, title } = getXpAndLevel();
+
+      // Arka plan
+      const bg = ctx.createRadialGradient(W * 0.5, H * 0.16, 40, W * 0.5, H * 0.5, H * 0.85);
+      if (isDark) {
+        bg.addColorStop(0, "#152039");
+        bg.addColorStop(0.55, "#0c111e");
+        bg.addColorStop(1, "#06080f");
+      } else {
+        bg.addColorStop(0, "#ffffff");
+        bg.addColorStop(0.6, "#f1f5f9");
+        bg.addColorStop(1, "#e2e8f0");
+      }
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const textMain = isDark ? "#f8fafc" : "#0f172a";
+      const textMuted = isDark ? "#94a3b8" : "#475569";
+      const cardBg = isDark ? "rgba(17, 21, 32, 0.9)" : "rgba(255, 255, 255, 0.94)";
+      const subBg = isDark ? "rgba(255, 255, 255, 0.045)" : "rgba(15, 23, 42, 0.04)";
+      const borderCol = isDark ? "rgba(255, 255, 255, 0.12)" : "rgba(15, 23, 42, 0.1)";
+
+      // Dış çerçeve
+      const frameGrad = ctx.createLinearGradient(60, 60, W - 60, H - 60);
+      frameGrad.addColorStop(0, "#10b981");
+      frameGrad.addColorStop(0.5, "#38bdf8");
+      frameGrad.addColorStop(1, "#8b5cf6");
+      ctx.strokeStyle = frameGrad;
+      ctx.lineWidth = 4;
+      drawRoundRectCanvas(ctx, 44, 44, W - 88, H - 88, 44);
+      ctx.fillStyle = cardBg;
+      ctx.fill();
+      ctx.stroke();
+
+      // Üst etiket
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = '700 22px "JetBrains Mono", monospace';
+      ctx.fillText("SERVAN · 2027 ZİNCİRİ KIRMA", W / 2, 122);
+
+      ctx.fillStyle = textMain;
+      ctx.font = '800 58px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.fillText(`${rep.monthName.toUpperCase()} 2027 ÖZETİ`, W / 2, 196);
+
+      // Kubi RPG Karakteri & Seviye Rozeti
+      drawKubiRpgOnCanvas(ctx, W / 2, 344, 1.55, level);
+
+      const badgeGrad = ctx.createLinearGradient(W / 2 - 190, 442, W / 2 + 190, 492);
+      badgeGrad.addColorStop(0, "#f59e0b");
+      badgeGrad.addColorStop(1, "#f97316");
+      ctx.fillStyle = badgeGrad;
+      drawRoundRectCanvas(ctx, W / 2 - 185, 448, 370, 50, 25);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = '700 22px "JetBrains Mono", monospace';
+      ctx.fillText(`Sv. ${level} · ${title}`, W / 2, 481);
+
+      // 4 Ana KPI Kutusu (2x2)
+      const kpis = [
+        { label: "İSTİKRAR ORANI", val: `%${rep.consistency}`, color: "#10b981" },
+        { label: "AKTİF GÜN SAYISI", val: `${rep.activeDays} / ${rep.daysInMonth} gün`, color: "#38bdf8" },
+        { label: "AYLIK / TOPLAM XP", val: `+${rep.monthXp} XP`, sub: `Toplam: ${totalXp} XP`, color: "#f59e0b" },
+        {
+          label: "EN GÜÇLÜ HEDEF",
+          val: rep.topGoal ? `${rep.topGoal.emoji} ${rep.topGoal.name}` : "Henüz yok",
+          sub: rep.topGoal ? `${rep.topCount} gün tamamlandı` : "İlk halkayı tak!",
+          color: "#a78bfa",
+          smaller: true
+        }
+      ];
+
+      const boxW = 434;
+      const boxH = 156;
+      const gap = 28;
+      const startX = (W - (boxW * 2 + gap)) / 2;
+      const startY = 538;
+
+      kpis.forEach((k, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const bx = startX + col * (boxW + gap);
+        const by = startY + row * (boxH + gap);
+
+        ctx.fillStyle = subBg;
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 2;
+        drawRoundRectCanvas(ctx, bx, by, boxW, boxH, 26);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = textMuted;
+        ctx.font = '700 18px "JetBrains Mono", monospace';
+        ctx.fillText(k.label, bx + boxW / 2, by + 44);
+
+        ctx.fillStyle = k.color;
+        ctx.font = k.smaller
+          ? '800 32px "Plus Jakarta Sans", system-ui, sans-serif'
+          : '800 48px "Plus Jakarta Sans", system-ui, sans-serif';
+        const txt = k.val.length > 18 ? k.val.slice(0, 17) + "…" : k.val;
+        ctx.fillText(txt, bx + boxW / 2, by + (k.sub ? 100 : 112));
+
+        if (k.sub) {
+          ctx.fillStyle = textMuted;
+          ctx.font = '600 17px "JetBrains Mono", monospace';
+          ctx.fillText(k.sub, bx + boxW / 2, by + 134);
+        }
+      });
+
+      // Mini Aylık Takvim Isı Haritası
+      const calTop = 918;
+      ctx.fillStyle = subBg;
+      ctx.strokeStyle = borderCol;
+      ctx.lineWidth = 2;
+      drawRoundRectCanvas(ctx, startX, calTop, boxW * 2 + gap, 268, 28);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = textMuted;
+      ctx.font = '700 18px "JetBrains Mono", monospace';
+      ctx.fillText(`${rep.monthName.toUpperCase()} GÜNLÜK ZİNCİR RİTMİ`, W / 2, calTop + 42);
+
+      const cols = 11;
+      const cellSize = 46;
+      const cellGap = 14;
+      const gridW = cols * cellSize + (cols - 1) * cellGap;
+      const gx0 = (W - gridW) / 2;
+      const gy0 = calTop + 68;
+
+      rep.dayRatios.forEach((ratio, idx) => {
+        const c = idx % cols;
+        const r = Math.floor(idx / cols);
+        const cxCell = gx0 + c * (cellSize + cellGap);
+        const cyCell = gy0 + r * (cellSize + cellGap);
+
+        let fill = isDark ? "rgba(148, 163, 184, 0.14)" : "rgba(15, 23, 42, 0.08)";
+        if (ratio >= 1) fill = "#10b981";
+        else if (ratio >= 0.65) fill = "#34d399";
+        else if (ratio >= 0.35) fill = "#38bdf8";
+        else if (ratio > 0) fill = "#f59e0b";
+
+        ctx.fillStyle = fill;
+        drawRoundRectCanvas(ctx, cxCell, cyCell, cellSize, cellSize, 12);
+        ctx.fill();
+
+        ctx.fillStyle = ratio > 0 ? "#ffffff" : textMuted;
+        ctx.font = '700 18px "JetBrains Mono", monospace';
+        ctx.fillText(String(idx + 1), cxCell + cellSize / 2, cyCell + 29);
+      });
+
+      // Alt İmza
+      ctx.fillStyle = textMuted;
+      ctx.font = '600 20px "JetBrains Mono", monospace';
+      ctx.fillText("servankaradag.github.io/2027  ·  🔥 Zinciri Kırma", W / 2, H - 92);
+    }
+
+    function openMonthlyCardModal() {
+      const sel = document.getElementById("monthlyCardMonthSelect");
+      if (sel && sel.options.length === 0) {
+        sel.innerHTML = MONTH_NAMES_TR.map((m, idx) => `<option value="${idx}">${m} ${TARGET_YEAR}</option>`).join("");
+      }
+      const defaultMonth = parseDateKey(selectedDate).getMonth();
+      if (sel) sel.value = String(defaultMonth);
+      monthlyCardModal.classList.remove("hidden");
+      monthlyCardModal.classList.add("flex");
+      const canvas = document.getElementById("monthlyCardCanvas");
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => renderMonthlySummaryCanvas(canvas, defaultMonth));
+      } else {
+        renderMonthlySummaryCanvas(canvas, defaultMonth);
+      }
+    }
+
+    function closeMonthlyCardModal() {
+      monthlyCardModal.classList.add("hidden");
+      monthlyCardModal.classList.remove("flex");
+    }
+
+    document.getElementById("openMonthlyCardBtn").addEventListener("click", openMonthlyCardModal);
+    document.getElementById("closeMonthlyCardBtn").addEventListener("click", closeMonthlyCardModal);
+    document.getElementById("cancelMonthlyCardBtn").addEventListener("click", closeMonthlyCardModal);
+    document.getElementById("monthlyCardBackdrop").addEventListener("click", closeMonthlyCardModal);
+    document.getElementById("monthlyCardMonthSelect").addEventListener("change", (e) => {
+      const idx = Number(e.target.value) || 0;
+      renderMonthlySummaryCanvas(document.getElementById("monthlyCardCanvas"), idx);
+    });
+    document.getElementById("downloadMonthlyPngBtn").addEventListener("click", () => {
+      try {
+        const idx = Number(document.getElementById("monthlyCardMonthSelect").value) || 0;
+        const off = document.createElement("canvas");
+        renderMonthlySummaryCanvas(off, idx);
+        const slug = MONTH_NAMES_TR[idx]
+          .toLowerCase()
+          .replace(/ş/g, "s").replace(/ı/g, "i").replace(/ğ/g, "g")
+          .replace(/ü/g, "u").replace(/ö/g, "o").replace(/ç/g, "c");
+        const a = document.createElement("a");
+        a.href = off.toDataURL("image/png");
+        a.download = `servan-2027-${slug}-ozet.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast(`${MONTH_NAMES_TR[idx]} 2027 özet kartı indirildi! 📸`, "✅");
+      } catch (e) {
+        showToast("PNG indirilirken bir sorun oluştu.", "⚠️");
+      }
     });
 
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
@@ -2655,6 +4139,42 @@
       renderAll(false);
     });
 
+    let kubiBubbleTimer = null;
+    let kubiPepIdx = 0;
+
+    function showKubiSpeechBubble(message) {
+      const bubble = document.getElementById("kubiSpeechBubble");
+      const textEl = document.getElementById("kubiSpeechBubbleText");
+      const tailEl = document.getElementById("kubiSpeechBubbleTail");
+      const slot = document.getElementById("kubiCoachSlot");
+      if (!bubble || !textEl || !slot) return;
+
+      textEl.textContent = message;
+      // Konumu ölçmek için geçici görünür konumlandır
+      const rect = slot.getBoundingClientRect();
+      const bW = bubble.offsetWidth || 260;
+      const bH = bubble.offsetHeight || 44;
+      const centerX = rect.left + rect.width / 2;
+      const left = Math.max(12, Math.min(window.innerWidth - bW - 12, centerX - bW / 2));
+      const top = Math.max(8, rect.top - bH - 8);
+
+      bubble.style.left = `${Math.round(left)}px`;
+      bubble.style.top = `${Math.round(top)}px`;
+      if (tailEl) {
+        const tailLeft = Math.max(16, Math.min(bW - 24, centerX - left - 6));
+        tailEl.style.left = `${Math.round(tailLeft)}px`;
+        tailEl.style.marginLeft = "0px";
+      }
+
+      bubble.classList.remove("opacity-0", "scale-95", "translate-y-2");
+      bubble.classList.add("opacity-100", "scale-100", "translate-y-0");
+      clearTimeout(kubiBubbleTimer);
+      kubiBubbleTimer = setTimeout(() => {
+        bubble.classList.remove("opacity-100", "scale-100", "translate-y-0");
+        bubble.classList.add("opacity-0", "scale-95", "translate-y-2");
+      }, 3600);
+    }
+
     document.getElementById("kubiCoachBtn").addEventListener("click", () => {
       const slot = document.getElementById("kubiCoachSlot");
       slot.classList.remove("kubi-jump");
@@ -2666,12 +4186,14 @@
       spawnConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, "#38bdf8", 24);
       playSparkSound();
       const pepTalks = [
-        "Kubi: Bugün 15 dakika bile ayırsan 2027'de fark yaratırsın! 💙",
-        "Kubi: Almanca C1 + Führerschein + Elektrik + YouTube = Efsane yıl! 🚀",
-        "Kubi: Zinciri kırma, seviye atlayınca Maya da gelecek! 💜💙",
-        "Kubi: Üşeniyorsan üstteki 😮‍💨 butonuna bas, sadece 5 dakika!"
+        "💙 Bugün 15 dakika bile ayırsan 2027'de fark yaratırsın!",
+        "🚀 Almanca C1 + Führerschein + Elektrik + YouTube = Efsane yıl!",
+        "💜 Zinciri kırma, seviye atlayınca Maya da gelecek!",
+        "⚡ Üşeniyorsan üstteki 😮‍💨 butonuna bas, sadece 5 dakika!",
+        "🔥 Her kilitlenen halka seni büyük hedeflerine yaklaştırıyor!"
       ];
-      showToast(pepTalks[Math.floor(Math.random() * pepTalks.length)], "💙");
+      showKubiSpeechBubble(pepTalks[kubiPepIdx % pepTalks.length]);
+      kubiPepIdx++;
     });
 
     // Kubi Göz Takibi & Göz Kırpma
@@ -2737,6 +4259,11 @@
 
       if (cloudConfig.token && cloudConfig.gistId) {
         pullStateFromGist(true);
+      }
+
+      // PWA Service Worker kaydı
+      if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
       }
     };
   </script>
