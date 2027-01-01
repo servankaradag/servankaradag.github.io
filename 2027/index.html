@@ -1,0 +1,2744 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servan · 2027 Zinciri Kırma</title>
+  <meta name="description" content="Servan 2027 Zinciri Kırma — Almanca C1, Führerschein, Elektrik ve Kubi YouTube hedefleri için Kubi RPG koçlu kişisel takip sistemi." />
+
+  <!-- Uygulama İkonu (SVG Favicon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='50%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --text-main: #0f172a;
+    }
+    html.dark {
+      --bg-page: #090c14;
+      --text-main: #f8fafc;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    /* Yumuşak Arka Plan Işıltısı */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(139, 92, 246, 0.12), transparent 45%);
+    }
+    html.dark .ambient-bg {
+      opacity: 0.32;
+    }
+
+    /* Kubi & Maya Animasyonları */
+    @keyframes kubiBob {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50%      { transform: translateY(-6px) rotate(1.2deg); }
+    }
+    @keyframes kubiJump {
+      0%   { transform: translateY(0) scale(1, 1); }
+      20%  { transform: translateY(4px) scale(1.1, 0.88); }
+      50%  { transform: translateY(-20px) scale(0.94, 1.1) rotate(-4deg); }
+      75%  { transform: translateY(-4px) scale(1.04, 0.96) rotate(2deg); }
+      100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+    }
+    @keyframes mayaPeek {
+      0%, 100% { transform: translateY(0px) rotate(1.5deg); }
+      50%      { transform: translateY(-5px) rotate(-1.5deg); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .kubi-bob {
+      animation: kubiBob 3.4s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+    .kubi-jump {
+      animation: kubiJump 0.62s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .maya-bob {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: mayaPeek 3.4s ease-in-out infinite 0.3s;
+    }
+    .pop-anim {
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Göz Kırpma */
+    .kubi-eye-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.08s ease;
+    }
+    .kubi-eye-group.is-blinking {
+      transform: scaleY(0.08);
+    }
+
+    /* Rozet Kartları */
+    .badge-card.is-locked {
+      opacity: 0.52;
+      filter: grayscale(0.85);
+    }
+    .badge-card.is-unlocked {
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 10px 26px -14px rgba(245, 158, 11, 0.35);
+    }
+
+    /* 365 Günlük Isı Haritası Hücreleri */
+    .heat-cell {
+      width: 13px;
+      height: 13px;
+      border-radius: 3.5px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      cursor: pointer;
+    }
+    .heat-cell:hover {
+      transform: scale(1.35);
+      z-index: 10;
+    }
+    .heat-cell.is-selected {
+      box-shadow: 0 0 0 2px #0f172a;
+      transform: scale(1.25);
+    }
+    html.dark .heat-cell.is-selected {
+      box-shadow: 0 0 0 2px #ffffff;
+    }
+    .heat-cell.is-special {
+      box-shadow: 0 0 0 1.8px #f59e0b;
+    }
+
+    /* Özel Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+  </style>
+</head>
+<body class="antialiased min-h-screen selection:bg-sky-500/20">
+
+  <!-- ARKA PLAN PARILTI & KONFETİ CANVAS -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <canvas id="confettiCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50" aria-hidden="true"></canvas>
+
+  <!-- ==================== ÜST BAR ==================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#f8fafc]/85 dark:bg-[#090c14]/85 border-b border-slate-200/80 dark:border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Sol: Başlık & Kayıt Durumu -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 via-blue-500 to-violet-500 flex items-center justify-center text-white text-sm shadow-sm shrink-0">🔥</span>
+        <div class="truncate">
+          <h1 class="font-extrabold tracking-tight text-sm sm:text-base text-slate-900 dark:text-white leading-tight truncate">
+            Servan · 2027 Zinciri
+          </h1>
+          <div class="flex items-center gap-1.5">
+            <span id="saveStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
+            <p id="saveStatusText" class="text-[10px] sm:text-[11px] font-mono text-slate-500 dark:text-slate-400 leading-tight truncate">
+              Yerel + IDB Güvende
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sağ: Kontroller -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="openLazyBtn" type="button" title="Üşeniyorum Acil Kurtarma"
+          class="px-3 py-2 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30 text-xs font-bold hover:bg-amber-500/25 active:scale-95 transition-all flex items-center gap-1.5">
+          <span>😮‍💨</span>
+          <span class="hidden md:inline">Üşeniyorum</span>
+        </button>
+
+        <button id="openAddGoalBtn" type="button"
+          class="px-3 py-2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 active:scale-95 transition-all flex items-center gap-1.5 shadow-sm">
+          <span>+</span>
+          <span class="hidden sm:inline">Hedef Ekle</span>
+        </button>
+
+        <button id="openBackupBtn" type="button" title="Bulut Senkron & Yedek" aria-label="Bulut senkronizasyon ve yedekleme"
+          class="w-9 h-9 rounded-full flex items-center justify-center bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:scale-105 active:scale-95 transition-all shadow-sm text-sm">
+          ☁️
+        </button>
+
+        <button id="soundToggle" type="button" title="Ses efektleri" aria-label="Ses efektlerini aç veya kapat"
+          class="w-9 h-9 rounded-full flex items-center justify-center bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:scale-105 active:scale-95 transition-all shadow-sm text-sm">
+          <span id="soundIcon">🔔</span>
+        </button>
+
+        <button id="themeToggle" type="button" title="Tema değiştir" aria-label="Açık veya koyu tema"
+          class="w-9 h-9 rounded-full flex items-center justify-center bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:scale-105 active:scale-95 transition-all shadow-sm text-sm">
+          <span class="hidden dark:inline">☀️</span>
+          <span class="inline dark:hidden">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== ANA İÇERİK ==================== -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8 pb-16">
+
+    <!-- ====== 1. KUBİ RPG MOTİVASYON KARTI & ÖZET İSTATİSTİKLER ====== -->
+    <section class="rounded-3xl bg-white/95 dark:bg-[#111520]/95 backdrop-blur-md border border-slate-200/80 dark:border-white/10 p-5 sm:p-7 shadow-sm">
+      <div class="flex flex-col md:flex-row items-center gap-5 md:gap-7">
+        <!-- Etkileşimli Kubi RPG Koç (+ Sv.10 Maya Sürprizi) -->
+        <button id="kubiCoachBtn" type="button" class="relative group cursor-pointer focus:outline-none shrink-0 flex flex-col items-center" aria-label="Kubi koçla etkileşime geç">
+          <div class="absolute inset-0 rounded-full blur-2xl opacity-35 -z-10"
+               style="background: radial-gradient(circle, #38bdf8 0%, #3b82f6 50%, transparent 75%);"></div>
+          <div id="kubiCoachSlot" class="kubi-bob w-28 h-28 sm:w-32 sm:h-32 transition-transform group-hover:scale-105"></div>
+          <span id="kubiLevelBadge" class="mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-sm">
+            Sv. 1 · Çaylak
+          </span>
+        </button>
+
+        <!-- Mesaj, Günlük İlerleme & RPG XP Çubuğu -->
+        <div class="flex-1 text-center md:text-left w-full">
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2">
+            <span id="selectedDateBadge" class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+              1 Ocak 2027 · Cuma
+            </span>
+            <button id="jumpTodayBtn" type="button" class="hidden px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-400 hover:bg-amber-500/25 transition-colors">
+              Bugüne Dön ↺
+            </button>
+            <span id="specialDayTag" class="hidden px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30">
+              💍 Aslı &amp; Servan Nişan Günü
+            </span>
+          </div>
+
+          <h2 id="coachHeadline" class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug">
+            Hoş geldin 2027! İlk halkayı takmaya hazır mısın? 🚀
+          </h2>
+          <p id="coachSubtext" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Aşağıdaki hedeflerden birine tıkladığında o günün zincir halkası kilitlenir.
+          </p>
+
+          <!-- Günlük İlerleme + Kubi RPG XP Çubuğu -->
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono mb-1">
+                <span class="text-slate-500 dark:text-slate-400">Günün Tamamlanma</span>
+                <span id="dailyRatioText" class="font-bold text-slate-900 dark:text-white">0 / 4</span>
+              </div>
+              <div class="h-2.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div id="dailyProgressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-sky-500 to-violet-500 transition-all duration-500 ease-out" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono mb-1">
+                <span id="xpUnlockHint" class="text-amber-600 dark:text-amber-400 truncate pr-2">Sonraki: 😎 Gözlük (Sv.3)</span>
+                <span id="xpRatioText" class="font-bold text-amber-500 shrink-0">0 / 100 XP</span>
+              </div>
+              <div class="h-2.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div id="xpProgressBar" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 transition-all duration-500 ease-out" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Özet KPI Kutuları -->
+        <div class="grid grid-cols-3 md:grid-cols-1 gap-2.5 w-full md:w-44 shrink-0">
+          <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/10 px-3.5 py-2.5 text-center md:text-left">
+            <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">Genel Seri</span>
+            <span id="statGlobalStreak" class="text-lg sm:text-xl font-extrabold text-amber-500">0 gün 🔥</span>
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/10 px-3.5 py-2.5 text-center md:text-left">
+            <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">Toplam XP</span>
+            <span id="statTotalXp" class="text-lg sm:text-xl font-extrabold text-emerald-500">0 XP</span>
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/10 px-3.5 py-2.5 text-center md:text-left">
+            <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">2027 İlerleme</span>
+            <span id="statYearPercent" class="text-lg sm:text-xl font-extrabold text-sky-500">%0.3</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- İhmal Edilen Hedef Akıllı Dürtme Şeridi (Dinamik Görünür) -->
+      <div id="neglectBanner" class="hidden mt-5 pt-4 border-t border-slate-100 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm text-amber-700 dark:text-amber-300">
+          <span class="text-lg shrink-0">👀</span>
+          <p id="neglectText" class="font-medium"></p>
+        </div>
+        <button id="neglectActionBtn" type="button"
+          class="px-3.5 py-1.5 rounded-full bg-amber-500 text-slate-950 text-xs font-bold hover:opacity-90 active:scale-95 transition-all shrink-0">
+          ⚡ 5 dk Hemen Başla
+        </button>
+      </div>
+    </section>
+
+    <!-- ====== 2. GÜN SEÇİCİ & HIZLI GEZİNME ====== -->
+    <section class="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl bg-white/85 dark:bg-[#111520]/85 border border-slate-200/80 dark:border-white/10 px-4 py-3 shadow-sm">
+      <div class="flex items-center gap-2">
+        <button id="prevDayBtn" type="button" aria-label="Önceki gün"
+          class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-bold transition-colors flex items-center justify-center">
+          ‹
+        </button>
+        <input id="datePickerInput" type="date" min="2027-01-01" max="2027-12-31"
+          class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs sm:text-sm font-mono font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500/40" />
+        <button id="nextDayBtn" type="button" aria-label="Sonraki gün"
+          class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-bold transition-colors flex items-center justify-center">
+          ›
+        </button>
+      </div>
+
+      <!-- Son 7 Gün Hızlı Şeridi -->
+      <div id="recentDaysStrip" class="flex items-center gap-1.5 overflow-x-auto max-w-full py-0.5">
+        <!-- Dinamik olarak render edilir -->
+      </div>
+    </section>
+
+    <!-- ====== 3. HEDEF KARTLARI (BUGÜNÜN ZİNCİR HALKALARI) ====== -->
+    <section>
+      <div id="goalsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Dinamik olarak render edilir -->
+      </div>
+    </section>
+
+    <!-- ====== 4. HAFTALIK KARNE & GERÇEK HAYAT ÖDÜL KASASI ====== -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Haftalık Karne (Son 7 Gün) -->
+      <div class="lg:col-span-5 rounded-3xl bg-white/95 dark:bg-[#111520]/95 backdrop-blur-md border border-slate-200/80 dark:border-white/10 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Haftalık Karne 📊
+            </h3>
+            <span id="weeklyGradeBadge" class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+              Başlangıç
+            </span>
+          </div>
+          <p id="weeklySummaryText" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            Son 7 günün performans özeti burada otomatik hesaplanır.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-100 dark:border-white/5 p-3">
+            <span class="block text-[10px] font-mono uppercase text-slate-400">Haftalık Oran</span>
+            <span id="weeklyRateVal" class="text-lg font-extrabold text-sky-500">%0</span>
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-100 dark:border-white/5 p-3">
+            <span class="block text-[10px] font-mono uppercase text-slate-400">Haftalık XP</span>
+            <span id="weeklyXpVal" class="text-lg font-extrabold text-amber-500">+0 XP</span>
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-100 dark:border-white/5 p-3">
+            <span class="block text-[10px] font-mono uppercase text-slate-400">En Güçlü Hedef</span>
+            <span id="weeklyTopGoalVal" class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate block mt-0.5">—</span>
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-100 dark:border-white/5 p-3">
+            <span class="block text-[10px] font-mono uppercase text-slate-400">Odak Seansı</span>
+            <span id="weeklyFocusVal" class="text-lg font-extrabold text-violet-500">0 ⏱️</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gerçek Hayat Ödül Kasası -->
+      <div class="lg:col-span-7 rounded-3xl bg-white/95 dark:bg-[#111520]/95 backdrop-blur-md border border-slate-200/80 dark:border-white/10 p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Gerçek Hayat Ödül Kasası 🏆
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Kazandığın XP'lerle kendine gerçek ödüllerin kilidini aç!
+            </p>
+          </div>
+          <button id="openAddRewardBtn" type="button"
+            class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-white/15 transition-colors shrink-0">
+            + Ödül Ekle
+          </button>
+        </div>
+
+        <div id="rewardsList" class="space-y-3">
+          <!-- Dinamik ödül listesi -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 5. KİLOMETRE TAŞI ROZET VİTRİNİ ====== -->
+    <section class="rounded-3xl bg-white/95 dark:bg-[#111520]/95 backdrop-blur-md border border-slate-200/80 dark:border-white/10 p-5 sm:p-7 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <h3 class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Rozet Vitrini 🏅
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            İstikrarını korudukça kilitli rozetler parlayarak açılır.
+          </p>
+        </div>
+        <span id="badgeCountLabel" class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300 self-start sm:self-center">
+          0 / 10 Açıldı
+        </span>
+      </div>
+
+      <div id="badgesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+        <!-- Dinamik rozetler -->
+      </div>
+    </section>
+
+    <!-- ====== 6. 365 GÜNLÜK 2027 ISI HARİTASI ====== -->
+    <section class="rounded-3xl bg-white/95 dark:bg-[#111520]/95 backdrop-blur-md border border-slate-200/80 dark:border-white/10 p-5 sm:p-7 shadow-sm space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+            2027 Zincir Haritası (365 Gün) 🗓️
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Herhangi bir güne tıklayarak geçmişi görebilir veya düzenleyebilirsin. Altın çerçeve: 25 Ocak 💍
+          </p>
+        </div>
+
+        <!-- Harita Filtreleri -->
+        <div id="heatmapFilters" class="flex flex-wrap items-center gap-1.5">
+          <!-- Dinamik filtre butonları -->
+        </div>
+      </div>
+
+      <!-- Yatay Kaydırılabilir 53 Haftalık Grid -->
+      <div class="overflow-x-auto pb-2">
+        <div class="inline-block min-w-max">
+          <!-- Ay Başlıkları -->
+          <div id="heatmapMonths" class="grid grid-flow-col auto-cols-[16px] gap-[3px] text-[10px] font-mono text-slate-400 mb-1.5 pl-6"></div>
+
+          <div class="flex items-start gap-2">
+            <!-- Gün İsimleri -->
+            <div class="grid grid-rows-7 gap-[3px] text-[9px] font-mono text-slate-400 pt-0.5 select-none">
+              <span class="h-[13px] leading-[13px]">Pzt</span>
+              <span class="h-[13px] leading-[13px]"></span>
+              <span class="h-[13px] leading-[13px]">Çar</span>
+              <span class="h-[13px] leading-[13px]"></span>
+              <span class="h-[13px] leading-[13px]">Cum</span>
+              <span class="h-[13px] leading-[13px]"></span>
+              <span class="h-[13px] leading-[13px]">Paz</span>
+            </div>
+
+            <!-- 365 Kare -->
+            <div id="heatmapGrid" class="grid grid-rows-7 grid-flow-col gap-[3px]">
+              <!-- Dinamik olarak render edilir -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alt Açıklama ve Seçili Gün Özeti -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-white/5 text-[11px] text-slate-500 dark:text-slate-400">
+        <span id="heatmapHoverInfo" class="font-mono">Bir gün seçmek için kareye tıkla.</span>
+        <div class="flex items-center gap-1.5">
+          <span>Az</span>
+          <span class="w-3 h-3 rounded-[3px] bg-slate-200 dark:bg-slate-800 inline-block"></span>
+          <span class="w-3 h-3 rounded-[3px] bg-emerald-300 dark:bg-emerald-900 inline-block"></span>
+          <span class="w-3 h-3 rounded-[3px] bg-emerald-400 dark:bg-emerald-700 inline-block"></span>
+          <span class="w-3 h-3 rounded-[3px] bg-emerald-500 inline-block"></span>
+          <span>Çok</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 7. GÜNLÜK ZAFER NOTU ====== -->
+    <section class="rounded-3xl bg-white/95 dark:bg-[#111520]/95 backdrop-blur-md border border-slate-200/80 dark:border-white/10 p-5 sm:p-7 shadow-sm space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Günün Zafer Notu ✍️
+          </h3>
+          <p id="journalDateLabel" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Bugün kendini geliştirmek için neyi başardın? Tek satır bile yeter.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <input id="journalInput" type="text" maxlength="200"
+          placeholder="Örn: C1 metin okudum, 200 ehliyet sorusu çözdüm, Kubi sahnesini render aldım..."
+          class="flex-1 px-4 py-3 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500/40" />
+        <button id="saveNoteBtn" type="button"
+          class="px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-bold hover:opacity-90 active:scale-95 transition-all shrink-0">
+          Notu Kaydet
+        </button>
+      </div>
+
+      <div id="recentNotesList" class="space-y-2 pt-1">
+        <!-- Son zafer notları -->
+      </div>
+    </section>
+
+    <!-- ALT BİLGİ -->
+    <footer class="text-center text-xs text-slate-400 dark:text-slate-500 pt-2">
+      Verilerin çift katmanlı yerel hafızada (LocalStorage + IndexedDB) korunur · ☁️ ile GitHub Bulut Senkronu açabilirsin ·
+      <a href="https://servankaradag.github.io" class="underline underline-offset-4 hover:text-slate-600 dark:hover:text-slate-300">servankaradag.github.io</a>
+    </footer>
+  </main>
+
+  <!-- ==================== ÜŞENİYORUM (ACİL KURTARMA) MODALI ==================== -->
+  <div id="lazyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div id="lazyModalBackdrop" class="absolute inset-0"></div>
+    <div class="pop-anim relative z-10 w-full max-w-lg rounded-3xl bg-white dark:bg-[#131826] border border-amber-500/30 p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">😮‍💨</span>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Üşeniyorum Acil Kurtarma</h3>
+        </div>
+        <button id="closeLazyModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="rounded-2xl bg-amber-500/10 border border-amber-500/25 p-4">
+        <p class="text-xs sm:text-sm font-semibold text-amber-800 dark:text-amber-200 leading-relaxed">
+          "Motivasyon başlamadan önce gelmez, başladıktan 5 dakika sonra gelir. Bugün sıfır geçme — sadece 5 dakika!"
+        </p>
+      </div>
+
+      <!-- Kişisel Manifesto ("Neden Başladım?") -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="manifestoInput" class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Neden Başladım? (2027 Manifeston)
+          </label>
+          <span class="text-[10px] font-mono text-emerald-500">Otomatik kaydedilir</span>
+        </div>
+        <textarea id="manifestoInput" rows="4"
+          class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-500/50"></textarea>
+      </div>
+
+      <!-- Hedef Seç + 5 Dk Başlat -->
+      <div class="space-y-2.5">
+        <label for="lazyGoalSelect" class="block text-xs font-bold text-slate-600 dark:text-slate-300">
+          Hangisine sadece 5 dakikalık kıvılcım çakalım?
+        </label>
+        <select id="lazyGoalSelect"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#1a2030] border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50">
+        </select>
+        <button id="startMicro5Btn" type="button"
+          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 text-sm font-extrabold hover:opacity-95 active:scale-[0.98] transition-all shadow-lg">
+          ⚡ Sadece 5 Dakika Başla!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ODAK SAYACI (5 / 15 / 25 / 45 DK POMODORO) MODALI ==================== -->
+  <div id="focusModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-md" role="dialog" aria-modal="true">
+    <div id="focusModalBackdrop" class="absolute inset-0"></div>
+    <div class="pop-anim relative z-10 w-full max-w-md rounded-3xl bg-white dark:bg-[#131826] border border-slate-200 dark:border-white/10 p-6 sm:p-7 shadow-2xl text-center space-y-5">
+      <div class="flex items-center justify-between">
+        <span id="focusGoalPill" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-600 dark:text-sky-300">
+          🎯 Odak Seansı
+        </span>
+        <button id="closeFocusModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Süre Seçenekleri -->
+      <div class="flex items-center justify-center gap-2">
+        <button type="button" data-focus-min="5" class="focus-preset-btn px-3 py-1.5 rounded-full text-xs font-mono font-semibold border border-slate-200 dark:border-white/10">5 dk ⚡</button>
+        <button type="button" data-focus-min="15" class="focus-preset-btn px-3 py-1.5 rounded-full text-xs font-mono font-semibold border border-slate-200 dark:border-white/10">15 dk</button>
+        <button type="button" data-focus-min="25" class="focus-preset-btn px-3 py-1.5 rounded-full text-xs font-mono font-semibold border border-slate-200 dark:border-white/10">25 dk 🍅</button>
+        <button type="button" data-focus-min="45" class="focus-preset-btn px-3 py-1.5 rounded-full text-xs font-mono font-semibold border border-slate-200 dark:border-white/10">45 dk 🔥</button>
+      </div>
+
+      <!-- Büyük Sayaç -->
+      <div class="py-4">
+        <div id="focusTimerDisplay" class="font-mono text-6xl sm:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          25:00
+        </div>
+        <p id="focusStatusText" class="text-xs text-slate-500 dark:text-slate-400 mt-2">
+          Süre bitince hedefin otomatik işaretlenir ve +15 Odak XP kazanırsın!
+        </p>
+      </div>
+
+      <!-- İlerleme Çubuğu -->
+      <div class="h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+        <div id="focusProgressBar" class="h-full rounded-full bg-gradient-to-r from-sky-400 via-violet-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Kontroller -->
+      <div class="flex items-center justify-center gap-3 pt-1">
+        <button id="focusStartPauseBtn" type="button"
+          class="flex-1 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold hover:opacity-90 active:scale-95 transition-all">
+          Başlat ▶
+        </button>
+        <button id="focusResetBtn" type="button"
+          class="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-white/15">
+          Sıfırla
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ÖDÜL EKLEME MODALI ==================== -->
+  <div id="rewardModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div id="rewardModalBackdrop" class="absolute inset-0"></div>
+    <div class="pop-anim relative z-10 w-full max-w-sm rounded-3xl bg-white dark:bg-[#131826] border border-slate-200 dark:border-white/10 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Yeni Ödül Ekle 🏆</h3>
+        <button id="closeRewardModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center">✕</button>
+      </div>
+      <form id="rewardForm" class="space-y-3.5">
+        <div class="grid grid-cols-4 gap-2.5">
+          <div class="col-span-1">
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">İkon</label>
+            <input id="rewardEmojiInput" type="text" maxlength="4" value="🎁" required
+              class="w-full px-2 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-center text-lg" />
+          </div>
+          <div class="col-span-3">
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Ödül Adı</label>
+            <input id="rewardTitleInput" type="text" maxlength="55" required placeholder="Örn: Aslı ile özel akşam yemeği"
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Gereken XP (Tam gün = 25 XP, 4/4 = +50 bonus)</label>
+          <input id="rewardXpInput" type="number" min="50" max="100000" step="50" value="500" required
+            class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm font-mono text-slate-900 dark:text-white" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="cancelRewardBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold">Vazgeç</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold">Ekle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== HEDEF EKLE / DÜZENLE MODALI ==================== -->
+  <div id="goalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div id="goalModalBackdrop" class="absolute inset-0"></div>
+    <div class="pop-anim relative z-10 w-full max-w-md rounded-3xl bg-white dark:bg-[#131826] border border-slate-200 dark:border-white/10 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="goalModalTitle" class="text-lg font-extrabold text-slate-900 dark:text-white">Yeni Hedef Ekle</h3>
+        <button id="closeGoalModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center">✕</button>
+      </div>
+
+      <form id="goalForm" class="space-y-4">
+        <input id="goalEditId" type="hidden" />
+        <div class="grid grid-cols-4 gap-3">
+          <div class="col-span-1">
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Emoji</label>
+            <input id="goalEmojiInput" type="text" maxlength="4" value="🎯" required
+              class="w-full px-2 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-center text-xl" />
+          </div>
+          <div class="col-span-3">
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Hedef Adı</label>
+            <input id="goalNameInput" type="text" maxlength="40" required placeholder="Örn: Spor & Yürüyüş"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">🔥 Tam Hedef Açıklaması</label>
+          <input id="goalFullDescInput" type="text" maxlength="70" required placeholder="Örn: 45 dk çalışma + pratik"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">⚡ Kıvılcım (Minimum 10 dk)</label>
+          <input id="goalSparkDescInput" type="text" maxlength="70" required placeholder="Örn: 10 dk hızlı tekrar"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Tema Rengi</label>
+          <div id="colorPickerRow" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button id="deleteGoalBtn" type="button" class="hidden px-3.5 py-2 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-500/25">
+            Hedefi Sil
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="cancelGoalBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold">Vazgeç</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold">Kaydet</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== BULUT SENKRON & YEDEKLEME MODALI ==================== -->
+  <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div id="backupModalBackdrop" class="absolute inset-0"></div>
+    <div class="pop-anim relative z-10 w-full max-w-lg rounded-3xl bg-white dark:bg-[#131826] border border-slate-200 dark:border-white/10 p-6 shadow-2xl space-y-5 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">☁️ Bulut Senkron &amp; Yedekleme</h3>
+        <button id="closeBackupModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Yerel Koruma Bilgisi -->
+      <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/25 p-3.5 text-xs text-emerald-700 dark:text-emerald-300 leading-relaxed">
+        <strong>🛡️ Çift Katmanlı Yerel Koruma Aktif:</strong> Verilerin aynı anda hem <code>localStorage</code> hem de silinmeye karşı çok daha dayanıklı <code>IndexedDB</code> veritabanına kaydediliyor.
+      </div>
+
+      <!-- Ücretsiz GitHub Gist Otomatik Bulut Senkronizasyonu -->
+      <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="text-sm font-extrabold text-slate-900 dark:text-white">GitHub Gist Bulut Kaydı (Önerilen)</h4>
+          <span id="cloudBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-slate-300">Bağlı Değil</span>
+        </div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+          Tarayıcı geçmişini silsen veya telefon değiştirsen bile verilerin asla kaybolmaz! GitHub'da sadece <strong>gist</strong> yetkili bir Token oluşturup aşağıya yapıştır; her tıklaman gizli Gist'ine otomatik yedeklensin.
+        </p>
+
+        <div class="space-y-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">GitHub Personal Access Token (sadece <code>gist</code> yetkisi)</label>
+            <input id="ghTokenInput" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
+              class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0f131f] border border-slate-200 dark:border-white/10 text-xs font-mono text-slate-900 dark:text-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Gist ID (İlk bağlantıda boş bırak, otomatik oluşur)</label>
+            <input id="ghGistIdInput" type="text" placeholder="Otomatik oluşturulacak veya mevcut Gist ID'ni gir"
+              class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0f131f] border border-slate-200 dark:border-white/10 text-xs font-mono text-slate-900 dark:text-white" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+          <button id="cloudSaveBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors">
+            ☁️ Buluta Bağlan &amp; Kaydet
+          </button>
+          <button id="cloudPullBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/15 text-slate-800 dark:text-white text-xs font-bold transition-colors">
+            ⬇️ Buluttan Geri Çek
+          </button>
+        </div>
+        <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
+          <span id="cloudLastSyncText">Son senkron: —</span>
+          <a href="https://github.com/settings/tokens/new?scopes=gist&description=Servan-2027-Zincir" target="_blank" rel="noopener noreferrer" class="text-sky-500 hover:underline">
+            Token Oluştur ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Klasik Dosya Yedekleme -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button id="exportJsonBtn" type="button" class="px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 flex items-center justify-center gap-2">
+          <span>⬇️ Yedeği İndir (.json)</span>
+        </button>
+        <label class="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-white/10 text-slate-800 dark:text-white text-xs font-semibold hover:bg-slate-200 dark:hover:bg-white/15 flex items-center justify-center gap-2 cursor-pointer">
+          <span>⬆️ Yedek Yükle</span>
+          <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
+        </label>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 dark:border-white/10 flex items-center justify-between">
+        <span class="text-[11px] text-slate-400">Baştan başlamak istersen:</span>
+        <button id="askResetBtn" type="button" class="text-xs font-semibold text-rose-500 hover:underline">
+          Verileri Sıfırla
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ÖZEL ONAY MODALI (confirm() yerine) ==================== -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div id="confirmModalBackdrop" class="absolute inset-0"></div>
+    <div class="pop-anim relative z-10 w-full max-w-sm rounded-3xl bg-white dark:bg-[#131826] border border-slate-200 dark:border-white/10 p-6 shadow-2xl space-y-4">
+      <h3 id="confirmTitle" class="text-base font-extrabold text-slate-900 dark:text-white">Emin misin?</h3>
+      <p id="confirmMessage" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold">Vazgeç</button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700">Onayla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST BİLDİRİMİ ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-2xl flex items-center gap-2 whitespace-nowrap">
+      <span id="toastIcon">✨</span>
+      <span id="toastText">Hazır!</span>
+    </div>
+  </div>
+
+  <!-- ==================== UYGULAMA MOTORU ==================== -->
+  <script>
+    /* ============================================================
+       1. SABİTLER & VARSAYILAN 2027 HEDEFLERİ
+       ============================================================ */
+    const STORAGE_KEY = "servan-2027-chain-v1";
+    const CLOUD_CONFIG_KEY = "servan-2027-cloud-cfg-v1";
+    const IDB_NAME = "Servan2027ChainDB";
+    const IDB_STORE = "stateStore";
+    const TARGET_YEAR = 2027;
+    const ENGAGEMENT_DAY = "2027-01-25"; // Özel gün işareti 💍
+
+    const DEFAULT_GOALS = [
+      {
+        id: "almanca-c1",
+        name: "Almanca C1",
+        emoji: "🇩🇪",
+        color: "#10b981",
+        fullDesc: "45 dk okuma, dinleme veya yazma pratiği",
+        sparkDesc: "10 dk kelime tekrarı veya 1 kısa haber"
+      },
+      {
+        id: "fuhrerschein",
+        name: "Führerschein",
+        emoji: "🚗",
+        color: "#3b82f6",
+        fullDesc: "Teori soru seti çözümü veya sürüş dersi",
+        sparkDesc: "15 teori sorusu veya trafik işareti tekrarı"
+      },
+      {
+        id: "elektrik",
+        name: "Elektrik",
+        emoji: "⚡",
+        color: "#f59e0b",
+        fullDesc: "Teknik konu çalışması, şema veya pratik",
+        sparkDesc: "10 dk formül, norm veya terim tekrarı"
+      },
+      {
+        id: "youtube-kubi",
+        name: "YouTube · Kubi",
+        emoji: "🎬",
+        color: "#8b5cf6",
+        fullDesc: "Senaryo, 3D sahne, müzik veya kurgu adımı",
+        sparkDesc: "10 dk fikir notu, sahne veya ses düzenleme"
+      }
+    ];
+
+    const DEFAULT_MANIFESTO =
+      "• Almanca C1: Özgür iletişim, kariyer ve kendime güven.\n" +
+      "• Führerschein: Kendi direksiyonumun başında özgürce yollarda olmak.\n" +
+      "• Elektrik: Mesleki güç ve somut teknik uzmanlık.\n" +
+      "• YouTube (Kubi): Kendi yaratıcı dünyamı ve markamı büyütmek.\n" +
+      "Sıfır gün yok — 5 dakika bile zinciri canlı tutar!";
+
+    const DEFAULT_REWARDS = [
+      { id: "rw-1", emoji: "☕", title: "Özel bir kahve & favori tatlı molası", xpCost: 250, claimed: false },
+      { id: "rw-2", emoji: "🍽️", title: "Aslı ile güzel bir akşam yemeği kutlaması", xpCost: 750, claimed: false },
+      { id: "rw-3", emoji: "🎮", title: "Kendine yeni bir oyun veya masa ekipmanı", xpCost: 1500, claimed: false },
+      { id: "rw-4", emoji: "✈️", title: "Büyük kilometre taşı hafta sonu kaçamağı", xpCost: 3000, claimed: false }
+    ];
+
+    const LEVEL_THRESHOLDS = [0, 100, 250, 450, 700, 1000, 1350, 1750, 2200, 2700];
+    const LEVEL_TITLES = [
+      "Çaylak", "Kıvılcım", "Havalı", "Kararlı", "Süper Kahraman",
+      "Demir İrade", "Usta", "Kral", "Efsane", "Maya & Kubi Efsanesi"
+    ];
+
+    const COLOR_PALETTE = [
+      "#10b981", "#3b82f6", "#f59e0b", "#8b5cf6",
+      "#f43f5e", "#06b6d4", "#f97316", "#ec4899"
+    ];
+
+    const MONTH_NAMES_TR = [
+      "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+      "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
+    ];
+    const MONTH_SHORT_TR = [
+      "Oca", "Şub", "Mar", "Nis", "May", "Haz",
+      "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"
+    ];
+    const DAY_NAMES_TR = [
+      "Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"
+    ];
+
+    const PRAISE_FULL = [
+      "Harikasın! Bugün planlarına dev bir adım daha yaklaştın! 🔥",
+      "Zincir sapasağlam! İstikrarın seni 2027 hedeflerine taşıyor! 🚀",
+      "İşte bu! Gelecekteki Servan bugünkü sana teşekkür edecek! 💪",
+      "Bir halka daha kilitlendi! Durmak yok, tempo mükemmel! ⚡"
+    ];
+
+    const PRAISE_SPARK = [
+      "Süper hamle! Sıfır gün geçmedin, kıvılcım zinciri canlı tuttu! ⚡",
+      "10 dakika bile sıfırdan katbekat büyüktür — harika korudun! ✨"
+    ];
+
+    /* ============================================================
+       2. TARİH & METİN YARDIMCILARI
+       ============================================================ */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function toDateKey(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseDateKey(key) {
+      const [y, m, d] = key.split("-").map(Number);
+      return new Date(y, m - 1, d, 12, 0, 0);
+    }
+
+    function getTodayKey() {
+      const now = new Date();
+      if (now.getFullYear() === TARGET_YEAR) return toDateKey(now);
+      if (now.getFullYear() < TARGET_YEAR) return `${TARGET_YEAR}-01-01`;
+      return `${TARGET_YEAR}-12-31`;
+    }
+
+    function addDays(key, delta) {
+      const d = parseDateKey(key);
+      d.setDate(d.getDate() + delta);
+      const min = new Date(TARGET_YEAR, 0, 1, 12, 0, 0);
+      const max = new Date(TARGET_YEAR, 11, 31, 12, 0, 0);
+      if (d < min) return `${TARGET_YEAR}-01-01`;
+      if (d > max) return `${TARGET_YEAR}-12-31`;
+      return toDateKey(d);
+    }
+
+    function formatDateTR(key) {
+      const d = parseDateKey(key);
+      return `${d.getDate()} ${MONTH_NAMES_TR[d.getMonth()]} ${d.getFullYear()} · ${DAY_NAMES_TR[d.getDay()]}`;
+    }
+
+    function getDayOfYear(key) {
+      const d = parseDateKey(key);
+      const start = new Date(TARGET_YEAR, 0, 1, 12, 0, 0);
+      return Math.floor((d - start) / 86400000) + 1;
+    }
+
+    function getAllDatesIn2027() {
+      const list = [];
+      const cur = new Date(TARGET_YEAR, 0, 1, 12, 0, 0);
+      while (cur.getFullYear() === TARGET_YEAR) {
+        list.push(toDateKey(cur));
+        cur.setDate(cur.getDate() + 1);
+      }
+      return list;
+    }
+
+    /* ============================================================
+       3. DURUM (STATE) & 3 KATMANLI KALICI KAYIT
+       ============================================================ */
+    let state = {
+      goals: [],
+      logs: {},
+      notes: {},
+      rewards: [],
+      manifesto: DEFAULT_MANIFESTO,
+      focusSessions: 0,
+      sound: true,
+      updatedAt: 0
+    };
+
+    let cloudConfig = {
+      token: "",
+      gistId: "",
+      lastSync: ""
+    };
+
+    let selectedDate = getTodayKey();
+    let heatmapFilter = "all";
+    let pickerColor = COLOR_PALETTE[0];
+    let pendingConfirmAction = null;
+    let audioCtx = null;
+    let toastTimer = null;
+    let cloudSyncDebounce = null;
+    let lastRenderedKubiLevel = -1;
+
+    // Odak Sayacı Durumu
+    let focusGoalId = null;
+    let focusMinutes = 25;
+    let focusRemainingSec = 25 * 60;
+    let focusInterval = null;
+    let focusRunning = false;
+
+    function cloneObj(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function normalizeState(raw) {
+      return {
+        goals: Array.isArray(raw?.goals) && raw.goals.length > 0 ? raw.goals : cloneObj(DEFAULT_GOALS),
+        logs: raw?.logs && typeof raw.logs === "object" ? raw.logs : {},
+        notes: raw?.notes && typeof raw.notes === "object" ? raw.notes : {},
+        rewards: Array.isArray(raw?.rewards) && raw.rewards.length > 0 ? raw.rewards : cloneObj(DEFAULT_REWARDS),
+        manifesto: typeof raw?.manifesto === "string" && raw.manifesto.trim() ? raw.manifesto : DEFAULT_MANIFESTO,
+        focusSessions: typeof raw?.focusSessions === "number" ? raw.focusSessions : 0,
+        sound: typeof raw?.sound === "boolean" ? raw.sound : true,
+        updatedAt: typeof raw?.updatedAt === "number" ? raw.updatedAt : Date.now()
+      };
+    }
+
+    // IndexedDB Yardımcıları
+    function openIDB() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) return reject(new Error("IDB yok"));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveToIDB(dataObj) {
+      try {
+        const db = await openIDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put(dataObj, "latest");
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function loadFromIDB() {
+      try {
+        const db = await openIDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).get("latest");
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function loadCloudConfig() {
+      try {
+        const raw = localStorage.getItem(CLOUD_CONFIG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          cloudConfig.token = parsed.token || "";
+          cloudConfig.gistId = parsed.gistId || "";
+          cloudConfig.lastSync = parsed.lastSync || "";
+        }
+      } catch (e) {}
+      updateCloudStatusUI();
+    }
+
+    function saveCloudConfig() {
+      try {
+        localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cloudConfig));
+      } catch (e) {}
+      updateCloudStatusUI();
+    }
+
+    function updateCloudStatusUI(syncing = false) {
+      const dot = document.getElementById("saveStatusDot");
+      const text = document.getElementById("saveStatusText");
+      const badge = document.getElementById("cloudBadge");
+      const lastEl = document.getElementById("cloudLastSyncText");
+
+      if (syncing) {
+        dot.className = "w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse inline-block";
+        text.textContent = "Buluta kaydediliyor...";
+        return;
+      }
+
+      if (cloudConfig.token && cloudConfig.gistId) {
+        dot.className = "w-1.5 h-1.5 rounded-full bg-sky-400 inline-block";
+        text.textContent = "☁️ Bulut + IDB Güvende";
+        if (badge) {
+          badge.textContent = "Bulut Aktif ✓";
+          badge.className = "text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold";
+        }
+      } else {
+        dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block";
+        text.textContent = "Yerel + IDB Güvende";
+        if (badge) {
+          badge.textContent = "Bağlı Değil";
+          badge.className = "text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-slate-300";
+        }
+      }
+      if (lastEl) lastEl.textContent = `Son senkron: ${cloudConfig.lastSync || "—"}`;
+    }
+
+    async function loadState() {
+      let localParsed = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) localParsed = JSON.parse(raw);
+      } catch (e) {}
+
+      const idbParsed = await loadFromIDB();
+
+      let chosen = null;
+      if (localParsed && idbParsed) {
+        chosen = (idbParsed.updatedAt || 0) > (localParsed.updatedAt || 0) ? idbParsed : localParsed;
+      } else {
+        chosen = localParsed || idbParsed;
+      }
+
+      state = normalizeState(chosen);
+
+      if (navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().catch(() => {});
+      }
+
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      saveToIDB(state);
+    }
+
+    function saveState() {
+      state.updatedAt = Date.now();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast("Yerel depolama dolu olabilir, lütfen yedek al.", "⚠️");
+      }
+      saveToIDB(state);
+
+      if (cloudConfig.token && cloudConfig.gistId) {
+        clearTimeout(cloudSyncDebounce);
+        cloudSyncDebounce = setTimeout(() => pushStateToGist(true), 1500);
+      }
+    }
+
+    async function pushStateToGist(silent = false) {
+      if (!cloudConfig.token) {
+        if (!silent) showToast("Önce GitHub Token girmen gerekiyor.", "⚠️");
+        return false;
+      }
+      updateCloudStatusUI(true);
+      try {
+        const payload = {
+          description: "Servan 2027 Zinciri Kırma — Otomatik Bulut Yedeği",
+          public: false,
+          files: {
+            "servan-2027-zincir.json": {
+              content: JSON.stringify(state, null, 2)
+            }
+          }
+        };
+
+        const isUpdate = Boolean(cloudConfig.gistId);
+        const url = isUpdate
+          ? `https://api.github.com/gists/${encodeURIComponent(cloudConfig.gistId)}`
+          : "https://api.github.com/gists";
+
+        const res = await fetch(url, {
+          method: isUpdate ? "PATCH" : "POST",
+          headers: {
+            "Authorization": `Bearer ${cloudConfig.token}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        cloudConfig.gistId = json.id;
+        const now = new Date();
+        cloudConfig.lastSync = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        saveCloudConfig();
+
+        const gistInput = document.getElementById("ghGistIdInput");
+        if (gistInput) gistInput.value = cloudConfig.gistId;
+        if (!silent) showToast("Buluta bağlandı ve yedeklendi! ☁️", "✅");
+        return true;
+      } catch (err) {
+        updateCloudStatusUI(false);
+        if (!silent) showToast("Bulut hatası: Token yetkisini (gist) veya Gist ID'yi kontrol et.", "⚠️");
+        return false;
+      }
+    }
+
+    async function pullStateFromGist(silent = false) {
+      if (!cloudConfig.token || !cloudConfig.gistId) {
+        if (!silent) showToast("Buluttan çekmek için Token ve Gist ID gerekli.", "⚠️");
+        return false;
+      }
+      updateCloudStatusUI(true);
+      try {
+        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cloudConfig.gistId)}`, {
+          headers: {
+            "Authorization": `Bearer ${cloudConfig.token}`,
+            "Accept": "application/vnd.github+json"
+          }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const fileObj = json.files?.["servan-2027-zincir.json"];
+        if (!fileObj || !fileObj.content) throw new Error("Dosya bulunamadı");
+
+        const remoteData = normalizeState(JSON.parse(fileObj.content));
+        if (!silent || (remoteData.updatedAt || 0) > (state.updatedAt || 0)) {
+          state = remoteData;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+          saveToIDB(state);
+          renderAll(false);
+        }
+        const now = new Date();
+        cloudConfig.lastSync = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        saveCloudConfig();
+        if (!silent) showToast("Buluttaki tüm 2027 verilerin geri yüklendi! 🎉", "☁️");
+        return true;
+      } catch (err) {
+        updateCloudStatusUI(false);
+        if (!silent) showToast("Buluttan veri çekilemedi. Token/Gist ID kontrol et.", "⚠️");
+        return false;
+      }
+    }
+
+    /* ============================================================
+       4. KUBİ RPG EVRİM SVG
+       ============================================================ */
+    function getKubiCoachSVG(level = 1) {
+      const hasShades = level >= 3;
+      const hasCape = level >= 5;
+      const hasCrown = level >= 8;
+      const hasMaya = level >= 10;
+      const vb = hasMaya ? "0 0 190 120" : "0 0 116 116";
+      const kShift = hasMaya ? "translate(74, 4)" : "translate(3, 4)";
+
+      return `
+        <svg viewBox="${vb}" class="w-full h-full overflow-visible" fill="none">
+          <defs>
+            <radialGradient id="kubiCoachGrad" cx="35%" cy="28%" r="74%">
+              <stop offset="0%" stop-color="#7cd4ff"/>
+              <stop offset="52%" stop-color="#389ee6"/>
+              <stop offset="100%" stop-color="#1d6bc0"/>
+            </radialGradient>
+            <radialGradient id="mayaCoachGrad" cx="35%" cy="28%" r="74%">
+              <stop offset="0%" stop-color="#e4d6fa"/>
+              <stop offset="52%" stop-color="#c3a7ea"/>
+              <stop offset="100%" stop-color="#9674cb"/>
+            </radialGradient>
+            <linearGradient id="rpgGoldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="50%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#b45309"/>
+            </linearGradient>
+            <filter id="kubiCoachShadow" x="-20%" y="-20%" width="140%" height="150%">
+              <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#1d4ed8" flood-opacity="0.32"/>
+            </filter>
+          </defs>
+
+          ${hasMaya ? `
+            <g class="maya-bob" transform="translate(2, 16) scale(0.82)">
+              <rect x="34" y="84" width="11" height="16" rx="5.5" fill="#9674cb"/>
+              <rect x="61" y="84" width="11" height="16" rx="5.5" fill="#9674cb"/>
+              <path d="M16 60 C6 54, 4 42, 11 37 C16 34, 21 41, 22 50" fill="#c3a7ea"/>
+              <path d="M92 60 C102 54, 104 42, 97 37 C92 34, 87 41, 86 50" fill="#c3a7ea"/>
+              <rect x="16" y="16" width="76" height="74" rx="24" fill="url(#mayaCoachGrad)" stroke="#ece2fc" stroke-width="2"/>
+              <g transform="translate(82, 22) rotate(14)">
+                <circle cx="0" cy="-7" r="4.2" fill="#fef08a"/>
+                <circle cx="6.5" cy="-2" r="4.2" fill="#fde68a"/>
+                <circle cx="4" cy="5.5" r="4.2" fill="#fef08a"/>
+                <circle cx="-4" cy="5.5" r="4.2" fill="#fde68a"/>
+                <circle cx="-6.5" cy="-2" r="4.2" fill="#fef08a"/>
+                <circle cx="0" cy="0" r="3.8" fill="#f59e0b"/>
+              </g>
+              <g class="kubi-eye-group">
+                <ellipse cx="39" cy="50" rx="10.5" ry="11.5" fill="#ffffff"/>
+                <circle cx="39.5" cy="50.5" r="8" fill="#13162b"/>
+                <circle cx="36.5" cy="47" r="2.8" fill="#ffffff"/>
+                <ellipse cx="69" cy="50" rx="10.5" ry="11.5" fill="#ffffff"/>
+                <circle cx="68.5" cy="50.5" r="8" fill="#13162b"/>
+                <circle cx="65.5" cy="47" r="2.8" fill="#ffffff"/>
+              </g>
+              <ellipse cx="26" cy="63" rx="6" ry="3.5" fill="#fb7185" opacity="0.5"/>
+              <ellipse cx="82" cy="63" rx="6" ry="3.5" fill="#fb7185" opacity="0.5"/>
+              <path d="M44 65 Q54 64 64 65 C64 75, 59 78, 54 78 C49 78, 44 75, 44 65 Z" fill="#6b1d35"/>
+              <ellipse cx="54" cy="75" rx="5" ry="2.2" fill="#fb7185"/>
+            </g>
+            <path d="M84 44 C84 44 76 38 76 33 C76 30 78.5 28 81 28 C82.5 28 83.6 29 84 30.2 C84.4 29 85.5 28 87 28 C89.5 28 92 30 92 33 C92 38 84 44 84 44 Z" fill="#fb7185"/>
+          ` : ""}
+
+          <g transform="${kShift}">
+            ${hasCape ? `
+              <path d="M22 44 L4 94 Q55 106 106 94 L88 44 Z" fill="#e11d48" stroke="#fbbf24" stroke-width="2"/>
+            ` : ""}
+
+            <rect x="36" y="86" width="11" height="16" rx="5.5" fill="#237ad0"/>
+            <rect x="63" y="86" width="11" height="16" rx="5.5" fill="#237ad0"/>
+
+            <path d="M16 62 C5 56, 3 44, 10 39 C15 36, 20 43, 21 52" fill="#389ee6" stroke="#1d6bc0" stroke-width="1.2"/>
+            <path d="M94 62 C105 56, 107 44, 100 39 C95 36, 90 43, 89 52" fill="#389ee6" stroke="#1d6bc0" stroke-width="1.2"/>
+
+            <g filter="url(#kubiCoachShadow)">
+              <rect x="16" y="16" width="78" height="76" rx="25" fill="url(#kubiCoachGrad)" stroke="#a6e2ff" stroke-opacity="0.7" stroke-width="2"/>
+              <ellipse cx="40" cy="26" rx="18" ry="4.5" fill="#ffffff" opacity="0.3"/>
+            </g>
+
+            ${hasCrown ? `
+              <path d="M34 18 L39 4 L49 12 L55 1 L61 12 L71 4 L76 18 Z" fill="url(#rpgGoldGrad)" stroke="#fef9c3" stroke-width="1.4"/>
+              <circle cx="55" cy="11" r="2.6" fill="#38bdf8"/>
+            ` : `
+              <path d="M17 31 Q55 24 93 31 L93 38 Q55 31 17 38 Z" fill="#f59e0b" opacity="0.92"/>
+              <path d="M17 34.5 Q55 27.5 93 34.5" stroke="#fef3c7" stroke-width="1.4" opacity="0.8"/>
+            `}
+
+            <g class="kubi-eye-group">
+              <ellipse cx="40" cy="52" rx="11" ry="12" fill="#ffffff" stroke="#1d6bc0" stroke-width="1"/>
+              <g class="kubi-pupil" data-cx="40" data-cy="52">
+                <circle cx="40" cy="52.5" r="8.6" fill="#0f172a"/>
+                <path d="M34 57 Q40 61.5 46 57" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+                <circle cx="37" cy="49" r="3.1" fill="#ffffff"/>
+                <circle cx="43.5" cy="55.5" r="1.4" fill="#ffffff"/>
+              </g>
+
+              <ellipse cx="70" cy="52" rx="11" ry="12" fill="#ffffff" stroke="#1d6bc0" stroke-width="1"/>
+              <g class="kubi-pupil" data-cx="70" data-cy="52">
+                <circle cx="70" cy="52.5" r="8.6" fill="#0f172a"/>
+                <path d="M64 57 Q70 61.5 76 57" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+                <circle cx="67" cy="49" r="3.1" fill="#ffffff"/>
+                <circle cx="73.5" cy="55.5" r="1.4" fill="#ffffff"/>
+              </g>
+            </g>
+
+            ${hasShades ? `
+              <g opacity="0.92">
+                <rect x="25" y="42" width="26" height="16" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8"/>
+                <rect x="59" y="42" width="26" height="16" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8"/>
+                <line x1="51" y1="49" x2="59" y2="49" stroke="#fbbf24" stroke-width="2.2"/>
+                <line x1="30" y1="46" x2="36" y2="54" stroke="#ffffff" stroke-width="2" opacity="0.35" stroke-linecap="round"/>
+                <line x1="64" y1="46" x2="70" y2="54" stroke="#ffffff" stroke-width="2" opacity="0.35" stroke-linecap="round"/>
+              </g>
+            ` : ""}
+
+            ${hasCape ? `
+              <circle cx="55" cy="87" r="7.5" fill="#fbbf24" stroke="#ffffff" stroke-width="1.4"/>
+              <path d="M56 82 L51.5 87.5 L55 87.5 L53.8 92 L58.5 86.5 L55 86.5 Z" fill="#0f172a"/>
+            ` : ""}
+
+            <ellipse cx="26" cy="65" rx="6" ry="3.5" fill="#fb7185" opacity="0.5"/>
+            <ellipse cx="84" cy="65" rx="6" ry="3.5" fill="#fb7185" opacity="0.5"/>
+            <path d="M44 66 Q55 65 66 66 C66 77, 60 80, 55 80 C50 80, 44 77, 44 66 Z" fill="#5e1b33"/>
+            <path d="M46 66.3 Q55 65.8 64 66.3 L63 69 Q55 69.6 47 69 Z" fill="#ffffff"/>
+            <ellipse cx="55" cy="77" rx="5.5" ry="2.4" fill="#fb7185"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    /* ============================================================
+       5. WEB AUDIO API — BAŞARI SES EFEKTLERİ
+       ============================================================ */
+    function ensureAudio() {
+      if (!state.sound) return null;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playNotes(freqs, spacing = 0.08, dur = 0.32) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      freqs.forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(f, now + idx * spacing);
+        gain.gain.setValueAtTime(0.0001, now + idx * spacing);
+        gain.gain.exponentialRampToValueAtTime(0.09, now + idx * spacing + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * spacing + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * spacing);
+        osc.stop(now + idx * spacing + dur + 0.04);
+      });
+    }
+
+    function playCheckSound() { playNotes([523.25, 659.25, 783.99], 0.06, 0.3); }
+    function playSparkSound() { playNotes([440, 587.33], 0.06, 0.25); }
+    function playMegaWinSound() { playNotes([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.08, 0.55); }
+
+    /* ============================================================
+       6. KONFETİ CANVAS MOTORU
+       ============================================================ */
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const cCtx = confettiCanvas.getContext("2d");
+    let cw = 0;
+    let ch = 0;
+    let particles = [];
+
+    function resizeConfettiCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      confettiCanvas.width = Math.floor(cw * dpr);
+      confettiCanvas.height = Math.floor(ch * dpr);
+      cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function spawnConfetti(x, y, accentColor = "#10b981", count = 38) {
+      const colors = [accentColor, "#fbbf24", "#38bdf8", "#a78bfa", "#fb7185", "#34d399"];
+      for (let i = 0; i < count; i++) {
+        const ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.5;
+        const spd = Math.random() * 8 + 3;
+        particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - Math.random() * 2.5,
+          size: Math.random() * 6 + 3.5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.25,
+          life: 1,
+          decay: Math.random() * 0.014 + 0.01
+        });
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, cw, ch);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.2;
+        p.vx *= 0.99;
+        p.rot += p.vrot;
+        p.life -= p.decay;
+        if (p.life <= 0 || p.y > ch + 30) {
+          particles.splice(i, 1);
+          continue;
+        }
+        cCtx.save();
+        cCtx.globalAlpha = p.life;
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size / 1.6);
+        cCtx.restore();
+      }
+      requestAnimationFrame(animateConfetti);
+    }
+
+    /* ============================================================
+       7. ZİNCİR, İSTATİSTİK, RPG XP, ROZET & KARNE HESAPLAYICILARI
+       ============================================================ */
+    function isStatusActive(st) {
+      return st === "full" || st === "spark" || st === "shield";
+    }
+
+    function getGoalStreak(goalId) {
+      const today = getTodayKey();
+      let current = 0;
+      let cursor = today;
+
+      // Eğer bugün henüz yapılmadıysa dünden geriye saymaya izin ver (gün bitmedi!)
+      if (!isStatusActive(state.logs[cursor]?.[goalId])) {
+        const yesterday = addDays(cursor, -1);
+        if (yesterday !== cursor && isStatusActive(state.logs[yesterday]?.[goalId])) {
+          cursor = yesterday;
+        }
+      }
+
+      while (isStatusActive(state.logs[cursor]?.[goalId])) {
+        current++;
+        const prev = addDays(cursor, -1);
+        if (prev === cursor) break;
+        cursor = prev;
+      }
+
+      // Tüm yıl rekoru & toplam
+      let best = 0;
+      let run = 0;
+      let totalDone = 0;
+      const allDays = getAllDatesIn2027();
+      for (const dk of allDays) {
+        const st = state.logs[dk]?.[goalId];
+        if (isStatusActive(st)) {
+          run++;
+          if (run > best) best = run;
+          if (st === "full" || st === "spark") totalDone++;
+        } else {
+          run = 0;
+        }
+      }
+      return { current, best, totalDone };
+    }
+
+    function getGlobalStats() {
+      const today = getTodayKey();
+      const hasAnyOnDay = (dk) => {
+        const dayObj = state.logs[dk];
+        if (!dayObj) return false;
+        return state.goals.some((g) => isStatusActive(dayObj[g.id]));
+      };
+
+      let globalStreak = 0;
+      let cursor = today;
+      if (!hasAnyOnDay(cursor)) {
+        const yest = addDays(cursor, -1);
+        if (yest !== cursor && hasAnyOnDay(yest)) cursor = yest;
+      }
+      while (hasAnyOnDay(cursor)) {
+        globalStreak++;
+        const prev = addDays(cursor, -1);
+        if (prev === cursor) break;
+        cursor = prev;
+      }
+
+      let totalCheckins = 0;
+      for (const dayObj of Object.values(state.logs)) {
+        if (!dayObj) continue;
+        for (const g of state.goals) {
+          if (dayObj[g.id] === "full" || dayObj[g.id] === "spark") totalCheckins++;
+        }
+      }
+
+      const dayNum = getDayOfYear(today);
+      const yearPercent = ((dayNum / 365) * 100).toFixed(1);
+      return { globalStreak, totalCheckins, yearPercent };
+    }
+
+    function getXpAndLevel() {
+      let xp = (state.focusSessions || 0) * 15;
+      let perfectDays = 0;
+
+      for (const dayObj of Object.values(state.logs)) {
+        if (!dayObj) continue;
+        let activeOnDay = 0;
+        for (const g of state.goals) {
+          const st = dayObj[g.id];
+          if (st === "full") { xp += 25; activeOnDay++; }
+          else if (st === "spark") { xp += 10; activeOnDay++; }
+          else if (st === "shield") { xp += 5; activeOnDay++; }
+        }
+        if (state.goals.length > 0 && activeOnDay === state.goals.length) {
+          xp += 50;
+          perfectDays++;
+        }
+      }
+
+      let level = 1;
+      for (let i = 0; i < LEVEL_THRESHOLDS.length; i++) {
+        if (xp >= LEVEL_THRESHOLDS[i]) level = i + 1;
+      }
+      if (xp >= LEVEL_THRESHOLDS[LEVEL_THRESHOLDS.length - 1]) {
+        const extra = Math.floor((xp - LEVEL_THRESHOLDS[LEVEL_THRESHOLDS.length - 1]) / 600);
+        level = LEVEL_THRESHOLDS.length + extra;
+      }
+
+      const currFloor = level <= LEVEL_THRESHOLDS.length
+        ? LEVEL_THRESHOLDS[level - 1]
+        : LEVEL_THRESHOLDS[LEVEL_THRESHOLDS.length - 1] + (level - LEVEL_THRESHOLDS.length) * 600;
+      const nextFloor = level < LEVEL_THRESHOLDS.length
+        ? LEVEL_THRESHOLDS[level]
+        : currFloor + 600;
+
+      const pct = Math.min(100, Math.round(((xp - currFloor) / Math.max(1, nextFloor - currFloor)) * 100));
+      const title = LEVEL_TITLES[Math.min(level - 1, LEVEL_TITLES.length - 1)];
+
+      let nextUnlock = "Maksimum Evrim: Maya & Kubi! 👑";
+      if (level < 3) nextUnlock = "Sonraki: 😎 Gözlük (Sv.3)";
+      else if (level < 5) nextUnlock = "Sonraki: ⚡ Pelerin (Sv.5)";
+      else if (level < 8) nextUnlock = "Sonraki: 👑 Altın Taç (Sv.8)";
+      else if (level < 10) nextUnlock = "Sonraki: 💜 Maya Sürprizi (Sv.10)";
+
+      return { xp, level, pct, title, nextFloor, nextUnlock, perfectDays };
+    }
+
+    function getNeglectedGoal() {
+      const todayKey = getTodayKey();
+      let worst = null;
+      const totalAny = Object.keys(state.logs).length;
+
+      for (const g of state.goals) {
+        let gap = 0;
+        let foundEver = false;
+        for (let back = 0; back < 30; back++) {
+          const dk = addDays(todayKey, -back);
+          if (isStatusActive(state.logs[dk]?.[g.id])) {
+            gap = back;
+            foundEver = true;
+            break;
+          }
+        }
+        if (foundEver && gap >= 2) {
+          if (!worst || gap > worst.gap) worst = { goal: g, gap };
+        } else if (!foundEver && totalAny >= 2) {
+          if (!worst || totalAny > worst.gap) worst = { goal: g, gap: totalAny };
+        }
+      }
+      return worst;
+    }
+
+    function getWeeklyReport() {
+      const todayKey = getTodayKey();
+      let possible = state.goals.length * 7;
+      let done = 0;
+      let weekXp = 0;
+      const goalCounts = {};
+
+      for (let i = 0; i < 7; i++) {
+        const dk = addDays(todayKey, -i);
+        const dayObj = state.logs[dk] || {};
+        let dayDone = 0;
+        for (const g of state.goals) {
+          const st = dayObj[g.id];
+          if (st === "full") {
+            done++; dayDone++; weekXp += 25;
+            goalCounts[g.id] = (goalCounts[g.id] || 0) + 1;
+          } else if (st === "spark") {
+            done++; dayDone++; weekXp += 10;
+            goalCounts[g.id] = (goalCounts[g.id] || 0) + 1;
+          } else if (st === "shield") {
+            done++; dayDone++; weekXp += 5;
+          }
+        }
+        if (state.goals.length > 0 && dayDone === state.goals.length) weekXp += 50;
+      }
+
+      const rate = possible > 0 ? Math.round((done / possible) * 100) : 0;
+      let topGoal = null;
+      let topCount = 0;
+      for (const g of state.goals) {
+        const c = goalCounts[g.id] || 0;
+        if (c > topCount) { topCount = c; topGoal = g; }
+      }
+
+      let grade = "Başlangıç";
+      let msg = "İlk haftan başladı! Her gün küçük bir kıvılcım bile haftalık karneni hızla yükseltir.";
+      if (rate >= 85) { grade = "S+ Efsane"; msg = "İnanılmaz bir disiplin! Bu tempoyla 2027'de durdurulamazsın."; }
+      else if (rate >= 65) { grade = "A Harika"; msg = "Çok sağlam bir hafta geçiriyorsun, zincir güçlü akıyor!"; }
+      else if (rate >= 40) { grade = "B İyi Gidiyor"; msg = "Ritim oturuyor! Eksik kalan günleri 5 dk kıvılcımla kurtarabilirsin."; }
+      else if (done > 0) { grade = "C Isınma"; msg = "Motor çalıştı! Bugün en sevdiğin hedeften başlayıp ivme kazan."; }
+
+      return { rate, weekXp, topGoal, topCount, grade, msg };
+    }
+
+    function computeBadges() {
+      const { globalStreak, totalCheckins } = getGlobalStats();
+      const { level, perfectDays } = getXpAndLevel();
+
+      const countGoal = (keyword) => {
+        const found = state.goals.find((g) => g.id.includes(keyword) || g.name.toLowerCase().includes(keyword));
+        return found ? getGoalStreak(found.id).totalDone : 0;
+      };
+
+      const c1Days = countGoal("almanca");
+      const fuhrDays = countGoal("fuhrerschein") || countGoal("führer");
+      const elecDays = countGoal("elektrik");
+      const kubiDays = countGoal("kubi");
+
+      return [
+        { emoji: "✨", title: "İlk Kıvılcım", desc: "İlk tikini at", cur: totalCheckins, req: 1 },
+        { emoji: "🏆", title: "Mükemmel Gün", desc: "Tüm hedefler 1 günde", cur: perfectDays, req: 1 },
+        { emoji: "🔥", title: "Demir Hafta", desc: "7 gün genel seri", cur: globalStreak, req: 7 },
+        { emoji: "⏱️", title: "Odak Ustası", desc: "3 odak seansı bitir", cur: state.focusSessions || 0, req: 3 },
+        { emoji: "🇩🇪", title: "C1 Canavarı", desc: "30 gün Almanca", cur: c1Days, req: 30 },
+        { emoji: "🚗", title: "Yolların Kralı", desc: "30 gün Führerschein", cur: fuhrDays, req: 30 },
+        { emoji: "⚡", title: "Yüksek Voltaj", desc: "30 gün Elektrik", cur: elecDays, req: 30 },
+        { emoji: "🎬", title: "Kubi Yönetmeni", desc: "10 gün Kubi YouTube", cur: kubiDays, req: 10 },
+        { emoji: "💎", title: "Efsane Seri", desc: "30 gün genel seri", cur: globalStreak, req: 30 },
+        { emoji: "💜", title: "Maya & Kubi", desc: "Seviye 10'a ulaş", cur: level, req: 10 }
+      ];
+    }
+
+    /* ============================================================
+       8. ARAYÜZ RENDER FONKSİYONLARI
+       ============================================================ */
+    function renderHeaderStats(keepBanner = false) {
+      const todayKey = getTodayKey();
+      const isToday = selectedDate === todayKey;
+
+      document.getElementById("selectedDateBadge").textContent = formatDateTR(selectedDate);
+      document.getElementById("datePickerInput").value = selectedDate;
+      document.getElementById("jumpTodayBtn").classList.toggle("hidden", isToday);
+      document.getElementById("specialDayTag").classList.toggle("hidden", selectedDate !== ENGAGEMENT_DAY);
+
+      const dayLogs = state.logs[selectedDate] || {};
+      const doneCount = state.goals.filter((g) => isStatusActive(dayLogs[g.id])).length;
+      const totalGoals = state.goals.length;
+      const dailyPct = totalGoals > 0 ? Math.round((doneCount / totalGoals) * 100) : 0;
+
+      document.getElementById("dailyRatioText").textContent = `${doneCount} / ${totalGoals}`;
+      document.getElementById("dailyProgressBar").style.width = `${dailyPct}%`;
+
+      const { globalStreak, yearPercent } = getGlobalStats();
+      const { xp, level, pct: xpPct, title, nextFloor, nextUnlock } = getXpAndLevel();
+
+      document.getElementById("statGlobalStreak").textContent = `${globalStreak} gün 🔥`;
+      document.getElementById("statTotalXp").textContent = `${xp} XP`;
+      document.getElementById("statYearPercent").textContent = `%${yearPercent}`;
+
+      // Kubi RPG Evrim Güncellemesi
+      document.getElementById("kubiLevelBadge").textContent = `Sv. ${level} · ${title}`;
+      document.getElementById("xpUnlockHint").textContent = nextUnlock;
+      document.getElementById("xpRatioText").textContent = `${xp} / ${nextFloor} XP`;
+      document.getElementById("xpProgressBar").style.width = `${xpPct}%`;
+
+      if (level !== lastRenderedKubiLevel) {
+        const prevLevel = lastRenderedKubiLevel;
+        lastRenderedKubiLevel = level;
+        const slot = document.getElementById("kubiCoachSlot");
+        slot.className = level >= 10
+          ? "kubi-bob w-44 h-28 sm:w-48 sm:h-32 transition-transform group-hover:scale-105"
+          : "kubi-bob w-28 h-28 sm:w-32 sm:h-32 transition-transform group-hover:scale-105";
+        slot.innerHTML = getKubiCoachSVG(level);
+        if (prevLevel > 0 && level > prevLevel) {
+          spawnConfetti(cw / 2, ch * 0.35, "#fbbf24", 70);
+          playMegaWinSound();
+          showToast(`SEVİYE ATLADIN! Kubi artık Sv. ${level} (${title}) 🎉`, "🆙");
+        }
+      }
+
+      // İhmal Edilen Hedef Dürtmesi
+      const neglected = getNeglectedGoal();
+      const neglectBanner = document.getElementById("neglectBanner");
+      if (neglected && isToday) {
+        neglectBanner.classList.remove("hidden");
+        document.getElementById("neglectText").textContent =
+          `Kubi: "${neglected.goal.emoji} ${neglected.goal.name}" ${neglected.gap} gündür seni bekliyor! Bugün 5 dakikalık bir kıvılcım çakalım mı?`;
+        document.getElementById("neglectActionBtn").onclick = () => openFocusModal(neglected.goal.id, 5, false);
+      } else {
+        neglectBanner.classList.add("hidden");
+      }
+
+      if (!keepBanner) {
+        const headline = document.getElementById("coachHeadline");
+        const sub = document.getElementById("coachSubtext");
+        if (totalGoals > 0 && doneCount === totalGoals) {
+          headline.textContent = "MÜKEMMEL GÜN! Tüm zincir halkalarını kilitledin! 🏆";
+          sub.textContent = "+50 Mükemmel Gün bonusu kazandın! Kubi seninle gurur duyuyor.";
+        } else if (doneCount > 0) {
+          headline.textContent = `Harika gidiyorsun! ${doneCount} / ${totalGoals} hedef tamamlandı 🔥`;
+          sub.textContent = "Kalan halkaları da ekleyip +50 Mükemmel Gün XP bonusunu kap!";
+        } else if (selectedDate === ENGAGEMENT_DAY) {
+          headline.textContent = "💍 Aslı & Servan'ın Nişan Günü! Sonsuz mutluluklar!";
+          sub.textContent = "Bugün istersen hedeflerine 🛡️ Kalkan takıp günün tadını çıkarabilirsin.";
+        } else {
+          headline.textContent = isToday
+            ? "Planlarına bir adım daha yaklaşmaya hazır mısın? 🚀"
+            : `${formatDateTR(selectedDate)} kaydını inceliyorsun.`;
+          sub.textContent = "Herhangi bir hedefin büyük butonuna bas ve günün halkasını kilitle.";
+        }
+      }
+
+      // Son 7 Gün Hızlı Şeridi
+      const strip = document.getElementById("recentDaysStrip");
+      const quickDays = [];
+      for (let i = -3; i <= 3; i++) {
+        quickDays.push(addDays(selectedDate, i));
+      }
+      const uniqueDays = Array.from(new Set(quickDays));
+      strip.innerHTML = uniqueDays.map((dk) => {
+        const d = parseDateKey(dk);
+        const isSel = dk === selectedDate;
+        const count = state.goals.filter((g) => isStatusActive(state.logs[dk]?.[g.id])).length;
+        const allDone = state.goals.length > 0 && count === state.goals.length;
+        return `
+          <button type="button" data-quick-day="${dk}"
+            class="px-2.5 py-1.5 rounded-xl text-[11px] font-mono transition-all flex flex-col items-center min-w-[44px] ${
+              isSel
+                ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold shadow-sm"
+                : "bg-slate-50 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10"
+            }">
+            <span class="text-[9px] opacity-75">${MONTH_SHORT_TR[d.getMonth()]}</span>
+            <span>${d.getDate()}</span>
+            <span class="w-1.5 h-1.5 rounded-full mt-0.5 ${allDone ? "bg-emerald-400" : count > 0 ? "bg-amber-400" : "bg-transparent"}"></span>
+          </button>
+        `;
+      }).join("");
+
+      strip.querySelectorAll("[data-quick-day]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedDate = btn.dataset.quickDay;
+          renderAll(false);
+        });
+      });
+    }
+
+    function renderGoals() {
+      const grid = document.getElementById("goalsGrid");
+      const dayLogs = state.logs[selectedDate] || {};
+
+      grid.innerHTML = state.goals.map((g) => {
+        const status = dayLogs[g.id] || null;
+        const { current, best, totalDone } = getGoalStreak(g.id);
+        const isFull = status === "full";
+        const isSpark = status === "spark";
+        const isShield = status === "shield";
+
+        return `
+          <article class="rounded-3xl bg-white/95 dark:bg-[#111520]/95 border transition-all p-5 flex flex-col justify-between gap-4 shadow-sm"
+            style="border-color: ${isFull ? g.color : isSpark ? "#f59e0b88" : isShield ? "#38bdf888" : ""}; box-shadow: ${isFull ? `0 12px 30px -16px ${g.color}80` : ""};">
+
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0"
+                     style="background-color: ${g.color}1a;">
+                  ${g.emoji}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">
+                      ${escapeHtml(g.name)}
+                    </h3>
+                    <button type="button" data-edit-goal="${g.id}" title="Hedefi düzenle"
+                      class="text-xs text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors">
+                      ✎
+                    </button>
+                  </div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                    ${escapeHtml(g.fullDesc)}
+                  </p>
+                </div>
+              </div>
+
+              <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold shrink-0"
+                    style="background-color: ${g.color}1a; color: ${g.color};">
+                ${current} gün 🔥
+              </span>
+            </div>
+
+            <div class="space-y-2.5">
+              <!-- Ana Büyük Tamamla Butonu -->
+              <button type="button" data-check-full="${g.id}"
+                class="w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+                style="${isFull
+                  ? `background-color: ${g.color}; color: #ffffff; box-shadow: 0 8px 22px -8px ${g.color};`
+                  : `background-color: ${g.color}16; color: ${g.color}; border: 1.5px dashed ${g.color}66;`}">
+                <span>${isFull ? "✓ Bugün Tamamlandı! (+25 XP)" : "🔥 Bugünü Tamamla (+25 XP)"}</span>
+              </button>
+
+              <!-- Alt Hızlı Aksiyonlar -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-check-spark="${g.id}" title="Minimum hedef: ${escapeHtml(g.sparkDesc)}"
+                    class="px-3 py-1.5 rounded-xl text-[11px] font-semibold border transition-all active:scale-95 ${isSpark ? "bg-amber-500 text-white border-amber-500" : "bg-slate-50 dark:bg-white/5 text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-white/10 hover:border-amber-400"}">
+                    ⚡ Kıvılcım
+                  </button>
+                  <button type="button" data-check-shield="${g.id}" title="Özel veya hasta günlerde seriyi koru"
+                    class="px-3 py-1.5 rounded-xl text-[11px] font-semibold border transition-all active:scale-95 ${isShield ? "bg-sky-500 text-white border-sky-500" : "bg-slate-50 dark:bg-white/5 text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-white/10 hover:border-sky-400"}">
+                    🛡️ Kalkan
+                  </button>
+                  <button type="button" data-focus-goal="${g.id}" title="25 dk Pomodoro Odak Sayacı Başlat"
+                    class="px-3 py-1.5 rounded-xl text-[11px] font-semibold border bg-slate-50 dark:bg-white/5 text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-white/10 hover:border-violet-400 transition-all active:scale-95">
+                    ⏱️ Odak
+                  </button>
+                </div>
+                <span class="text-[11px] font-mono text-slate-400 dark:text-slate-500">
+                  Rekor: ${best} · Top: ${totalDone}
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-check-full]").forEach((btn) => {
+        btn.addEventListener("click", () => setGoalStatus(btn.dataset.checkFull, "full", btn));
+      });
+      grid.querySelectorAll("[data-check-spark]").forEach((btn) => {
+        btn.addEventListener("click", () => setGoalStatus(btn.dataset.checkSpark, "spark", btn));
+      });
+      grid.querySelectorAll("[data-check-shield]").forEach((btn) => {
+        btn.addEventListener("click", () => setGoalStatus(btn.dataset.checkShield, "shield", btn));
+      });
+      grid.querySelectorAll("[data-focus-goal]").forEach((btn) => {
+        btn.addEventListener("click", () => openFocusModal(btn.dataset.focusGoal, 25, false));
+      });
+      grid.querySelectorAll("[data-edit-goal]").forEach((btn) => {
+        btn.addEventListener("click", () => openGoalModal(btn.dataset.editGoal));
+      });
+    }
+
+    function setGoalStatus(goalId, nextStatus, triggerEl) {
+      const goal = state.goals.find((g) => g.id === goalId);
+      if (!goal) return;
+
+      if (!state.logs[selectedDate]) state.logs[selectedDate] = {};
+      const current = state.logs[selectedDate][goalId];
+
+      if (current === nextStatus) {
+        delete state.logs[selectedDate][goalId];
+        if (Object.keys(state.logs[selectedDate]).length === 0) delete state.logs[selectedDate];
+        saveState();
+        renderAll(false);
+        showToast(`${goal.emoji} ${goal.name} işareti kaldırıldı.`, "↩️");
+        return;
+      }
+
+      state.logs[selectedDate][goalId] = nextStatus;
+      saveState();
+
+      // Kubi Zıplat
+      const slot = document.getElementById("kubiCoachSlot");
+      slot.classList.remove("kubi-jump");
+      void slot.offsetWidth;
+      slot.classList.add("kubi-jump");
+      setTimeout(() => slot.classList.remove("kubi-jump"), 650);
+
+      // Konfeti konumu
+      let bx = cw / 2;
+      let by = ch * 0.45;
+      if (triggerEl) {
+        const r = triggerEl.getBoundingClientRect();
+        bx = r.left + r.width / 2;
+        by = r.top + r.height / 2;
+      }
+
+      const dayLogs = state.logs[selectedDate] || {};
+      const allDone = state.goals.every((g) => isStatusActive(dayLogs[g.id]));
+
+      if (allDone) {
+        spawnConfetti(cw * 0.3, ch * 0.45, "#fbbf24", 42);
+        spawnConfetti(cw * 0.7, ch * 0.45, goal.color, 42);
+        playMegaWinSound();
+        document.getElementById("coachHeadline").textContent = "MÜKEMMEL GÜN! Tüm 2027 halkalarını kilitledin! 🏆";
+        document.getElementById("coachSubtext").textContent = "+50 Mükemmel Gün XP bonusu hesabına eklendi!";
+        showToast("4/4 Mükemmel Gün! +50 Bonus XP! 🏆", "🎉");
+      } else if (nextStatus === "full") {
+        spawnConfetti(bx, by, goal.color, 40);
+        playCheckSound();
+        const msg = PRAISE_FULL[Math.floor(Math.random() * PRAISE_FULL.length)];
+        document.getElementById("coachHeadline").textContent = msg;
+        document.getElementById("coachSubtext").textContent = `${goal.emoji} ${goal.name} tamamlandı (+25 XP)!`;
+        showToast(`${goal.emoji} ${goal.name} kilitlendi! (+25 XP)`, "🔥");
+      } else if (nextStatus === "spark") {
+        spawnConfetti(bx, by, "#f59e0b", 22);
+        playSparkSound();
+        const msg = PRAISE_SPARK[Math.floor(Math.random() * PRAISE_SPARK.length)];
+        document.getElementById("coachHeadline").textContent = msg;
+        document.getElementById("coachSubtext").textContent = `${goal.emoji} ${goal.name} kıvılcımla korundu (+10 XP)!`;
+        showToast(`${goal.emoji} Kıvılcım çakıldı! (+10 XP)`, "⚡");
+      } else {
+        playSparkSound();
+        showToast(`${goal.emoji} Mola kalkanı aktif, serin güvende!`, "🛡️");
+      }
+
+      renderAll(true);
+    }
+
+    function renderWeeklyAndRewards() {
+      const rep = getWeeklyReport();
+      document.getElementById("weeklyGradeBadge").textContent = rep.grade;
+      document.getElementById("weeklySummaryText").textContent = rep.msg;
+      document.getElementById("weeklyRateVal").textContent = `%${rep.rate}`;
+      document.getElementById("weeklyXpVal").textContent = `+${rep.weekXp} XP`;
+      document.getElementById("weeklyTopGoalVal").textContent = rep.topGoal
+        ? `${rep.topGoal.emoji} ${rep.topGoal.name} (${rep.topCount}/7)`
+        : "Henüz yok";
+      document.getElementById("weeklyFocusVal").textContent = `${state.focusSessions || 0} ⏱️`;
+
+      const { xp } = getXpAndLevel();
+      const listEl = document.getElementById("rewardsList");
+      if (!state.rewards.length) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 italic">Kendine ilk ödülünü ekleyerek XP biriktirmeyi eğlenceli hale getir!</p>`;
+        return;
+      }
+
+      listEl.innerHTML = state.rewards.map((rw) => {
+        const pct = Math.min(100, Math.round((xp / Math.max(1, rw.xpCost)) * 100));
+        const unlocked = xp >= rw.xpCost;
+        return `
+          <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.03] border ${rw.claimed ? "border-emerald-500/40" : unlocked ? "border-amber-500/50" : "border-slate-100 dark:border-white/5"} p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-xl shrink-0">${rw.emoji}</span>
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate ${rw.claimed ? "line-through opacity-65" : ""}">
+                    ${escapeHtml(rw.title)}
+                  </p>
+                  <span class="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                    ${Math.min(xp, rw.xpCost)} / ${rw.xpCost} XP (%${pct})
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${rw.claimed ? `
+                  <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Alındı ✓</span>
+                ` : unlocked ? `
+                  <button type="button" data-claim-reward="${rw.id}"
+                    class="px-3 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 hover:opacity-90 active:scale-95 transition-all">
+                    Ödülü Al 🎉
+                  </button>
+                ` : `
+                  <span class="px-2.5 py-1 rounded-full text-[10px] font-mono text-slate-400 bg-slate-200/60 dark:bg-white/5">🔒 ${rw.xpCost - xp} XP</span>
+                `}
+                <button type="button" data-del-reward="${rw.id}" aria-label="Ödülü sil" class="text-slate-400 hover:text-rose-500 text-xs px-1">✕</button>
+              </div>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-slate-200/70 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full ${rw.claimed ? "bg-emerald-500" : "bg-gradient-to-r from-amber-400 to-orange-500"} transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll("[data-claim-reward]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const rw = state.rewards.find((r) => r.id === btn.dataset.claimReward);
+          if (!rw) return;
+          rw.claimed = true;
+          saveState();
+          spawnConfetti(cw / 2, ch * 0.45, "#fbbf24", 65);
+          playMegaWinSound();
+          renderWeeklyAndRewards();
+          showToast(`Tebrikler! "${rw.title}" ödülünü hak ettin! 🎉`, rw.emoji);
+        });
+      });
+
+      listEl.querySelectorAll("[data-del-reward]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.rewards = state.rewards.filter((r) => r.id !== btn.dataset.delReward);
+          saveState();
+          renderWeeklyAndRewards();
+          showToast("Ödül listeden kaldırıldı.", "🗑️");
+        });
+      });
+    }
+
+    function renderBadges() {
+      const badges = computeBadges();
+      const unlockedCount = badges.filter((b) => b.cur >= b.req).length;
+      document.getElementById("badgeCountLabel").textContent = `${unlockedCount} / ${badges.length} Açıldı`;
+
+      document.getElementById("badgesGrid").innerHTML = badges.map((b) => {
+        const unlocked = b.cur >= b.req;
+        const clamped = Math.min(b.cur, b.req);
+        return `
+          <div class="badge-card ${unlocked ? "is-unlocked" : "is-locked"} rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 p-3 text-center flex flex-col items-center justify-between gap-1.5 transition-all">
+            <span class="text-2xl">${b.emoji}</span>
+            <div>
+              <p class="text-xs font-extrabold text-slate-900 dark:text-white leading-tight">${b.title}</p>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">${b.desc}</p>
+            </div>
+            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${unlocked ? "bg-amber-500/20 text-amber-600 dark:text-amber-300" : "bg-slate-200/70 dark:bg-white/10 text-slate-500 dark:text-slate-400"}">
+              ${unlocked ? "AÇILDI ✓" : `${clamped} / ${b.req}`}
+            </span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ============================================================
+       9. 365 GÜNLÜK 2027 ISI HARİTASI RENDER
+       ============================================================ */
+    function renderHeatmapFilters() {
+      const container = document.getElementById("heatmapFilters");
+      const buttons = [
+        { id: "all", label: "Tümü" },
+        ...state.goals.map((g) => ({ id: g.id, label: `${g.emoji} ${g.name}` }))
+      ];
+
+      container.innerHTML = buttons.map((b) => {
+        const active = heatmapFilter === b.id;
+        return `
+          <button type="button" data-hm-filter="${b.id}"
+            class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all border ${
+              active
+                ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-transparent"
+                : "bg-slate-50 dark:bg-white/5 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-slate-400"
+            }">
+            ${escapeHtml(b.label)}
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-hm-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          heatmapFilter = btn.dataset.hmFilter;
+          renderHeatmapFilters();
+          renderHeatmap();
+        });
+      });
+    }
+
+    function renderHeatmap() {
+      const grid = document.getElementById("heatmapGrid");
+      const monthsBar = document.getElementById("heatmapMonths");
+      const allDays = getAllDatesIn2027();
+      const firstDate = parseDateKey(allDays[0]);
+      // Pazartesi = 0 ... Pazar = 6
+      const startOffset = (firstDate.getDay() + 6) % 7;
+
+      const activeGoal = heatmapFilter !== "all"
+        ? state.goals.find((g) => g.id === heatmapFilter)
+        : null;
+
+      let cellsHtml = "";
+      for (let i = 0; i < startOffset; i++) {
+        cellsHtml += `<div class="w-[13px] h-[13px]"></div>`;
+      }
+
+      const monthCols = new Array(54).fill("");
+      let lastMonth = -1;
+
+      allDays.forEach((dk, idx) => {
+        const d = parseDateKey(dk);
+        const colIdx = Math.floor((startOffset + idx) / 7);
+        if (d.getMonth() !== lastMonth) {
+          monthCols[colIdx] = MONTH_SHORT_TR[d.getMonth()];
+          lastMonth = d.getMonth();
+        }
+
+        const dayObj = state.logs[dk] || {};
+        let bgStyle = "";
+        let bgClass = "bg-slate-200/80 dark:bg-slate-800/90";
+        let summary = "Henüz kayıt yok";
+
+        if (activeGoal) {
+          const st = dayObj[activeGoal.id];
+          if (st === "full") {
+            bgClass = "";
+            bgStyle = `background-color: ${activeGoal.color};`;
+            summary = `${activeGoal.name}: Tam Hedef 🔥`;
+          } else if (st === "spark") {
+            bgClass = "";
+            bgStyle = `background-color: ${activeGoal.color}88;`;
+            summary = `${activeGoal.name}: Kıvılcım ⚡`;
+          } else if (st === "shield") {
+            bgClass = "bg-sky-400/75";
+            summary = `${activeGoal.name}: Kalkan 🛡️`;
+          }
+        } else {
+          const total = Math.max(1, state.goals.length);
+          const done = state.goals.filter((g) => isStatusActive(dayObj[g.id])).length;
+          if (done > 0) {
+            const ratio = done / total;
+            if (ratio >= 1) bgClass = "bg-emerald-500";
+            else if (ratio >= 0.65) bgClass = "bg-emerald-400 dark:bg-emerald-600";
+            else if (ratio >= 0.35) bgClass = "bg-emerald-300 dark:bg-emerald-700";
+            else bgClass = "bg-emerald-200 dark:bg-emerald-900";
+            summary = `${done} / ${total} hedef tamamlandı`;
+          }
+        }
+
+        const isSel = dk === selectedDate;
+        const isSpec = dk === ENGAGEMENT_DAY;
+        const label = `${formatDateTR(dk)} — ${summary}${isSpec ? " 💍" : ""}`;
+
+        cellsHtml += `
+          <button type="button" data-hm-date="${dk}" data-hm-info="${escapeHtml(label)}" title="${escapeHtml(label)}"
+            style="${bgStyle}"
+            class="heat-cell ${bgClass} ${isSel ? "is-selected" : ""} ${isSpec ? "is-special" : ""}">
+          </button>
+        `;
+      });
+
+      grid.innerHTML = cellsHtml;
+      monthsBar.innerHTML = monthCols.slice(0, 53).map((m) => `<span>${m}</span>`).join("");
+
+      const infoEl = document.getElementById("heatmapHoverInfo");
+      grid.querySelectorAll("[data-hm-date]").forEach((cell) => {
+        cell.addEventListener("mouseenter", () => {
+          infoEl.textContent = cell.dataset.hmInfo;
+        });
+        cell.addEventListener("click", () => {
+          selectedDate = cell.dataset.hmDate;
+          renderAll(false);
+        });
+      });
+    }
+
+    /* ============================================================
+       10. GÜNLÜK ZAFER NOTU RENDER
+       ============================================================ */
+    function renderJournal() {
+      document.getElementById("journalDateLabel").textContent =
+        `${formatDateTR(selectedDate)} için kısa zafer notun:`;
+      document.getElementById("journalInput").value = state.notes[selectedDate] || "";
+
+      const entries = Object.entries(state.notes)
+        .filter(([, text]) => text && text.trim())
+        .sort((a, b) => b[0].localeCompare(a[0]))
+        .slice(0, 6);
+
+      const listEl = document.getElementById("recentNotesList");
+      if (!entries.length) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 italic">Henüz bir zafer notun yok — ilk satırını bugün yaz!</p>`;
+        return;
+      }
+
+      listEl.innerHTML = entries.map(([dk, txt]) => `
+        <button type="button" data-note-date="${dk}"
+          class="w-full text-left flex items-start justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-white/5 hover:border-sky-400/50 transition-colors">
+          <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">${escapeHtml(txt)}</span>
+          <span class="text-[10px] font-mono text-slate-400 shrink-0 mt-0.5">${dk}</span>
+        </button>
+      `).join("");
+
+      listEl.querySelectorAll("[data-note-date]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedDate = btn.dataset.noteDate;
+          renderAll(false);
+        });
+      });
+    }
+
+    document.getElementById("saveNoteBtn").addEventListener("click", () => {
+      const val = document.getElementById("journalInput").value.trim();
+      if (val) {
+        state.notes[selectedDate] = val;
+        showToast("Zafer notun kaydedildi! ✍️", "✅");
+      } else {
+        delete state.notes[selectedDate];
+        showToast("Not temizlendi.", "🗑️");
+      }
+      saveState();
+      renderJournal();
+    });
+
+    /* ============================================================
+       11. HEDEF EKLE / DÜZENLE MODALI
+       ============================================================ */
+    const goalModal = document.getElementById("goalModal");
+
+    function renderColorPicker() {
+      const row = document.getElementById("colorPickerRow");
+      row.innerHTML = COLOR_PALETTE.map((c) => `
+        <button type="button" data-pick-color="${c}"
+          class="w-7 h-7 rounded-full transition-transform ${pickerColor === c ? "scale-125 ring-2 ring-offset-2 ring-slate-900 dark:ring-white dark:ring-offset-[#131826]" : "hover:scale-110"}"
+          style="background-color: ${c};"></button>
+      `).join("");
+
+      row.querySelectorAll("[data-pick-color]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pickerColor = btn.dataset.pickColor;
+          renderColorPicker();
+        });
+      });
+    }
+
+    function openGoalModal(editId = null) {
+      const goal = editId ? state.goals.find((g) => g.id === editId) : null;
+      document.getElementById("goalModalTitle").textContent = goal ? "Hedefi Düzenle" : "Yeni Hedef Ekle";
+      document.getElementById("goalEditId").value = goal ? goal.id : "";
+      document.getElementById("goalEmojiInput").value = goal ? goal.emoji : "🎯";
+      document.getElementById("goalNameInput").value = goal ? goal.name : "";
+      document.getElementById("goalFullDescInput").value = goal ? goal.fullDesc : "";
+      document.getElementById("goalSparkDescInput").value = goal ? goal.sparkDesc : "";
+      pickerColor = goal ? goal.color : COLOR_PALETTE[state.goals.length % COLOR_PALETTE.length];
+      document.getElementById("deleteGoalBtn").classList.toggle("hidden", !goal || state.goals.length <= 1);
+      renderColorPicker();
+
+      goalModal.classList.remove("hidden");
+      goalModal.classList.add("flex");
+    }
+
+    function closeGoalModal() {
+      goalModal.classList.add("hidden");
+      goalModal.classList.remove("flex");
+    }
+
+    document.getElementById("openAddGoalBtn").addEventListener("click", () => openGoalModal(null));
+    document.getElementById("closeGoalModalBtn").addEventListener("click", closeGoalModal);
+    document.getElementById("cancelGoalBtn").addEventListener("click", closeGoalModal);
+    document.getElementById("goalModalBackdrop").addEventListener("click", closeGoalModal);
+
+    document.getElementById("goalForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("goalEditId").value;
+      const emoji = document.getElementById("goalEmojiInput").value.trim() || "🎯";
+      const name = document.getElementById("goalNameInput").value.trim();
+      const fullDesc = document.getElementById("goalFullDescInput").value.trim();
+      const sparkDesc = document.getElementById("goalSparkDescInput").value.trim();
+      if (!name) return;
+
+      if (editId) {
+        const g = state.goals.find((item) => item.id === editId);
+        if (g) {
+          g.emoji = emoji;
+          g.name = name;
+          g.fullDesc = fullDesc;
+          g.sparkDesc = sparkDesc;
+          g.color = pickerColor;
+        }
+        showToast(`${emoji} ${name} güncellendi!`, "✅");
+      } else {
+        const newId = "goal-" + Date.now().toString(36);
+        state.goals.push({ id: newId, emoji, name, fullDesc, sparkDesc, color: pickerColor });
+        showToast(`${emoji} ${name} 2027 zincirine eklendi!`, "🚀");
+      }
+
+      saveState();
+      closeGoalModal();
+      renderAll(false);
+    });
+
+    document.getElementById("deleteGoalBtn").addEventListener("click", () => {
+      const editId = document.getElementById("goalEditId").value;
+      const g = state.goals.find((item) => item.id === editId);
+      if (!g) return;
+      openConfirmModal(
+        `"${g.name}" hedefini silmek istiyor musun?`,
+        "Bu hedef kartı kaldırılacak. (Diğer hedeflerin ve notların korunur.)",
+        () => {
+          state.goals = state.goals.filter((item) => item.id !== editId);
+          if (heatmapFilter === editId) heatmapFilter = "all";
+          saveState();
+          closeGoalModal();
+          renderAll(false);
+          showToast(`${g.name} kaldırıldı.`, "🗑️");
+        }
+      );
+    });
+
+    /* ============================================================
+       12. ÜŞENİYORUM, ODAK SAYACI, ÖDÜL, YEDEK & ONAY MODALLARI
+       ============================================================ */
+    const backupModal = document.getElementById("backupModal");
+    const confirmModal = document.getElementById("confirmModal");
+    const lazyModal = document.getElementById("lazyModal");
+    const focusModal = document.getElementById("focusModal");
+    const rewardModal = document.getElementById("rewardModal");
+
+    function openConfirmModal(title, msg, onConfirm) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMessage").textContent = msg;
+      pendingConfirmAction = onConfirm;
+      confirmModal.classList.remove("hidden");
+      confirmModal.classList.add("flex");
+    }
+    function closeConfirmModal() {
+      pendingConfirmAction = null;
+      confirmModal.classList.add("hidden");
+      confirmModal.classList.remove("flex");
+    }
+    document.getElementById("confirmCancelBtn").addEventListener("click", closeConfirmModal);
+    document.getElementById("confirmModalBackdrop").addEventListener("click", closeConfirmModal);
+    document.getElementById("confirmOkBtn").addEventListener("click", () => {
+      const fn = pendingConfirmAction;
+      closeConfirmModal();
+      if (typeof fn === "function") fn();
+    });
+
+    // --- Üşeniyorum Modalı ---
+    function openLazyModal() {
+      document.getElementById("manifestoInput").value = state.manifesto || DEFAULT_MANIFESTO;
+      const sel = document.getElementById("lazyGoalSelect");
+      sel.innerHTML = state.goals.map((g) => `<option value="${g.id}">${g.emoji} ${escapeHtml(g.name)}</option>`).join("");
+      lazyModal.classList.remove("hidden");
+      lazyModal.classList.add("flex");
+    }
+    function closeLazyModal() {
+      lazyModal.classList.add("hidden");
+      lazyModal.classList.remove("flex");
+    }
+    document.getElementById("openLazyBtn").addEventListener("click", openLazyModal);
+    document.getElementById("closeLazyModalBtn").addEventListener("click", closeLazyModal);
+    document.getElementById("lazyModalBackdrop").addEventListener("click", closeLazyModal);
+    document.getElementById("manifestoInput").addEventListener("input", (e) => {
+      state.manifesto = e.target.value;
+      saveState();
+    });
+    document.getElementById("startMicro5Btn").addEventListener("click", () => {
+      const gid = document.getElementById("lazyGoalSelect").value || state.goals[0]?.id;
+      closeLazyModal();
+      openFocusModal(gid, 5, true);
+    });
+
+    // --- Odak Sayacı ---
+    function formatTimer(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function updateFocusDisplay() {
+      document.getElementById("focusTimerDisplay").textContent = formatTimer(focusRemainingSec);
+      const total = focusMinutes * 60;
+      const pct = Math.min(100, Math.round(((total - focusRemainingSec) / Math.max(1, total)) * 100));
+      document.getElementById("focusProgressBar").style.width = `${pct}%`;
+      document.getElementById("focusStartPauseBtn").textContent = focusRunning ? "Duraklat ⏸" : "Başlat ▶";
+
+      document.querySelectorAll(".focus-preset-btn").forEach((b) => {
+        const active = Number(b.dataset.focusMin) === focusMinutes;
+        b.className = active
+          ? "focus-preset-btn px-3 py-1.5 rounded-full text-xs font-mono font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 border border-transparent"
+          : "focus-preset-btn px-3 py-1.5 rounded-full text-xs font-mono font-semibold border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300";
+      });
+    }
+
+    function stopFocusInterval() {
+      clearInterval(focusInterval);
+      focusInterval = null;
+      focusRunning = false;
+    }
+
+    function openFocusModal(goalId, mins = 25, autoStart = false) {
+      stopFocusInterval();
+      focusGoalId = goalId || state.goals[0]?.id;
+      const goal = state.goals.find((g) => g.id === focusGoalId);
+      focusMinutes = mins;
+      focusRemainingSec = mins * 60;
+
+      document.getElementById("focusGoalPill").textContent = goal
+        ? `${goal.emoji} ${goal.name} · Odak`
+        : "🎯 Odak Seansı";
+      document.getElementById("focusStatusText").textContent =
+        mins <= 5
+          ? "Sadece 5 dakika! Bitince ⚡ Kıvılcım otomatik işaretlenir (+15 Odak XP)."
+          : "Bitince 🔥 Tam Hedef otomatik işaretlenir (+15 Odak XP)!";
+
+      updateFocusDisplay();
+      focusModal.classList.remove("hidden");
+      focusModal.classList.add("flex");
+
+      if (autoStart) toggleFocusTimer();
+    }
+
+    function closeFocusModal() {
+      stopFocusInterval();
+      focusModal.classList.add("hidden");
+      focusModal.classList.remove("flex");
+    }
+
+    function toggleFocusTimer() {
+      if (focusRunning) {
+        stopFocusInterval();
+        updateFocusDisplay();
+        return;
+      }
+      focusRunning = true;
+      updateFocusDisplay();
+      focusInterval = setInterval(() => {
+        focusRemainingSec--;
+        if (focusRemainingSec <= 0) {
+          focusRemainingSec = 0;
+          stopFocusInterval();
+          updateFocusDisplay();
+          completeFocusSession();
+        } else {
+          updateFocusDisplay();
+        }
+      }, 1000);
+    }
+
+    function completeFocusSession() {
+      state.focusSessions = (state.focusSessions || 0) + 1;
+      const statusToSet = focusMinutes >= 15 ? "full" : "spark";
+      const gid = focusGoalId;
+      closeFocusModal();
+
+      selectedDate = getTodayKey();
+      const existing = state.logs[selectedDate]?.[gid];
+      if (existing !== "full") {
+        setGoalStatus(gid, statusToSet, null);
+      } else {
+        saveState();
+        spawnConfetti(cw / 2, ch * 0.4, "#8b5cf6", 55);
+        playMegaWinSound();
+        renderAll(false);
+      }
+      showToast("Odak seansı tamamlandı! +15 Odak XP kazandın ⏱️", "🎉");
+    }
+
+    document.getElementById("closeFocusModalBtn").addEventListener("click", closeFocusModal);
+    document.getElementById("focusModalBackdrop").addEventListener("click", closeFocusModal);
+    document.getElementById("focusStartPauseBtn").addEventListener("click", toggleFocusTimer);
+    document.getElementById("focusResetBtn").addEventListener("click", () => {
+      stopFocusInterval();
+      focusRemainingSec = focusMinutes * 60;
+      updateFocusDisplay();
+    });
+    document.querySelectorAll(".focus-preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopFocusInterval();
+        focusMinutes = Number(btn.dataset.focusMin);
+        focusRemainingSec = focusMinutes * 60;
+        updateFocusDisplay();
+      });
+    });
+
+    // --- Ödül Modalı ---
+    function openRewardModal() {
+      document.getElementById("rewardEmojiInput").value = "🎁";
+      document.getElementById("rewardTitleInput").value = "";
+      document.getElementById("rewardXpInput").value = "500";
+      rewardModal.classList.remove("hidden");
+      rewardModal.classList.add("flex");
+    }
+    function closeRewardModal() {
+      rewardModal.classList.add("hidden");
+      rewardModal.classList.remove("flex");
+    }
+    document.getElementById("openAddRewardBtn").addEventListener("click", openRewardModal);
+    document.getElementById("closeRewardModalBtn").addEventListener("click", closeRewardModal);
+    document.getElementById("cancelRewardBtn").addEventListener("click", closeRewardModal);
+    document.getElementById("rewardModalBackdrop").addEventListener("click", closeRewardModal);
+
+    document.getElementById("rewardForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const emoji = document.getElementById("rewardEmojiInput").value.trim() || "🎁";
+      const title = document.getElementById("rewardTitleInput").value.trim();
+      const xpCost = Math.max(50, parseInt(document.getElementById("rewardXpInput").value, 10) || 500);
+      if (!title) return;
+      state.rewards.push({ id: "rw-" + Date.now().toString(36), emoji, title, xpCost, claimed: false });
+      state.rewards.sort((a, b) => a.xpCost - b.xpCost);
+      saveState();
+      closeRewardModal();
+      renderWeeklyAndRewards();
+      showToast(`${emoji} Yeni ödül kasaya eklendi!`, "🏆");
+    });
+
+    // --- Bulut & Yedekleme Modalı ---
+    function openBackupModal() {
+      document.getElementById("ghTokenInput").value = cloudConfig.token;
+      document.getElementById("ghGistIdInput").value = cloudConfig.gistId;
+      updateCloudStatusUI(false);
+      backupModal.classList.remove("hidden");
+      backupModal.classList.add("flex");
+    }
+    function closeBackupModal() {
+      backupModal.classList.add("hidden");
+      backupModal.classList.remove("flex");
+    }
+    document.getElementById("openBackupBtn").addEventListener("click", openBackupModal);
+    document.getElementById("closeBackupModalBtn").addEventListener("click", closeBackupModal);
+    document.getElementById("backupModalBackdrop").addEventListener("click", closeBackupModal);
+
+    document.getElementById("cloudSaveBtn").addEventListener("click", async () => {
+      cloudConfig.token = document.getElementById("ghTokenInput").value.trim();
+      cloudConfig.gistId = document.getElementById("ghGistIdInput").value.trim();
+      saveCloudConfig();
+      await pushStateToGist(false);
+    });
+
+    document.getElementById("cloudPullBtn").addEventListener("click", async () => {
+      cloudConfig.token = document.getElementById("ghTokenInput").value.trim();
+      cloudConfig.gistId = document.getElementById("ghGistIdInput").value.trim();
+      saveCloudConfig();
+      await pullStateFromGist(false);
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `servan-2027-zincir-${getTodayKey()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("2027 yedeğin indirildi! 💾", "✅");
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed.goals) || typeof parsed.logs !== "object") {
+            throw new Error("Geçersiz format");
+          }
+          state = normalizeState(parsed);
+          saveState();
+          closeBackupModal();
+          renderAll(false);
+          showToast("Yedek başarıyla geri yüklendi! 🎉", "💾");
+        } catch (err) {
+          showToast("Geçersiz JSON yedek dosyası.", "⚠️");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("askResetBtn").addEventListener("click", () => {
+      openConfirmModal(
+        "Tüm 2027 verilerini sıfırla?",
+        "Tüm işaretli günler ve notlar silinecek, varsayılan 4 hedef geri yüklenecek.",
+        () => {
+          state = normalizeState({ sound: state.sound });
+          heatmapFilter = "all";
+          saveState();
+          closeBackupModal();
+          renderAll(false);
+          showToast("Temiz bir sayfa açıldı! 🚀", "✨");
+        }
+      );
+    });
+
+    /* ============================================================
+       13. GENEL KONTROLLER, TEMA, SES, GÖZ TAKİBİ & TOAST
+       ============================================================ */
+    function showToast(text, icon = "✨") {
+      const el = document.getElementById("toast");
+      document.getElementById("toastText").textContent = text;
+      document.getElementById("toastIcon").textContent = icon;
+      el.classList.remove("opacity-0", "translate-y-4");
+      el.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("opacity-100", "translate-y-0");
+        el.classList.add("opacity-0", "translate-y-4");
+      }, 3100);
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem("servan-2027-theme");
+      if (saved === "light") {
+        document.documentElement.classList.remove("dark");
+      } else {
+        document.documentElement.classList.add("dark");
+      }
+    }
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      localStorage.setItem(
+        "servan-2027-theme",
+        document.documentElement.classList.contains("dark") ? "dark" : "light"
+      );
+    });
+
+    function syncSoundIcon() {
+      document.getElementById("soundIcon").textContent = state.sound ? "🔔" : "🔕";
+    }
+
+    document.getElementById("soundToggle").addEventListener("click", () => {
+      state.sound = !state.sound;
+      syncSoundIcon();
+      saveState();
+      if (state.sound) playSparkSound();
+      showToast(state.sound ? "Ses efektleri açık 🔔" : "Ses efektleri sessizde 🔕", state.sound ? "🔔" : "🔕");
+    });
+
+    document.getElementById("prevDayBtn").addEventListener("click", () => {
+      selectedDate = addDays(selectedDate, -1);
+      renderAll(false);
+    });
+    document.getElementById("nextDayBtn").addEventListener("click", () => {
+      selectedDate = addDays(selectedDate, 1);
+      renderAll(false);
+    });
+    document.getElementById("datePickerInput").addEventListener("change", (e) => {
+      if (e.target.value) {
+        selectedDate = e.target.value;
+        renderAll(false);
+      }
+    });
+    document.getElementById("jumpTodayBtn").addEventListener("click", () => {
+      selectedDate = getTodayKey();
+      renderAll(false);
+    });
+
+    document.getElementById("kubiCoachBtn").addEventListener("click", () => {
+      const slot = document.getElementById("kubiCoachSlot");
+      slot.classList.remove("kubi-jump");
+      void slot.offsetWidth;
+      slot.classList.add("kubi-jump");
+      setTimeout(() => slot.classList.remove("kubi-jump"), 650);
+
+      const rect = slot.getBoundingClientRect();
+      spawnConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, "#38bdf8", 24);
+      playSparkSound();
+      const pepTalks = [
+        "Kubi: Bugün 15 dakika bile ayırsan 2027'de fark yaratırsın! 💙",
+        "Kubi: Almanca C1 + Führerschein + Elektrik + YouTube = Efsane yıl! 🚀",
+        "Kubi: Zinciri kırma, seviye atlayınca Maya da gelecek! 💜💙",
+        "Kubi: Üşeniyorsan üstteki 😮‍💨 butonuna bas, sadece 5 dakika!"
+      ];
+      showToast(pepTalks[Math.floor(Math.random() * pepTalks.length)], "💙");
+    });
+
+    // Kubi Göz Takibi & Göz Kırpma
+    let eyeRaf = null;
+    window.addEventListener("mousemove", (e) => {
+      if (eyeRaf) return;
+      eyeRaf = requestAnimationFrame(() => {
+        document.querySelectorAll(".kubi-pupil").forEach((g) => {
+          const svg = g.ownerSVGElement;
+          if (!svg) return;
+          const rect = svg.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return;
+          const cx = parseFloat(g.dataset.cx);
+          const cy = parseFloat(g.dataset.cy);
+          const dx = e.clientX - (rect.left + rect.width / 2);
+          const dy = e.clientY - (rect.top + rect.height / 2);
+          const ang = Math.atan2(dy, dx);
+          const dist = Math.min(2.2, Math.hypot(dx, dy) / 75);
+          g.setAttribute("transform", `translate(${(Math.cos(ang) * dist).toFixed(2)}, ${(Math.sin(ang) * dist).toFixed(2)})`);
+        });
+        eyeRaf = null;
+      });
+    });
+
+    function scheduleBlink() {
+      setTimeout(() => {
+        const groups = document.querySelectorAll(".kubi-eye-group");
+        groups.forEach((g) => g.classList.add("is-blinking"));
+        setTimeout(() => groups.forEach((g) => g.classList.remove("is-blinking")), 130);
+        scheduleBlink();
+      }, 2400 + Math.random() * 2800);
+    }
+
+    function renderAll(keepBanner = false) {
+      renderHeaderStats(keepBanner);
+      renderGoals();
+      renderWeeklyAndRewards();
+      renderBadges();
+      renderHeatmapFilters();
+      renderHeatmap();
+      renderJournal();
+    }
+
+    /* ============================================================
+       14. BAŞLATMA (WINDOW ONLOAD)
+       ============================================================ */
+    let resizeDebouncer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeDebouncer);
+      resizeDebouncer = setTimeout(resizeConfettiCanvas, 120);
+    });
+
+    window.onload = async function () {
+      initTheme();
+      loadCloudConfig();
+      await loadState();
+      syncSoundIcon();
+
+      resizeConfettiCanvas();
+      animateConfetti();
+      scheduleBlink();
+      renderAll(false);
+
+      if (cloudConfig.token && cloudConfig.gistId) {
+        pullStateFromGist(true);
+      }
+    };
+  </script>
+</body>
+</html>
